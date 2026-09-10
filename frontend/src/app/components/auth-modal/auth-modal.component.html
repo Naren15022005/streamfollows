@@ -1,0 +1,60 @@
+<div class="modal-backdrop" *ngIf="show" (click)="closeModal()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()" aria-label="Cerrar">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-brand">
+      <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <h2>{{ mode === 'REGISTER' ? 'Crea tu cuenta' : 'Bienvenido de vuelta' }}</h2>
+      <p>{{ mode === 'REGISTER' ? 'Únete gratis y comienza a crecer como creador.' : 'Ingresa para continuar en la comunidad.' }}</p>
+    </div>
+
+    <div class="auth-tabs" role="tablist">
+      <button role="tab" [class.active]="mode === 'REGISTER'" [attr.aria-selected]="mode === 'REGISTER'" (click)="setMode('REGISTER')">
+        Crear Cuenta
+      </button>
+      <button role="tab" [class.active]="mode === 'LOGIN'" [attr.aria-selected]="mode === 'LOGIN'" (click)="setMode('LOGIN')">
+        Iniciar Sesión
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="auth-username">Nombre de usuario</label>
+        <div class="input-wrap" [class.has-error]="errors.username">
+          <i class="fa-solid fa-at"></i>
+          <input id="auth-username" type="text" [(ngModel)]="authData.username" (ngModelChange)="clearError('username')" placeholder="alex_streamer" autocomplete="username" />
+        </div>
+        <span class="field-error" *ngIf="errors.username">{{ errors.username }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="auth-password">Contraseña</label>
+        <div class="input-wrap" [class.has-error]="errors.password">
+          <i class="fa-solid fa-lock"></i>
+          <input id="auth-password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="authData.password" (ngModelChange)="clearError('password')" placeholder="••••••••" autocomplete="current-password" />
+          <button type="button" class="password-toggle" (click)="togglePassword()" [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+          </button>
+        </div>
+        <span class="field-error" *ngIf="errors.password">{{ errors.password }}</span>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-submit" (click)="onSubmit()">
+        <i class="fa-solid" [class.fa-user-plus]="mode === 'REGISTER'" [class.fa-right-to-bracket]="mode === 'LOGIN'"></i>
+        {{ mode === 'REGISTER' ? 'Crear cuenta gratis' : 'Iniciar sesión' }}
+      </button>
+
+      <p class="auth-switch-hint">
+        <ng-container *ngIf="mode === 'REGISTER'">¿Ya tienes cuenta?</ng-container>
+        <ng-container *ngIf="mode === 'LOGIN'">¿Aún no tienes cuenta?</ng-container>
+        <button (click)="setMode(mode === 'REGISTER' ? 'LOGIN' : 'REGISTER')">
+          {{ mode === 'REGISTER' ? 'Inicia sesión' : 'Crea una gratis' }}
+        </button>
+      </p>
+    </div>
+  </div>
+</div>

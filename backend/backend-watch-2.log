@@ -1,0 +1,338 @@
+
+> backend@0.0.1 start:dev
+> nest start --watch
+
+[2J[3J[H[[90m10:27:12 a. m.[0m] Starting compilation in watch mode...
+
+[96msrc/main.ts[0m:[93m17[0m:[93m7[0m - [91merror[0m[90m TS2339: [0mProperty 'useBodyParser' does not exist on type 'INestApplication<any>'.
+
+[7m17[0m   app.useBodyParser('json', { limit: '10mb' });
+[7m  [0m [91m      ~~~~~~~~~~~~~[0m
+
+[[90m10:27:29 a. m.[0m] Found 1 error. Watching for file changes.
+
+[2J[3J[H[[90m10:29:13 a. m.[0m] File change detected. Starting incremental compilation...
+
+[96msrc/main.ts[0m:[93m18[0m:[93m7[0m - [91merror[0m[90m TS2339: [0mProperty 'useBodyParser' does not exist on type 'INestApplication<any>'.
+
+[7m18[0m   app.useBodyParser('json', { limit: '10mb' });
+[7m  [0m [91m      ~~~~~~~~~~~~~[0m
+
+[[90m10:29:13 a. m.[0m] Found 1 error. Watching for file changes.
+
+[2J[3J[H[[90m10:29:40 a. m.[0m] File change detected. Starting incremental compilation...
+
+[[90m10:29:40 a. m.[0m] Found 0 errors. Watching for file changes.
+
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFirebaseModule dependencies initialized[39m[38;5;3m +35ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCommunitiesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mGiphyModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCollaborationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEventsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStickersModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +10ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/leaderboard, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/matchmaking/:userId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/username/:username, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, PATCH} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/social-link, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostsController {/api/posts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/like, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/poll, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claim, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claims, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/claims/:claimId/verify, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCommunitiesController {/api/communities}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug/join, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCollaborationsController {/api/collaborations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id/apply, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mEventsController {/api/events}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/events, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mGiphyController {/api/giphy}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/trending, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStickersController {/api/stickers}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/mine, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[FirebaseService] [39m[32mℹ️ Credenciales de Firebase no detectadas en .env. Operando con almacén de memoria.[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[FirebaseMigrationService] [39m[32mℹ️ Firebase no está configurado totalmente en .env. Se usará la semilla en memoria.[39m
+[32m[Nest] 251560  - [39m09/08/2026, 10:30:40 a. m. [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +4ms[39m
+🚀 Streamfollows Backend running on http://localhost:3000/api
+[2J[3J[H[[90m10:38:46 a. m.[0m] File change detected. Starting incremental compilation...
+
+[96msrc/modules/demo/demo.seed.service.ts[0m:[93m68[0m:[93m53[0m - [91merror[0m[90m TS2552: [0mCannot find name 'STICKER_BASE'. Did you mean 'STICKER_BASE64'?
+
+[7m68[0m     const stickerUrl = `data:image/svg+xml;base64,${STICKER_BASE}`;
+[7m  [0m [91m                                                    ~~~~~~~~~~~~[0m
+
+  [96msrc/modules/demo/demo.seed.service.ts[0m:[93m19[0m:[93m7[0m
+    [7m19[0m const STICKER_BASE64 =
+    [7m  [0m [96m      ~~~~~~~~~~~~~~[0m
+    'STICKER_BASE64' is declared here.
+
+[96msrc/modules/demo/demo.seed.service.ts[0m:[93m79[0m:[93m21[0m - [91merror[0m[90m TS2304: [0mCannot find name 'nowIdeas'.
+
+[7m79[0m     this.db.posts = nowIdeas.map((idea, i) => {
+[7m  [0m [91m                    ~~~~~~~~[0m
+
+[96msrc/modules/demo/demo.seed.service.ts[0m:[93m121[0m:[93m17[0m - [91merror[0m[90m TS2554: [0mExpected 1-2 arguments, but got 0.
+
+[7m121[0m     const evt = new Event();
+[7m   [0m [91m                ~~~~~~~~~~~[0m
+
+  [96mnode_modules/typescript/lib/lib.dom.d.ts[0m:[93m11468[0m:[93m9[0m
+    [7m11468[0m     new(type: string, eventInitDict?: EventInit): Event;
+    [7m     [0m [96m        ~~~~~~~~~~~~[0m
+    An argument for 'type' was not provided.
+
+[[90m10:38:47 a. m.[0m] Found 3 errors. Watching for file changes.
+
+[2J[3J[H[[90m10:38:47 a. m.[0m] File change detected. Starting incremental compilation...
+
+[96msrc/modules/demo/demo.seed.service.ts[0m:[93m68[0m:[93m53[0m - [91merror[0m[90m TS2552: [0mCannot find name 'STICKER_BASE'. Did you mean 'STICKER_BASE64'?
+
+[7m68[0m     const stickerUrl = `data:image/svg+xml;base64,${STICKER_BASE}`;
+[7m  [0m [91m                                                    ~~~~~~~~~~~~[0m
+
+  [96msrc/modules/demo/demo.seed.service.ts[0m:[93m19[0m:[93m7[0m
+    [7m19[0m const STICKER_BASE64 =
+    [7m  [0m [96m      ~~~~~~~~~~~~~~[0m
+    'STICKER_BASE64' is declared here.
+
+[96msrc/modules/demo/demo.seed.service.ts[0m:[93m79[0m:[93m21[0m - [91merror[0m[90m TS2304: [0mCannot find name 'nowIdeas'.
+
+[7m79[0m     this.db.posts = nowIdeas.map((idea, i) => {
+[7m  [0m [91m                    ~~~~~~~~[0m
+
+[96msrc/modules/demo/demo.seed.service.ts[0m:[93m121[0m:[93m17[0m - [91merror[0m[90m TS2554: [0mExpected 1-2 arguments, but got 0.
+
+[7m121[0m     const evt = new Event();
+[7m   [0m [91m                ~~~~~~~~~~~[0m
+
+  [96mnode_modules/typescript/lib/lib.dom.d.ts[0m:[93m11468[0m:[93m9[0m
+    [7m11468[0m     new(type: string, eventInitDict?: EventInit): Event;
+    [7m     [0m [96m        ~~~~~~~~~~~~[0m
+    An argument for 'type' was not provided.
+
+[[90m10:38:49 a. m.[0m] Found 3 errors. Watching for file changes.
+
+[2J[3J[H[[90m10:39:39 a. m.[0m] File change detected. Starting incremental compilation...
+
+[[90m10:39:40 a. m.[0m] Found 0 errors. Watching for file changes.
+
+[2J[3J[H[[90m10:39:40 a. m.[0m] File change detected. Starting incremental compilation...
+
+[[90m10:39:42 a. m.[0m] Found 0 errors. Watching for file changes.
+
+[2J[3J[H[[90m10:39:42 a. m.[0m] File change detected. Starting incremental compilation...
+
+[[90m10:39:44 a. m.[0m] Found 0 errors. Watching for file changes.
+
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFirebaseModule dependencies initialized[39m[38;5;3m +12ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCommunitiesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mGiphyModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCollaborationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEventsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStickersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +5ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/leaderboard, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/matchmaking/:userId, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/username/:username, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/social-link, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostsController {/api/posts}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/like, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/poll, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claim, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claims, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/claims/:claimId/verify, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCommunitiesController {/api/communities}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug/join, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCollaborationsController {/api/collaborations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id/apply, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mEventsController {/api/events}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/events, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mGiphyController {/api/giphy}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/trending, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStickersController {/api/stickers}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/mine, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[FirebaseService] [39m[32mℹ️ Credenciales de Firebase no detectadas en .env. Operando con almacén de memoria.[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[FirebaseMigrationService] [39m[32mℹ️ Firebase no está configurado totalmente en .env. Se usará la semilla en memoria.[39m
+[32m[Nest] 96956  - [39m09/08/2026, 10:39:46 a. m. [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +1ms[39m
+[2J[3J[H[[90m10:39:46 a. m.[0m] File change detected. Starting incremental compilation...
+
+[[90m10:39:47 a. m.[0m] Found 0 errors. Watching for file changes.
+
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFirebaseModule dependencies initialized[39m[38;5;3m +33ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCommunitiesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mGiphyModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCollaborationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEventsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStickersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +10ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +7ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/leaderboard, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/matchmaking/:userId, GET} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/username/:username, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/social-link, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostsController {/api/posts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/like, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/poll, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claim, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claims, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/claims/:claimId/verify, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCommunitiesController {/api/communities}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug/join, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCollaborationsController {/api/collaborations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id/apply, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mEventsController {/api/events}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/events, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mGiphyController {/api/giphy}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/search, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/trending, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStickersController {/api/stickers}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/mine, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[FirebaseService] [39m[32mℹ️ Credenciales de Firebase no detectadas en .env. Operando con almacén de memoria.[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[FirebaseMigrationService] [39m[32mℹ️ Firebase no está configurado totalmente en .env. Se usará la semilla en memoria.[39m
+[32m[Nest] 130448  - [39m09/08/2026, 10:39:49 a. m. [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +3ms[39m
+🚀 Streamfollows Backend running on http://localhost:3000/api
+[2J[3J[H[[90m10:40:15 a. m.[0m] File change detected. Starting incremental compilation...
+
+[[90m10:40:16 a. m.[0m] Found 0 errors. Watching for file changes.
+
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:19 a. m. [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFirebaseModule dependencies initialized[39m[38;5;3m +31ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCommunitiesModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mGiphyModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPostsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCollaborationsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mEventsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStickersModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api}:[39m[38;5;3m +8ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/api/users}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/leaderboard, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/matchmaking/:userId, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/username/:username, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/users/:id/social-link, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPostsController {/api/posts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/like, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/poll, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/comments, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claim, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/:id/claims, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/posts/claims/:claimId/verify, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCommunitiesController {/api/communities}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/communities/:slug/join, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCollaborationsController {/api/collaborations}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/collaborations/:id/apply, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mEventsController {/api/events}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/events, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mGiphyController {/api/giphy}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/search, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/giphy/trending, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStickersController {/api/stickers}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/mine, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/stickers/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[FirebaseService] [39m[32mℹ️ Credenciales de Firebase no detectadas en .env. Operando con almacén de memoria.[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[FirebaseMigrationService] [39m[32mℹ️ Firebase no está configurado totalmente en .env. Se usará la semilla en memoria.[39m
+[32m[Nest] 215536  - [39m09/08/2026, 10:40:20 a. m. [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +5ms[39m

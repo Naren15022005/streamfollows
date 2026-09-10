@@ -1,0 +1,459 @@
+<div class="admin-portal-wrapper">
+
+  <!-- ADMIN TOAST -->
+  <div class="admin-toast" *ngIf="toastMsg">
+    <i class="fa-solid fa-circle-check"></i>
+    <span>{{ toastMsg }}</span>
+  </div>
+
+  <!-- PROFESSIONAL MONOCHROMATIC LOGIN VIEW -->
+  <div class="admin-login-container" *ngIf="!isAuth">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <div class="admin-logo">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2>STREAMFOLLOWS <span class="badge-admin">ADMIN</span></h2>
+        <p>Sistema de Control y Gestión Ejecutiva</p>
+      </div>
+
+      <form (ngSubmit)="onLogin()" class="admin-login-form">
+        <div class="input-group">
+          <label><i class="fa-solid fa-lock"></i> Clave Maestra de Administrador</label>
+          <input
+            type="password"
+            [(ngModel)]="adminPass"
+            name="adminPass"
+            placeholder="Introduce la contraseña de acceso..."
+            autofocus
+            required
+          />
+        </div>
+
+        <div class="error-badge" *ngIf="loginError">
+          <i class="fa-solid fa-circle-exclamation"></i> {{ loginError }}
+        </div>
+
+        <button type="submit" class="btn-admin-login">
+          Acceder al Sistema <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="admin-login-footer">
+        <span><i class="fa-solid fa-shield"></i> Conexión Cifrada & Restringida</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN AUTHENTICATED SYSTEM DASHBOARD -->
+  <div class="admin-dashboard-view" *ngIf="isAuth">
+    
+    <!-- ADMIN HEADER NAVBAR -->
+    <header class="admin-navbar">
+      <div class="admin-nav-left">
+        <i class="fa-solid fa-shield-cat logo-icon"></i>
+        <div class="admin-brand">
+          <span class="title">STREAMFOLLOWS <span class="highlight">ADMINISTRATION</span></span>
+          <span class="status-live"><span class="pulse"></span> SISTEMA ACTIVO EN VIVO</span>
+        </div>
+      </div>
+
+      <div class="admin-nav-right">
+        <button class="btn-admin-logout" style="margin-right: 8px;" (click)="refreshData()" title="Refrescar datos en vivo">
+          <i class="fa-solid fa-arrows-rotate" [class.fa-spin]="isRefreshing"></i> Actualizar BD
+        </button>
+        <button class="btn-admin-logout" (click)="logoutAdmin()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar Sesión
+        </button>
+      </div>
+    </header>
+
+    <!-- ADMIN NAVIGATION SUBTABS -->
+    <nav class="admin-tabbar">
+      <button 
+        class="admin-tab" 
+        [class.active]="activeSubTab === 'DASHBOARD'" 
+        (click)="setSubTab('DASHBOARD')">
+        <i class="fa-solid fa-chart-line"></i> Dashboard Principal ({{ users.length }})
+      </button>
+      <button 
+        class="admin-tab" 
+        [class.active]="activeSubTab === 'USERS'" 
+        (click)="setSubTab('USERS')">
+        <i class="fa-solid fa-users-gear"></i> Directorio de Usuarios ({{ users.length }})
+      </button>
+      <button 
+        class="admin-tab" 
+        [class.active]="activeSubTab === 'NETWORKS'" 
+        (click)="setSubTab('NETWORKS')">
+        <i class="fa-solid fa-share-nodes"></i> Redes & Plataformas ({{ getTotalSocialLinks() }})
+      </button>
+      <button 
+        class="admin-tab" 
+        [class.active]="activeSubTab === 'POSTS'" 
+        (click)="setSubTab('POSTS')">
+        <i class="fa-solid fa-file-shield"></i> Moderación de Contenido ({{ posts.length }})
+      </button>
+      <button 
+        class="admin-tab" 
+        [class.active]="activeSubTab === 'LOGS'" 
+        (click)="setSubTab('LOGS')">
+        <i class="fa-solid fa-list-ul"></i> Logs & Auditoría ({{ auditLogs.length }})
+      </button>
+    </nav>
+
+    <main class="admin-content-body">
+
+      <!-- SUBTAB 1: DASHBOARD PRINCIPAL & ANALÍTICAS COMPLETAS CON USUARIOS -->
+      <section *ngIf="activeSubTab === 'DASHBOARD'" class="admin-section">
+        
+        <!-- KPI METRICS GRID -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">{{ users.length }}</span>
+              <span class="kpi-label">Usuarios Registrados</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">{{ posts.length }}</span>
+              <span class="kpi-label">Publicaciones Totales</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-handshake"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">{{ metrics?.activeCollaborations || 1 }}</span>
+              <span class="kpi-label">Colaboraciones Activas</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">{{ metrics?.pendingClaims || 6 }}</span>
+              <span class="kpi-label">Reclamos Pendientes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS DIRECTORY TABLE (INCORPORADO EN DASHBOARD) -->
+        <div class="admin-card-panel margin-top-20">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-users"></i> Gestión y Control de Usuarios Registrados</h3>
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input 
+                type="text" 
+                [(ngModel)]="userSearch" 
+                placeholder="Buscar por usuario o correo..." 
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Email</th>
+                  <th>Nivel / Tier</th>
+                  <th class="text-right">Acciones de Gestión</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let u of filteredUsers()">
+                  <td>
+                    <div class="user-cell">
+                      <img [src]="u.avatarUrl" [alt]="u.username" class="user-avatar" />
+                      <div>
+                        <strong>{{ u.displayName || u.username }}</strong>
+                        <span class="username">@{{ u.username }} <span class="badge-role" *ngIf="u.isAdmin">ADMIN</span></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ u.email }}</td>
+                  <td><span class="badge-tier">{{ u.tier }}</span></td>
+                  <td class="text-right">
+                    <div class="action-buttons">
+                      <button class="btn-action danger" (click)="deleteUser(u)" title="Banear o eliminar cuenta"><i class="fa-solid fa-ban"></i> Banear</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="!filteredUsers().length">
+                  <td colspan="6" class="text-center empty-cell">No se encontraron usuarios coincidentes en la base de datos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PLATFORM DISTRIBUTION METRICS -->
+        <div class="admin-card-panel margin-top-20">
+          <h3><i class="fa-solid fa-chart-column"></i> Distribución de Publicaciones por Plataforma</h3>
+          <div class="platform-bars-grid" *ngIf="metrics">
+            <div class="platform-bar-item" *ngFor="let pKey of getPlatformKeys()">
+              <div class="bar-header">
+                <span class="p-name">{{ pKey }}</span>
+                <span class="p-count">{{ metrics?.platformDistribution?.[pKey] || 0 }} publicaciones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" [style.width.%]="(metrics?.totalPosts ? ((metrics?.platformDistribution?.[pKey] || 0) / metrics!.totalPosts * 100) : 0)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SUBTAB 2: USERS MANAGEMENT (DIRECTORIO EXCLUSIVO) -->
+      <section *ngIf="activeSubTab === 'USERS'" class="admin-section">
+        <div class="admin-card-panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-users-gear"></i> Directorio Completo de Usuarios Registrados</h3>
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input 
+                type="text" 
+                [(ngModel)]="userSearch" 
+                placeholder="Buscar por usuario o correo..." 
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+<thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Nivel / Tier</th>
+                    <th class="text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let u of filteredUsers()">
+                    <td>
+                      <div class="user-cell">
+                        <img [src]="u.avatarUrl" [alt]="u.username" class="user-avatar" />
+                        <div>
+                          <strong>{{ u.displayName || u.username }}</strong>
+                          <span class="username">@{{ u.username }} <span class="badge-role" *ngIf="u.isAdmin">ADMIN</span></span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{ u.email }}</td>
+                    <td><span class="badge-tier">{{ u.tier }}</span></td>
+                    <td class="text-right">
+                      <div class="action-buttons">
+                        <button class="btn-action danger" (click)="deleteUser(u)" title="Banear o eliminar cuenta"><i class="fa-solid fa-ban"></i> Banear</button>
+                      </div>
+                    </td>
+                  </tr>
+                <tr *ngIf="!filteredUsers().length">
+                  <td colspan="6" class="text-center empty-cell">No se encontraron usuarios coincidentes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBTAB 3: REDES SOCIALES & PLATAFORMAS CONECTADAS -->
+      <section *ngIf="activeSubTab === 'NETWORKS'" class="admin-section">
+        
+        <!-- NETWORKS KPI GRID -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-share-nodes"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">{{ getTotalSocialLinks() }}</span>
+              <span class="kpi-label">Enlaces Sociales Totales</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">{{ getVerifiedSocialLinksCount() }}</span>
+              <span class="kpi-label">Perfiles Verificados</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-value">8</span>
+              <span class="kpi-label">Plataformas Soportadas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATFORM FILTER PILLS -->
+        <div class="network-filters-panel margin-top-20">
+          <div class="filter-pills-row">
+            <button 
+              type="button" 
+              class="pill-btn" 
+              *ngFor="let plat of availablePlatforms"
+              [class.active]="selectedNetworkFilter === plat.key"
+              (click)="setNetworkFilter(plat.key)">
+              <i [class]="plat.icon"></i> {{ plat.label }}
+            </button>
+          </div>
+        </div>
+
+        <!-- USERS SOCIAL NETWORKS DIRECTORY TABLE -->
+        <div class="admin-card-panel margin-top-20">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-network-wired"></i> Control de Redes Sociales & Verificación de Plataformas</h3>
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input 
+                type="text" 
+                [(ngModel)]="networkSearch" 
+                placeholder="Buscar por creador o handle social..." 
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Creador</th>
+                  <th>Redes Conectadas</th>
+                  <th>Total Redes</th>
+                  <th>Estado de Verificación</th>
+                  <th class="text-right">Acciones de Verificación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let u of filteredUsersForNetworks()">
+                  <td>
+                    <div class="user-cell">
+                      <img [src]="u.avatarUrl" [alt]="u.username" class="user-avatar" />
+                      <div>
+                        <strong>{{ u.displayName || u.username }}</strong>
+                        <span class="username">@{{ u.username }}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="social-badges-row" *ngIf="u.socialLinks && u.socialLinks.length; else noLinks">
+                      <a 
+                        *ngFor="let link of u.socialLinks; let idx = index"
+                        [href]="link.url" 
+                        target="_blank" 
+                        class="social-pill-link"
+                        [class.verified]="link.verified"
+                        [title]="link.platform + ': ' + link.handle + (link.verified ? ' (Verificado)' : ' (Sin Verificar)')">
+                        <i [class]="getSocialIconClass(link.platform)"></i>
+                        <span>{{ link.handle }}</span>
+                        <i class="fa-solid fa-check-circle check-icon" *ngIf="link.verified"></i>
+                      </a>
+                    </div>
+                    <ng-template #noLinks>
+                      <span class="text-muted-sm"><i class="fa-solid fa-circle-minus"></i> Ninguna red vinculada</span>
+                    </ng-template>
+                  </td>
+                  <td>
+                    <span class="badge-count">{{ u.socialLinks ? u.socialLinks.length : 0 }} vinculada(s)</span>
+                  </td>
+                  <td>
+                    <span class="badge-status-verified" *ngIf="u.socialLinks && u.socialLinks.some(l => l.verified)">
+                      <i class="fa-solid fa-circle-check"></i> Verificado
+                    </span>
+                    <span class="badge-status-pending" *ngIf="!u.socialLinks || !u.socialLinks.some(l => l.verified)">
+                      <i class="fa-solid fa-clock"></i> Pendiente
+                    </span>
+                  </td>
+                  <td class="text-right">
+                    <div class="action-buttons" *ngIf="u.socialLinks && u.socialLinks.length">
+                      <button 
+                        *ngFor="let link of u.socialLinks; let idx = index"
+                        class="btn-action"
+                        [class.outline-warn]="link.verified"
+                        (click)="toggleVerifyUserSocial(u, idx)"
+                        [title]="'Alternar verificación para ' + link.platform">
+                        <i class="fa-solid" [class.fa-check]="!link.verified" [class.fa-xmark]="link.verified"></i>
+                        {{ link.platform }}: {{ link.verified ? 'Quitar' : 'Verificar' }}
+                      </button>
+                    </div>
+                    <span class="text-muted-sm" *ngIf="!u.socialLinks || !u.socialLinks.length">Sin enlaces</span>
+                  </td>
+                </tr>
+                <tr *ngIf="!filteredUsersForNetworks().length">
+                  <td colspan="5" class="text-center empty-cell">No se encontraron creadores con perfiles en la red seleccionada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SUBTAB 4: POST MODERATION -->
+      <section *ngIf="activeSubTab === 'POSTS'" class="admin-section">
+        <div class="admin-card-panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-file-shield"></i> Moderación de Publicaciones</h3>
+            <div class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input 
+                type="text" 
+                [(ngModel)]="postSearch" 
+                placeholder="Filtrar contenido o autor..." 
+              />
+            </div>
+          </div>
+
+          <div class="posts-admin-grid">
+            <div class="post-admin-card" *ngFor="let p of filteredPosts()">
+              <div class="post-head">
+                <span class="post-platform"><i class="fa-solid fa-globe"></i> {{ p.platform }}</span>
+                <span class="post-type">{{ p.postType }}</span>
+              </div>
+              <h4 *ngIf="p.title">{{ p.title }}</h4>
+              <p class="post-body">{{ p.content }}</p>
+              <div class="post-meta">
+                <span>Por <strong>@{{ p.authorUsername }}</strong></span>
+              </div>
+              <div class="post-actions">
+                <button class="btn-action danger full-width" (click)="deletePost(p)">
+                  <i class="fa-solid fa-trash"></i> Eliminar Publicación
+                </button>
+              </div>
+            </div>
+            <div class="empty-panel" *ngIf="!filteredPosts().length">
+              No hay publicaciones pendientes de revisión.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBTAB 5: LOGS & AUDIT -->
+      <section *ngIf="activeSubTab === 'LOGS'" class="admin-section">
+        <div class="admin-card-panel">
+          <h3><i class="fa-solid fa-list-ul"></i> Registro de Auditoría y Acciones del Sistema</h3>
+          <div class="logs-console">
+            <div class="log-entry" *ngFor="let log of auditLogs">
+              <span class="log-time">[{{ log.timestamp | date:'shortTime' }}]</span>
+              <span class="log-action">{{ log.action }}</span>
+              <span class="log-details">{{ log.details }}</span>
+            </div>
+            <div class="log-entry" *ngIf="!auditLogs.length">
+              <span class="log-details">No hay registros de auditoría almacenados.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>

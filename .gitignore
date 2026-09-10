@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+
+# Local secrets
+backend/.env
+backend/firebase-key.json
+
+# Local database/runtime files
+backend/database_local.json
+
+# Firebase local tooling
+.firebase/
+firebase-debug.log
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

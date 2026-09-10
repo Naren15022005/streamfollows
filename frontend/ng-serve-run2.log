@@ -1,0 +1,176 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 609.65 kB | 
+styles.css          | styles        |   5.02 kB | 
+
+                    | Initial total | 614.67 kB
+
+Application bundle generation complete. [15.031 seconds] - 2026-08-10T01:17:22.378Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 605.37 kB | 
+
+Application bundle generation complete. [3.631 seconds] - 2026-08-10T17:15:04.258Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+
+No output file changes.
+
+Application bundle generation complete. [2.344 seconds] - 2026-08-10T17:15:16.006Z
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [2.680 seconds] - 2026-08-10T17:15:38.148Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'validateStoredSession' does not exist on type 'AppComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:243:9:
+[37m      243 │     this.[32mvalidateStoredSession[37m();
+          ╵          [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 606.32 kB | 
+styles.css          | styles        |   5.02 kB | 
+
+                    | Initial total | 611.34 kB
+
+Application bundle generation complete. [2.976 seconds] - 2026-08-10T17:15:59.496Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 606.80 kB | 
+
+Application bundle generation complete. [3.781 seconds] - 2026-08-10T17:16:21.354Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 606.95 kB | 
+
+Application bundle generation complete. [2.941 seconds] - 2026-08-10T17:16:43.826Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 607.17 kB | 
+
+Application bundle generation complete. [2.851 seconds] - 2026-08-10T17:17:12.060Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 607.97 kB | 
+
+Application bundle generation complete. [3.621 seconds] - 2026-08-10T17:17:25.059Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 608.28 kB | 
+
+Application bundle generation complete. [2.398 seconds] - 2026-08-10T17:17:59.045Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 608.70 kB | 
+
+Application bundle generation complete. [2.183 seconds] - 2026-08-10T17:18:22.751Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 608.90 kB | 
+
+Application bundle generation complete. [2.285 seconds] - 2026-08-10T17:19:04.906Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 609.04 kB | 
+
+Application bundle generation complete. [2.234 seconds] - 2026-08-10T17:19:24.952Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 609.21 kB | 
+
+Application bundle generation complete. [2.282 seconds] - 2026-08-10T17:19:45.339Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 609.35 kB | 
+
+Application bundle generation complete. [2.343 seconds] - 2026-08-10T17:19:57.134Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 609.57 kB | 
+
+Application bundle generation complete. [0.826 seconds] - 2026-08-10T17:20:19.518Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 609.67 kB | 
+
+Application bundle generation complete. [0.878 seconds] - 2026-08-10T17:20:50.430Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 609.80 kB | 
+
+Application bundle generation complete. [0.641 seconds] - 2026-08-10T17:21:13.455Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [0.390 seconds] - 2026-08-10T17:21:45.743Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'PostTypeEnum'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/services/streamfollows.service.ts:73:47:
+[37m      73 │ ... PlatformEnum, postType?: [32mPostTypeEnum[37m, campaignType?: string):...
+         ╵                              [32m~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 609.80 kB | 
+styles.css          | styles        |   5.02 kB | 
+
+                    | Initial total | 614.82 kB
+
+Application bundle generation complete. [0.186 seconds] - 2026-08-10T17:22:48.299Z
+
+Page reload sent to client(s).

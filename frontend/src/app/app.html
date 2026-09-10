@@ -1,0 +1,863 @@
+<div class="app-layout" *ngIf="activeTab !== 'ADMIN'">
+  <!-- Toast Notification -->
+  <div class="toast-container" [class.toast-hiding]="toastHiding" *ngIf="toastMessage" (click)="dismissToast()">
+    <div class="toast-content">
+      <i class="fa-solid fa-circle-check"></i>
+      <span>{{ toastMessage }}</span>
+    </div>
+  </div>
+
+  <!-- Header Component with Page Switcher -->
+  <app-header 
+    [currentUser]="currentUser"
+    [isLoggedIn]="isLoggedIn"
+    [currentPage]="currentPage"
+    (openModalRequested)="onCreateRequested()"
+    (openAuthModal)="openAuth($event)"
+    (pageChanged)="setPage($event)">
+  </app-header>
+
+  <!-- PAGE 1: HOME (Landing Page Exclusiva para Visitantes y Presentación) -->
+  <ng-container *ngIf="currentPage === 'HOME'">
+    <app-landing-hero 
+      (openRegisterModal)="openAuth('REGISTER')"
+      (exploreRequested)="exploreApp()">
+    </app-landing-hero>
+  </ng-container>
+
+  <!-- PAGE 2: COMUNIDAD (Foro, Campañas y Marketplace) -->
+  <div *ngIf="currentPage === 'COMMUNITY'">
+    <!-- Navigation Tabs Bar -->
+    <nav class="main-nav-bar" role="tablist" aria-label="Secciones de la comunidad">
+      <button class="nav-tab" role="tab" [class.active]="activeTab === 'FEED'" [attr.aria-selected]="activeTab === 'FEED'" (click)="setTab('FEED')">
+        <span class="nav-tab-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fillOpacity=".5" d="M12.552 8a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2zm0 9a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2z"/><path fillOpacity=".8" d="M12.552 5a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2zm0 9a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2z"/><path d="M3.448 4.002a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1zm0 8.996a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1z"/></g></svg>
+        </span>
+        <span class="nav-tab-label">Feed Principal</span>
+      </button>
+      <button class="nav-tab" role="tab" [class.active]="activeTab === 'COLLABORATIONS'" [attr.aria-selected]="activeTab === 'COLLABORATIONS'" (click)="setTab('COLLABORATIONS')">
+        <span class="nav-tab-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 640 640"><path fill="currentColor" d="M300.9 117.2L184.3 246.8c-4.6 5.1-4.4 13 .5 17.9c30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9c6.8-.6 13.8 1.7 19 6.9L537.6 408l70.4-56V64l-112 64l-23.8-15.9A96.2 96.2 0 0 0 418.9 96h-70.4c-1.1 0-2.3 0-3.4.1c-16.9.9-32.8 8.5-44.2 21.1m-152.3 97.5L255.4 96h-39.6c-25.5 0-49.9 10.1-67.9 28.1L32 256v352l144-136l12.4 10.3c23 19.2 52 29.7 81.9 29.7H286l-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41h9c19.1 0 37.8-4.3 54.8-12.3L391 473c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32l17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1L344.1 283.7l-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0c-23-23-23.9-59.9-2.2-84z"/></svg>
+        </span>
+        <span class="nav-tab-label">Colaboraciones</span>
+      </button>
+      <button class="nav-tab" role="tab" [class.active]="activeTab === 'EVENTS'" [attr.aria-selected]="activeTab === 'EVENTS'" (click)="setTab('EVENTS')">
+        <span class="nav-tab-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16"><path fill="currentColor" fillRule="evenodd" d="M3.261 2.186c.337-.274.829-.154 1.044.223c.197.344.09.777-.21 1.035A5.99 5.99 0 0 0 2 8a5.99 5.99 0 0 0 2.095 4.556c.3.258.407.69.21 1.034c-.215.378-.707.498-1.044.223A7.49 7.49 0 0 1 .5 8a7.49 7.49 0 0 1 2.761-5.814m8.434.223c-.197.344-.09.777.21 1.035A5.99 5.99 0 0 1 14 8a5.99 5.99 0 0 1-2.095 4.556c-.3.258-.407.69-.21 1.034c.215.378.707.498 1.044.223A7.49 7.49 0 0 0 15.5 8a7.49 7.49 0 0 0-2.761-5.814c-.337-.274-.829-.154-1.044.223M4.759 4.878c.315-.327.837-.21 1.062.184c.19.33.097.744-.144 1.04A3 3 0 0 0 5 8c0 .72.254 1.381.677 1.898c.241.296.333.71.144 1.04c-.225.394-.747.511-1.062.184A4.5 4.5 0 0 1 3.5 8c0-1.213.48-2.313 1.26-3.122m5.42.184c-.19.33-.098.744.144 1.04C10.746 6.618 11 7.28 11 8s-.254 1.381-.677 1.898c-.242.296-.333.71-.144 1.04c.225.394.747.511 1.062.184A4.5 4.5 0 0 0 12.5 8c0-1.213-.48-2.313-1.26-3.122c-.314-.327-.836-.21-1.061.184M8 9.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 0 0 0 3" clipRule="evenodd"/></svg>
+        </span>
+        <span class="nav-tab-label">Directos</span>
+      </button>
+      <button class="nav-tab" role="tab" [class.active]="activeTab === 'PLATFORMS'" [attr.aria-selected]="activeTab === 'PLATFORMS'" (click)="setTab('PLATFORMS')">
+        <span class="nav-tab-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><g fill="currentColor"><path d="M1.5 32h14a.5.5 0 0 0 0-1h-14a.5.5 0 0 1-.5-.5v-29a.5.5 0 0 1 .5-.5h21a.5.5 0 0 1 .5.5v5a.5.5 0 0 0 1 0v-5c0-.827-.673-1.5-1.5-1.5h-21C.673 0 0 .673 0 1.5v29c0 .827.673 1.5 1.5 1.5"/><path d="M18 10.5v20c0 .827.673 1.5 1.5 1.5h11c.827 0 1.5-.673 1.5-1.5v-20c0-.827-.673-1.5-1.5-1.5h-11c-.827 0-1.5.673-1.5 1.5m13 0v20a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-20a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5"/><circle cx="12" cy="28" r="1"/><circle cx="25" cy="28" r="1"/></g></svg>
+        </span>
+        <span class="nav-tab-label">Plataformas</span>
+      </button>
+      <button *ngIf="isLoggedIn" class="nav-tab" role="tab" [class.active]="activeTab === 'PROFILE'" [attr.aria-selected]="activeTab === 'PROFILE'" (click)="setTab('PROFILE')">
+        <span class="nav-tab-icon"><i class="fa-solid fa-user"></i></span>
+        <span class="nav-tab-label">Mi Perfil</span>
+      </button>
+    </nav>
+
+    <!-- Main Container Layout (3 Columns Grid Architecture) -->
+    <div class="main-container" [class.full-width]="activeTab !== 'FEED' && activeTab !== 'COLLABORATIONS'">
+      <!-- Center Feed & Content Area -->
+      <div class="feed-area" [ngSwitch]="activeTab">
+
+        <!-- TAB 1: FEED (Todo lo compartido al día + campañas y objetivos) -->
+        <div *ngSwitchCase="'FEED'">
+          <!-- Create Quick Post Box -->
+          <div class="create-post-card glass-panel" [class.expanded]="feedComposerExpanded">
+            <div class="create-input-row">
+              <div class="feed-composer-group">
+                <button type="button" class="feed-composer-icon feed-plus-btn" (click)="toggleFeedMenu()" [class.active]="feedMenuOpen" title="Más opciones de publicación" aria-label="Más opciones">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+                <button type="button" class="feed-composer-icon feed-sticker-quick" (click)="feedQuickStickers()" [class.active]="feedShowPicker" title="Stickers y GIFs" aria-label="Stickers y GIFs">
+                  <i class="fa-solid fa-face-grin-stars"></i>
+                </button>
+                <textarea
+                  class="feed-composer-textarea"
+                  rows="1"
+                  maxlength="280"
+                  [(ngModel)]="postDraft.content"
+                  (keydown.ctrl.enter)="submitNewPost()"
+                  placeholder="Publica tu estado"></textarea>
+                <div class="feed-submit-stack">
+                  <span class="feed-counter" [class.warn]="postDraft.content.length > 250">{{ postDraft.content.length }}/280</span>
+                  <button class="btn-primary feed-submit" (click)="submitNewPost()" [disabled]="!postDraft.content.trim() && !postDraft.media.length && !postDraft.imageUrl && !postDraft.videoUrl && !postDraft.documentUrl && !postDraft.targetLink && !postDraft.poll">
+                    <i class="fa-solid fa-paper-plane"></i> <span class="feed-submit-label">Publicar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Menú de opciones de publicación -->
+            <div class="feed-plus-menu" *ngIf="feedMenuOpen" (click)="$event.stopPropagation()">
+              <label class="feed-menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Documentos</span>
+                <input type="file" (change)="feedOnAttachmentSelected($event)" hidden />
+              </label>
+              <label class="feed-menu-item">
+                <i class="fa-solid fa-photo-film"></i>
+                <span>Fotos y videos</span>
+                <input type="file" accept="image/*,video/*" (change)="feedOnAttachmentSelected($event)" hidden />
+              </label>
+              <button type="button" class="feed-menu-item" (click)="feedToggleLink()">
+                <i class="fa-solid fa-link"></i>
+                <span>Links</span>
+              </button>
+              <button type="button" class="feed-menu-item" (click)="toggleFeedPoll()">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span>Encuestas</span>
+              </button>
+              <button type="button" class="feed-menu-item" (click)="feedGoCreateEvent()">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Eventos</span>
+              </button>
+              <button type="button" class="feed-menu-item" (click)="feedQuickStickers()">
+                <i class="fa-solid fa-icons"></i>
+                <span>Crear stickers</span>
+              </button>
+            </div>
+
+            <div class="feed-image-preview" *ngIf="postDraft.imageUrl">
+                <img [src]="postDraft.imageUrl" alt="Imagen adjunta" />
+                <span class="feed-image-label"><i class="fa-solid fa-image"></i> Imagen adjunta</span>
+                <button class="feed-image-remove" (click)="feedRemoveImage()" type="button" aria-label="Quitar imagen">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <div class="feed-video-preview" *ngIf="postDraft.videoUrl">
+                <video controls [src]="postDraft.videoUrl"></video>
+                <span class="feed-image-label"><i class="fa-solid fa-video"></i> Video adjunto</span>
+                <button class="feed-image-remove" (click)="feedRemoveVideo()" type="button" aria-label="Quitar video">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <div class="feed-doc-row" *ngIf="postDraft.documentName">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>{{ postDraft.documentName }}</span>
+                <button class="feed-image-remove" (click)="feedRemoveDocument()" type="button" aria-label="Quitar documento">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <div class="feed-poll-editor" *ngIf="feedPollOpen && postDraft.poll">
+                <div class="feed-poll-head">
+                  <span><i class="fa-solid fa-square-poll-vertical"></i> Nueva encuesta</span>
+                  <button type="button" (click)="toggleFeedPoll()" aria-label="Quitar encuesta">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+                <input class="feed-poll-question" [(ngModel)]="postDraft.poll.question" placeholder="Pregunta de la encuesta..." maxlength="120" />
+                <div class="feed-poll-options">
+                  <div class="feed-poll-option" *ngFor="let o of postDraft.poll.options; let i = index">
+                    <input [(ngModel)]="o.label" [placeholder]="'Opción ' + (i + 1)" maxlength="60" (keydown.enter)="feedAddPollOption()" />
+                    <button type="button" class="feed-poll-remove" (click)="feedRemovePollOption(i)" *ngIf="postDraft.poll.options.length > 2" aria-label="Quitar opción">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="feed-poll-add" (click)="feedAddPollOption()" *ngIf="postDraft.poll.options.length < 5">
+                  <i class="fa-solid fa-plus"></i> Añadir opción
+                </button>
+              </div>
+
+<div class="feed-media-grid" *ngIf="postDraft.media.length">
+                <div class="feed-media-item" [class.feed-media-sticker-item]="m.type === 'STICKER'" *ngFor="let m of postDraft.media; let i = index">
+                  <img *ngIf="m.type !== 'EMOJI'" [class.feed-media-sticker]="m.type === 'STICKER'" [src]="m.url" alt="Adjunto" />
+                  <span class="feed-media-emoji" *ngIf="m.type === 'EMOJI'">{{ m.emoji }}</span>
+                  <button class="feed-media-remove" (click)="feedRemoveMedia(i)" type="button" aria-label="Quitar adjunto">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="feed-link-row" *ngIf="feedShowLink">
+                <i class="fa-solid fa-link"></i>
+                <input type="url" [(ngModel)]="postDraft.targetLink" placeholder="Pega el enlace (Twitch, YouTube, tu canal...)" />
+                <button class="feed-link-close" (click)="feedToggleLink()" type="button" aria-label="Quitar enlace">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <div class="feed-composer-toolbar">
+                <div class="feed-tools">
+                  <span class="feed-tool-hint"><i class="fa-solid fa-circle-info"></i> Usa el botón + para adjuntar</span>
+                </div>
+              </div>
+
+              <div class="feed-picker-wrap" *ngIf="feedShowPicker">
+                <app-media-picker [currentUserId]="currentUser.id" (pick)="feedAddMedia($event)"></app-media-picker>
+              </div>
+          </div>
+
+          <!-- Post Stream -->
+          <div class="posts-stream">
+            <div *ngFor="let post of posts" class="post-card glass-panel">
+              <div class="post-header">
+                <div class="author-info">
+                  <img [src]="post.authorAvatarUrl" [alt]="post.authorUsername" class="avatar-sm" />
+                  <div>
+                    <div class="author-row">
+                      <span class="author-name">@{{ post.authorUsername }}</span>
+                      <span [class]="'badge ' + getPlatformClass(post.platform)">
+                        <i [class]="getPlatformIcon(post.platform)"></i> {{ post.platform }}
+                      </span>
+                      <span *ngIf="post.category" class="category-pill">#{{ post.category }}</span>
+                    </div>
+                    <span class="post-time">{{ post.createdAt | date:'shortTime' }}</span>
+                  </div>
+                </div>
+
+                <span class="live-badge" *ngIf="post.isLive">
+                  <i class="fa-solid fa-circle"></i> EN VIVO
+                </span>
+              </div>
+
+              <div class="post-body">
+                <span *ngIf="post.campaignType" class="campaign-type-badge"
+                      [style.--type-accent]="getCampaignInfo(post.campaignType).accent">
+                  <i [class]="'fa-solid ' + getCampaignInfo(post.campaignType).icon"></i> {{ getCampaignInfo(post.campaignType).label }}
+                </span>
+                <h3 class="post-title" *ngIf="post.title">{{ post.title }}</h3>
+                <p class="post-content" *ngIf="post.content">{{ post.content }}</p>
+
+                <div *ngIf="post.requestedActions?.length" class="action-pills">
+                  <span class="action-pill-label"><i class="fa-solid fa-list-check"></i> Acciones para apoyar:</span>
+                  <span *ngFor="let action of post.requestedActions" class="action-pill">
+                    {{ getActionsLabel(action) }}
+                  </span>
+                </div>
+
+                <div *ngIf="post.roleNeeded" class="role-needed"
+                     [style.--role-accent]="getRoleInfo(post.roleNeeded).accent">
+                  <i [class]="'fa-solid ' + getRoleInfo(post.roleNeeded).icon"></i>
+                  Busca: {{ getRoleInfo(post.roleNeeded).label }}
+                </div>
+
+                <div *ngIf="post.targetLink" class="post-link-button">
+                  <a [href]="post.targetLink" target="_blank" rel="noopener noreferrer"
+                     class="link-btn"
+                     [style.--link-accent]="getSiteInfo(post.targetLink).accent">
+                    <i [class]="getSiteInfo(post.targetLink).icon"></i>
+                    <span>Redirigir a {{ getSiteInfo(post.targetLink).name }}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square link-btn-arrow"></i>
+                  </a>
+                </div>
+
+                <div *ngIf="post.imageUrl" class="post-image">
+                  <img [src]="post.imageUrl" [alt]="post.title" />
+                </div>
+
+                <div *ngIf="getVideoEmbed(post.videoUrl) as embed" class="post-video">
+                  <iframe [src]="safeVideoUrl(embed)" allowfullscreen frameborder="0"></iframe>
+                </div>
+                <div *ngIf="post.videoUrl && !getVideoEmbed(post.videoUrl)" class="post-video">
+                  <video [src]="post.videoUrl" controls preload="metadata"></video>
+                </div>
+
+                <a *ngIf="post.documentUrl && post.documentName" class="post-doc-row" [href]="post.documentUrl" download>
+                  <i class="fa-solid fa-file-lines"></i>
+                  <span>{{ post.documentName }}</span>
+                  <i class="fa-solid fa-download"></i>
+                </a>
+
+                <div *ngIf="post.poll" class="post-poll">
+                  <div class="post-poll-question">
+                    <i class="fa-solid fa-square-poll-vertical text-primary"></i>
+                    <h4>{{ post.poll.question }}</h4>
+                  </div>
+                  <div class="post-poll-options">
+                    <div
+                      class="poll-option-result"
+                      *ngFor="let opt of post.poll.options; let i = index"
+                      [class.voted]="hasVotedPoll(post, i)">
+                      <div class="poll-option-label">
+                        <span>{{ opt.label }}</span>
+                        <span class="poll-option-count">{{ opt.votes }} voto(s) · {{ pollPercent(post, i) }}%</span>
+                      </div>
+                      <div class="poll-bar-track">
+                        <div class="poll-bar" [style.width.%]="pollPercent(post, i)"></div>
+                      </div>
+                      <button
+                        class="poll-vote-btn"
+                        *ngIf="!hasVotedPoll(post, i)"
+                        (click)="votePoll(post, i)">
+                        <i class="fa-solid fa-check"></i> Votar
+                      </button>
+                    </div>
+                  </div>
+                  <span class="poll-closed-hint" *ngIf="hasVotedPoll(post, 0)">
+                    <i class="fa-solid fa-check-circle"></i> Tu voto fue registrado
+                  </span>
+                </div>
+
+                <div class="post-media-grid" *ngIf="post.media?.length">
+                  <div class="post-media-item" [class.post-media-sticker-item]="m.type === 'STICKER'" *ngFor="let m of post.media">
+                    <img *ngIf="m.type !== 'EMOJI'" [class.post-media-sticker]="m.type === 'STICKER'" [src]="m.url" [alt]="'Multimedia del post'" loading="lazy" />
+                    <span class="post-media-emoji" *ngIf="m.type === 'EMOJI'">{{ m.emoji }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="post-actions">
+                <button class="action-btn" [class.liked]="post.likedBy.includes(currentUser.id)" (click)="toggleLike(post)">
+                  <i class="fa-heart" [class.fa-solid]="post.likedBy.includes(currentUser.id)" [class.fa-regular]="!post.likedBy.includes(currentUser.id)"></i>
+                  <span>{{ post.likesCount }} Likes</span>
+                </button>
+
+                <button class="action-btn" (click)="toggleComments(post.id)">
+                  <i class="fa-regular fa-comment"></i>
+                  <span>{{ post.commentsCount }} Comentarios</span>
+                </button>
+
+                <button class="btn-primary btn-support" *ngIf="post.postType !== PostTypeEnum.SOCIAL" (click)="claimSupport(post)">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Apoyar Objetivo</span>
+                </button>
+              </div>
+
+              <!-- Comments -->
+              <div *ngIf="activeComments[post.id]" class="comments-thread">
+                <div class="comments-list">
+                  <div *ngFor="let comment of activeComments[post.id]" class="comment-item">
+                    <img [src]="comment.authorAvatarUrl" class="avatar-xs" />
+                    <div class="comment-bubble">
+                      <span class="comment-author">@{{ comment.authorUsername }}</span>
+                      <p class="comment-text">{{ comment.content }}</p>
+                      <span class="comment-emoji" *ngIf="comment.emoji">{{ comment.emoji }}</span>
+                      <img *ngIf="comment.gifUrl" [class.comment-media-sticker]="comment.mediaType === 'STICKER'" [class.comment-media]="comment.mediaType !== 'STICKER'" [src]="comment.gifUrl" alt="Adjunto del comentario" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="add-comment-row">
+                  <input type="text" placeholder="Escribe tu feedback o mensaje..." [(ngModel)]="newCommentText[post.id]" (keyup.enter)="submitComment(post.id)" />
+                  <div class="comment-media-preview" *ngIf="commentMedia[post.id]">
+                    <img *ngIf="commentMedia[post.id].type !== 'EMOJI'" [class.preview-sticker]="commentMedia[post.id].type === 'STICKER'" [src]="commentMedia[post.id].url" alt="Adjunto" />
+                    <span *ngIf="commentMedia[post.id].type === 'EMOJI'">{{ commentMedia[post.id].emoji }}</span>
+                    <button (click)="clearCommentMedia(post.id)" type="button" aria-label="Quitar adjunto">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                  <button class="comment-sticker-btn" (click)="toggleCommentPicker(post.id)" [class.active]="showCommentPicker[post.id]" title="Sticker o GIF">
+                    <i class="fa-solid fa-face-grin-stars"></i>
+                  </button>
+                  <button class="btn-primary btn-sm" (click)="submitComment(post.id)"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+
+                <div class="comment-picker-wrap" *ngIf="showCommentPicker[post.id]">
+                  <app-media-picker [currentUserId]="currentUser.id" (pick)="onCommentMediaPick(post.id, $event)"></app-media-picker>
+</div>
+              </div>
+
+        </div>
+
+        <!-- TAB 2: COLLABORATIONS MARKETPLACE -->
+        <ng-container *ngSwitchCase="'COLLABORATIONS'">
+          <!-- Filters Bar -->
+          <div class="marketplace-filters glass-panel">
+            <div class="filter-field">
+              <label for="role-filter"><i class="fa-solid fa-user-tie"></i> Rol que buscas</label>
+              <div class="select-wrap">
+                <select id="role-filter" [(ngModel)]="selectedCollabRole" (ngModelChange)="loadCollaborations()">
+                  <option [ngValue]="'ALL'">Todos los roles</option>
+                  <option *ngFor="let cr of collabRolesList" [ngValue]="cr">{{ getRoleInfo(cr).label }}</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="status-filter"><i class="fa-solid fa-flag"></i> Estado</label>
+              <div class="select-wrap">
+                <select id="status-filter" [(ngModel)]="selectedCollabStatus" (ngModelChange)="loadCollaborations()">
+                  <option value="ALL">Todos los estados</option>
+                  <option *ngFor="let cs of collabStatuses" [value]="cs.key">{{ cs.label }}</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-chevron"></i>
+              </div>
+            </div>
+
+            <div class="filter-summary">
+              <span class="filter-result-count">
+                <i class="fa-solid fa-list-check"></i>
+                {{ collaborations.length }} de {{ allCollaborations.length }} colaboraciones
+              </span>
+              <button *ngIf="hasCollabFilters()" class="filter-reset-btn" (click)="resetCollabFilters()">
+                <i class="fa-solid fa-rotate-left"></i> Limpiar filtros
+              </button>
+              <button class="btn-primary btn-create-goal" (click)="openCreateCollab()">
+                <i class="fa-solid fa-plus"></i> Publicar Colaboración
+              </button>
+            </div>
+          </div>
+
+          <div class="collab-grid" *ngIf="collaborations.length > 0">
+            <div *ngFor="let collab of collaborations" class="collab-card glass-panel">
+              <div class="collab-card-top">
+                <div class="collab-header">
+                  <img [src]="collab.authorAvatarUrl" class="avatar-sm" />
+                  <div class="collab-author-meta">
+                    <h4>@{{ collab.authorUsername }}</h4>
+                    <span class="collab-meta-line">
+                      <span class="collab-category"><i class="fa-solid fa-tag"></i> {{ collab.category }}</span>
+                      <span class="collab-date">· {{ collab.createdAt | date:'dd MMM' }}</span>
+                    </span>
+                  </div>
+                </div>
+                <span [class]="'status-badge status-' + collab.status.toLowerCase()">
+                  <i class="fa-solid fa-circle"></i> {{ collab.status === 'ABIERTA' ? 'Abierta' : collab.status === 'EN_PROCESO' ? 'En Proceso' : 'Completada' }}
+                </span>
+              </div>
+
+              <div class="role-pill" [style.--role-accent]="getRoleInfo(collab.roleNeeded).accent">
+                <i [class]="'fa-solid ' + getRoleInfo(collab.roleNeeded).icon"></i>
+                Busco: {{ getRoleInfo(collab.roleNeeded).label }}
+              </div>
+
+              <h3 class="collab-title">{{ collab.title }}</h3>
+              <p class="collab-desc">{{ collab.description }}</p>
+
+              <div class="collab-footer">
+                <span class="applicants-count">
+                  <i class="fa-solid fa-users"></i>
+                  <strong>{{ collab.applicantsCount }}</strong> postulante{{ collab.applicantsCount === 1 ? '' : 's' }}
+                </span>
+                <button
+                  class="btn-primary btn-sm btn-apply"
+                  [class.btn-applied]="hasApplied(collab)"
+                  [disabled]="hasApplied(collab) || collab.authorId === currentUser.id || collab.status === 'COMPLETADA'"
+                  (click)="applyToCollab(collab)">
+                  <i [class]="hasApplied(collab) ? 'fa-solid fa-check' : 'fa-solid fa-paper-plane'"></i>
+                  {{ hasApplied(collab) ? 'Postulado' : collab.authorId === currentUser.id ? 'Es tuya' : collab.status === 'COMPLETADA' ? 'Completada' : 'Postularme' }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="collaborations.length === 0" class="empty-state glass-panel">
+            <i class="fa-solid fa-handshake"></i>
+            <h3>No hay colaboraciones con estos filtros</h3>
+            <p>Prueba con otros filtros o publica la tuya para encontrar al equipo ideal.</p>
+            <div class="empty-actions">
+              <button *ngIf="hasCollabFilters()" class="btn-secondary" (click)="resetCollabFilters()">
+                <i class="fa-solid fa-rotate-left"></i> Limpiar filtros
+              </button>
+              <button class="btn-primary" (click)="openCreateCollab()">
+                <i class="fa-solid fa-plus"></i> Publicar Colaboración
+              </button>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- TAB 4: EVENTS CALENDAR -->
+        <ng-container *ngSwitchCase="'EVENTS'">
+          <div class="events-list">
+            <div *ngFor="let evt of events" class="event-card glass-panel">
+              <div class="event-time-box">
+                <i class="fa-solid fa-clock"></i>
+                <span>{{ evt.scheduledAt | date:'short' }}</span>
+              </div>
+              <div class="event-details">
+                <h3>{{ evt.title }}</h3>
+                <p>Por <strong>@{{ evt.creatorUsername }}</strong> en <span [class]="'badge ' + getPlatformClass(evt.platform)">{{ evt.platform }}</span></p>
+              </div>
+              <button class="btn-secondary" (click)="isLoggedIn ? showToast('Recordatorio activado.') : openAuth('REGISTER')">
+                <i class="fa-solid fa-bell"></i> Recordarme ({{ evt.remindersCount }})
+              </button>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- TAB 5: PLATFORMS (Explorar redes por plataforma) -->
+        <ng-container *ngSwitchCase="'PLATFORMS'">
+          <div class="platforms-grid">
+            <button
+              *ngFor="let pc of platformCards"
+              class="platform-card"
+              [class.active]="selectedPlatform === pc.key"
+              [style.--platform-accent]="pc.accent"
+              (click)="explorePlatform(pc.key)">
+              <span class="platform-card-icon"><i [class]="pc.icon"></i></span>
+              <span class="platform-card-name">{{ pc.label }}</span>
+              <span class="platform-card-desc">{{ pc.desc }}</span>
+              <span class="platform-card-count">{{ countPostsByPlatform(pc.key) }} publicaciones</span>
+              <span class="platform-card-cta"><i class="fa-solid fa-compass"></i> Explorar feed</span>
+            </button>
+          </div>
+        </ng-container>
+
+        <!-- TAB 6: PROFILE (Mi perfil de creador) -->
+        <div *ngSwitchCase="'PROFILE'">
+          <div *ngIf="currentUser" class="profile-view">
+            <!-- BANNER CONTAINER - SEPARADO -->
+            <div class="profile-banner-container glass-panel" [class.expanded]="bannerExpanded" (click)="toggleBanner()" title="Click para expandir">
+              <div class="profile-banner" [style.background-image]="'url(' + (currentUser.bannerUrl || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1000&q=80') + ')'">
+                <div class="banner-overlay"></div>
+                <div class="banner-actions">
+                  <label class="btn-edit-profile banner-upload-btn" title="Cambiar portada" (click)="$event.stopPropagation()">
+                    <i class="fa-solid fa-camera-retro"></i> Portada
+                    <input type="file" accept="image/*" (change)="onBannerSelected($event)" hidden />
+                  </label>
+                  <button class="btn-edit-profile" (click)="$event.stopPropagation(); openEditProfile()">
+                    <i class="fa-solid fa-pen"></i> Editar Perfil
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROFILE INFO CONTAINER - DEBAJO DEL BANNER -->
+            <div class="profile-info-container">
+              <div class="profile-avatar-section">
+                <div class="profile-avatar-wrap">
+                  <img [src]="currentUser.avatarUrl" [alt]="currentUser.username" class="profile-avatar" />
+                  <span class="online-indicator"></span>
+                  <label class="avatar-upload-btn" title="Cambiar foto de perfil">
+                    <i class="fa-solid fa-camera"></i>
+                    <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
+                  </label>
+                </div>
+                <div class="profile-head-info">
+                  <h2 class="profile-name">
+                    {{ currentUser.displayName }}
+                    <i class="fa-solid fa-circle-check verified-icon"></i>
+                  </h2>
+                  <span class="profile-handle">@{{ currentUser.username }}</span>
+                  <div class="profile-tags">
+                    <span class="tier-tag"><i class="fa-solid fa-medal"></i> {{ currentUser.tier }}</span>
+                    <span class="country-tag" *ngIf="currentUser.country"><i class="fa-solid fa-location-dot"></i> {{ currentUser.country }}</span>
+                    <span class="country-tag" *ngIf="currentUser.mainPlatform"><i class="fa-solid fa-gamepad"></i> {{ currentUser.mainPlatform }}</span>
+                  </div>
+                  <div class="social-hero-badges" *ngIf="currentUser.socialLinks?.length" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                    <a *ngFor="let link of currentUser.socialLinks" [href]="link.url" target="_blank" rel="noopener" class="social-pill-link" [title]="'Visitar ' + platformLabel(link.platform)" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #ffffff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s ease;">
+                      <i [class]="getPlatformIcon(link.platform)"></i>
+                      <span>{{ platformLabel(link.platform) }}</span>
+                      <i class="fa-solid fa-check-circle" *ngIf="link.verified" style="color: #10b981; font-size: 11px;"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <p class="profile-bio">{{ currentUser.bio || 'Aún no has escrito tu bio. Edita tu perfil para presentarte a la comunidad.' }}</p>
+            </div>
+
+            <div class="profile-sections">
+              <div class="profile-section glass-panel" *ngIf="hasMetrics()">
+                <h5 class="section-title"><i class="fa-solid fa-chart-line"></i> Métricas del Canal</h5>
+                <div class="metrics-grid">
+                  <div class="metric-item">
+                    <strong>{{ currentUser.metrics.followersCount }}</strong>
+                    <span>Seguidores</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong>{{ currentUser.metrics.avgViews }}</strong>
+                    <span>Views promedio</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong>{{ currentUser.metrics.avgLiveViewers }}</strong>
+                    <span>Viewers en vivo</span>
+                  </div>
+                  <div class="metric-item">
+                    <strong>{{ currentUser.metrics.videosCount }}</strong>
+                    <span>Videos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile-tabbar" role="tablist" aria-label="Secciones del perfil">
+                <button
+                  type="button"
+                  role="tab"
+                  class="nav-tab profile-tab"
+                  [class.active]="profileTab === 'POSTS'"
+                  [attr.aria-selected]="profileTab === 'POSTS'"
+                  (click)="setProfileTab('POSTS')">
+                  <span class="nav-tab-icon"><i class="fa-solid fa-comment"></i></span>
+                  <span class="nav-tab-label">Publicaciones</span>
+                  <span class="tab-count">{{ countMyPosts() }}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="nav-tab profile-tab"
+                  [class.active]="profileTab === 'COLLABS'"
+                  [attr.aria-selected]="profileTab === 'COLLABS'"
+                  (click)="setProfileTab('COLLABS')">
+                  <span class="nav-tab-icon"><i class="fa-solid fa-handshake-angle"></i></span>
+                  <span class="nav-tab-label">Colaboraciones</span>
+                  <span class="tab-count">{{ countMyCollabs() }}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="nav-tab profile-tab"
+                  [class.active]="profileTab === 'SOCIALS'"
+                  [attr.aria-selected]="profileTab === 'SOCIALS'"
+                  (click)="setProfileTab('SOCIALS')">
+                  <span class="nav-tab-icon"><i class="fa-solid fa-share-nodes"></i></span>
+                  <span class="nav-tab-label">Redes Conectadas</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="nav-tab profile-tab"
+                  [class.active]="profileTab === 'NICHE'"
+                  [attr.aria-selected]="profileTab === 'NICHE'"
+                  (click)="setProfileTab('NICHE')">
+                  <span class="nav-tab-icon"><i class="fa-solid fa-tags"></i></span>
+                  <span class="nav-tab-label">Mis Nichos</span>
+                </button>
+</div>
+
+              <!-- Profile Tab Panels -->
+              <div [ngSwitch]="profileTab">
+
+                <!-- POSTS TAB PANEL -->
+                <div class="profile-tab-panel" *ngSwitchCase="'POSTS'">
+                <div class="profile-section glass-panel">
+                  <h5 class="section-title"><i class="fa-solid fa-comment"></i> Mis Publicaciones</h5>
+                  <div class="posts-grid">
+                    <article class="post-card own-post" *ngFor="let post of filterByAuthor(allPosts, currentUser.id)">
+                      <div class="post-header">
+                        <span class="post-platform" [style.--platform-accent]="getPlatformColor(post.platform)">
+                          <i [class]="getPlatformIcon(post.platform)"></i> {{ post.platform }}
+                        </span>
+                        <span class="post-type">{{ post.postType }}</span>
+                      </div>
+                      <h4 *ngIf="post.title" class="post-title">{{ post.title }}</h4>
+                      <p class="post-content" *ngIf="post.content">{{ post.content }}</p>
+                      <div class="post-meta">
+                        <span>{{ post.likesCount }} <i class="fa-regular fa-heart"></i></span>
+                        <span>{{ post.commentsCount }} <i class="fa-regular fa-comment"></i></span>
+                        <span>{{ post.createdAt | date:'shortDate' }}</span>
+                      </div>
+                    </article>
+                    <div class="empty-state" *ngIf="!filterByAuthor(allPosts, currentUser.id).length">
+                      <i class="fa-solid fa-file-lines"></i>
+                      <p>No tienes publicaciones aún.</p>
+                      <button class="btn-primary" (click)="onCreateRequested()">
+                        <i class="fa-solid fa-plus"></i> Crear tu primera publicación
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- COLLABS TAB PANEL -->
+                <div class="profile-tab-panel" *ngSwitchCase="'COLLABS'">
+                <h5 class="section-title"><i class="fa-solid fa-handshake-angle"></i> Mis Colaboraciones</h5>
+                <div class="collabs-grid">
+                  <article class="collab-card own-collab" *ngFor="let collab of filterCollabsByAuthor(allCollaborations, currentUser.id)">
+                    <div class="collab-header">
+                      <span class="collab-role" [style.--role-accent]="getRoleColor(collab.roleNeeded)">
+                        <i [class]="getRoleIcon(collab.roleNeeded)"></i> {{ getRoleLabel(collab.roleNeeded) }}
+                      </span>
+                      <span class="collab-status" [class.open]="collab.status === 'ABIERTA'">
+                        {{ collab.status }}
+                      </span>
+                    </div>
+                    <h4 class="collab-title">{{ collab.title }}</h4>
+                    <p class="collab-desc">{{ collab.description }}</p>
+                    <div class="collab-meta">
+                      <span>{{ collab.applicantsCount || 0 }} postulantes</span>
+                      <span class="collab-category">{{ collab.category }}</span>
+                    </div>
+                  </article>
+                  <div class="empty-state" *ngIf="!filterCollabsByAuthor(allCollaborations, currentUser.id).length">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                    <p>No has publicado colaboraciones.</p>
+                    <button class="btn-primary" (click)="openCreateCollab()">
+                      <i class="fa-solid fa-plus"></i> Publicar colaboración
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+                <!-- SOCIALS TAB PANEL -->
+                <div class="profile-tab-panel" *ngSwitchCase="'SOCIALS'">
+                <h5 class="section-title"><i class="fa-solid fa-share-nodes"></i> Redes Conectadas</h5>
+                <div class="socials-add-area">
+                  <button class="add-social-btn" *ngIf="!addingSocial" (click)="startAddSocial()" aria-label="Agregar red">
+                    <i class="fa-solid fa-plus"></i> Agregar red
+                  </button>
+                  <div class="social-url-form" *ngIf="addingSocial">
+                    <i class="fa-solid fa-link form-icon"></i>
+                    <input
+                      type="url"
+                      [(ngModel)]="newSocialUrl"
+                      (keyup.enter)="addSocialByUrl()"
+                      (keyup.escape)="cancelAddSocial()"
+                      placeholder="Pega el link de tu canal (twitch.tv/tucanal...)"
+                      autofocus
+                    />
+                    <button class="social-url-save" (click)="addSocialByUrl()" aria-label="Guardar red">
+                      <i class="fa-solid fa-check"></i>
+                    </button>
+                    <button class="social-url-cancel" (click)="cancelAddSocial()" aria-label="Cancelar">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="socials-grid" *ngIf="currentUser.socialLinks.length">
+                  <a class="social-card" *ngFor="let link of currentUser.socialLinks" [href]="link.url" target="_blank" rel="noopener" [title]="'Visitar ' + platformLabel(link.platform)">
+                    <span class="social-card-icon" [class]="getPlatformClass(link.platform)">
+                      <i [class]="getPlatformIcon(link.platform)"></i>
+                    </span>
+                    <div class="social-card-title">
+                      <strong>{{ platformLabel(link.platform) }}</strong>
+                      <span class="social-card-handle">@{{ link.handle }}</span>
+                    </div>
+                    <button class="social-card-remove" (click)="removeSocialLink(link); $event.preventDefault(); $event.stopPropagation()" aria-label="Desconectar red" title="Desconectar">
+                      <i class="fa-solid fa-unlink"></i>
+                    </button>
+                  </a>
+                </div>
+                <p class="empty-hint" *ngIf="!currentUser.socialLinks.length">
+                  Conecta tus redes pegando el link de tu perfil (Twitch, Kick, YouTube, TikTok...). Quedará enlazado para que otros creadores puedan visitarlo.
+                </p>
+              </div>
+
+                <!-- NICHE TAB PANEL -->
+                <div class="profile-tab-panel" *ngSwitchCase="'NICHE'">
+                <h5 class="section-title"><i class="fa-solid fa-tags"></i> Mis Nichos</h5>
+                <div class="niche-actions">
+                  <button class="add-social-btn" (click)="openNichePicker()" aria-label="Agregar nicho">
+                    <i class="fa-solid fa-plus"></i> Agregar nicho
+                  </button>
+                </div>
+                <div class="tags-container">
+                  <span class="nicho-tag removable" *ngFor="let cat of currentUser.categories" title="Quitar nicho">
+                    #{{ cat }}
+                    <button class="tag-remove" (click)="removeNiche(cat); $event.stopPropagation()" aria-label="Quitar {{ cat }}">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </span>
+                  <span class="empty-hint" *ngIf="!currentUser.categories.length">Elige tus nichos: FPS, RPG, Battle Royale, Programación y más.</span>
+                </div>
+
+                <div class="languages-section" *ngIf="currentUser.languages.length">
+                  <h5 class="section-title"><i class="fa-solid fa-language"></i> Idiomas</h5>
+                  <div class="tags-container">
+                    <span *ngFor="let lang of currentUser.languages" class="nicho-tag lang-tag">{{ lang }}</span>
+                  </div>
+                </div>
+              </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar Discovery & Leaderboard -->
+      <app-sidebar-discovery 
+        *ngIf="activeTab === 'FEED' || activeTab === 'COLLABORATIONS'"
+        [leaderboard]="leaderboard"
+        [matchmakingList]="matchmakingList"
+        (toastRequested)="showToast($event)">
+      </app-sidebar-discovery>
+
+    </div>
+
+    <!-- Collab Modal (Crear Colaboración) -->
+    <app-collab-modal
+      [show]="showCollabModal"
+      [newCollab]="newCollab"
+      (close)="closeCollabModal()"
+      (submit)="submitNewCollab()">
+    </app-collab-modal>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-backdrop-edit" *ngIf="showEditProfile" (click)="closeEditProfile()">
+      <div class="modal-card-edit" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="closeEditProfile()" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-brand">
+          <div class="brand-icon"><i class="fa-solid fa-user-pen"></i></div>
+          <h2>Editar Perfil</h2>
+          <p>Completa tu perfil para que otros creadores te encuentren.</p>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="profile-display">Nombre visible</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input id="profile-display" type="text" [(ngModel)]="profileEdit.displayName" placeholder="Alex Gaming TV" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-bio">Bio</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-quote-left"></i>
+              <textarea id="profile-bio" rows="3" [(ngModel)]="profileEdit.bio" placeholder="Cuéntale a la comunidad quién eres..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-submit" (click)="saveProfile()">
+            <i class="fa-solid fa-check"></i> Guardar Cambios
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="niche-picker-backdrop" *ngIf="showNichePicker" (click)="closeNichePicker()">
+      <div class="niche-picker" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="closeNichePicker()" aria-label="Cerrar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-brand">
+          <div class="brand-icon"><i class="fa-solid fa-gamepad"></i></div>
+          <h2>Elige tus juegos</h2>
+          <p>Selecciona los videojuegos de tu contenido. Puedes elegir varios.</p>
+        </div>
+
+        <div class="niche-grid">
+          <button
+            type="button"
+            class="niche-option-card"
+            *ngFor="let niche of nicheCatalog"
+            [class.selected]="isNicheSelected(niche.key)"
+            (click)="toggleNiche(niche.key)"
+            [attr.aria-pressed]="isNicheSelected(niche.key)">
+            <img [src]="niche.cover" [alt]="niche.key" loading="lazy" />
+            <span class="niche-cover-overlay"></span>
+            <span class="niche-check" *ngIf="isNicheSelected(niche.key)"><i class="fa-solid fa-check"></i></span>
+            <span class="niche-label">{{ niche.key }}</span>
+          </button>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-submit" (click)="saveNiches()">
+            <i class="fa-solid fa-check"></i> Guardar ({{ pickerSelected.length }})
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visitor Auth Modal (Login / Register) -->
+    <app-auth-modal
+      [show]="showAuthModal"
+      [mode]="authMode"
+      (close)="closeAuth()"
+      (authenticate)="handleAuthenticate($event)">
+    </app-auth-modal>
+  </div>
+</div>
+
+<!-- SYSTEM 2: STANDALONE INDEPENDENT ADMIN PORTAL (COMPLETELY ISOLATED) -->
+<app-admin-portal *ngIf="isAdminTab()"></app-admin-portal>

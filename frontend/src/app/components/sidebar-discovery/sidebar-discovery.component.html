@@ -1,0 +1,57 @@
+<aside class="sidebar-right glass-panel">
+  <!-- Discovery Matchmaking por Afinidad -->
+  <div class="rules-card">
+    <h4 class="sidebar-title"><i class="fa-solid fa-wand-magic-sparkles text-primary"></i> Matchmaking por Afinidad</h4>
+    <p class="help-text">Creadores compatibles con tu nicho e idioma:</p>
+    <div class="discovery-list">
+      <div *ngFor="let user of matchmakingList" class="discovery-item">
+        <img [src]="user.avatarUrl" [alt]="user.username" class="avatar-xs" />
+        <div class="disc-info">
+          <div class="disc-name-row">
+            <span class="disc-name">@{{ user.username }}</span>
+            <span class="affinity-badge" *ngIf="user.affinityScore">{{ user.affinityScore }}% Match</span>
+          </div>
+          <span class="disc-meta">{{ user.country }} • {{ user.categories[0] || 'Gaming' }}</span>
+        </div>
+        <button class="btn-primary btn-sm" (click)="triggerToast('Petición de colaboración enviada a @' + user.username)">Conectar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Leaderboard with Podium Rank Badges -->
+  <div class="leaderboard-card">
+    <h4 class="sidebar-title"><i class="fa-solid fa-trophy text-primary"></i> Top Colaboradores</h4>
+    <div class="leaderboard-list">
+      <div *ngFor="let user of leaderboard; let i = index" class="leaderboard-item" [class.rank-top1]="i === 0">
+        <span class="rank-badge" [class.gold]="i === 0" [class.silver]="i === 1" [class.bronze]="i === 2">
+          <i *ngIf="i === 0" class="fa-solid fa-crown"></i>
+          <span *ngIf="i > 0">#{{ i + 1 }}</span>
+        </span>
+        <img [src]="user.avatarUrl" [alt]="user.username" class="avatar-xs" />
+        <div class="user-meta">
+          <span class="leader-name">@{{ user.username }}</span>
+          <span class="leader-rep"><i class="fa-solid fa-star"></i> {{ user.tier }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Hashtags / Comunidades -->
+  <div class="trending-card">
+    <h4 class="sidebar-title"><i class="fa-solid fa-fire text-primary"></i> Comunidades Tendencia</h4>
+    <div class="trending-list">
+      <div class="trending-item">
+        <span class="hashtag">/c/kickstreamers</span>
+        <span class="count">1.4k creadores</span>
+      </div>
+      <div class="trending-item">
+        <span class="hashtag">/c/laravel-devs</span>
+        <span class="count">890 creadores</span>
+      </div>
+      <div class="trending-item">
+        <span class="hashtag">/c/vtubers-es</span>
+        <span class="count">650 creadores</span>
+      </div>
+    </div>
+  </div>
+</aside>

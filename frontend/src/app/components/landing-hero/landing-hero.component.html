@@ -1,0 +1,74 @@
+<section class="gamer-landing">
+  <!-- Ambient Glow Effects -->
+  <div class="glow-orb orb-left"></div>
+  <div class="glow-orb orb-right"></div>
+
+  <!-- Main Professional Headline -->
+  <h1 class="hero-title">
+    Conecta, Colabora y <span class="gradient-text">Haz Crecer</span> <br/>
+    tu Comunidad de Creadores
+  </h1>
+
+  <!-- Short Minimal Subtitle -->
+  <p class="hero-subtitle">
+    Encuentra audiencia real, colaboradores de nicho y comunidades activas
+    para crecer sin bots ni seguidores falsos.
+  </p>
+
+  <!-- Hero Action Buttons -->
+  <div class="hero-actions">
+    <button class="btn-primary btn-hero-glow" (click)="onRegister()">
+      <i class="fa-solid fa-rocket"></i> Registrarse Gratis
+    </button>
+
+    <button class="btn-glass btn-hero-glass" (click)="onExplore()">
+      <i class="fa-solid fa-compass"></i> Explorar Comunidad
+    </button>
+  </div>
+
+  <!-- Platform Carousel -->
+  <div class="platform-carousel" (mouseenter)="pauseCarousel()" (mouseleave)="resumeCarousel()">
+    <span class="carousel-label"><i class="fa-solid fa-signal"></i> Plataformas Compatibles</span>
+
+    <div class="platforms-list">
+      <div *ngFor="let platform of platforms; let i = index"
+           class="platform-chip {{ platform.className }}"
+           [class.active]="i === activeIndex">
+        <i [class]="platform.icon"></i>
+        <span>{{ platform.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stylized App Preview (decorative only) -->
+  <div class="preview-container">
+    <div class="preview-window">
+      <div class="preview-bar">
+        <div class="preview-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="preview-url"><i class="fa-solid fa-lock lock-icon"></i> streamfollows.com</div>
+        <div class="preview-status"><span class="status-pulse"></span> Online</div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-glow-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=80" alt="Streamfollows Platform Preview" class="preview-image" />
+        <div class="preview-ui-overlay">
+          <div class="overlay-top-row">
+            <span class="overlay-pill"><i class="fa-solid fa-tower-broadcast"></i> Live Feed</span>
+            <span class="overlay-pill"><i class="fa-solid fa-users"></i> Comunidad</span>
+          </div>
+          <div class="overlay-center">
+            <div class="overlay-play-btn">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <p class="overlay-cta">Descubre la plataforma</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

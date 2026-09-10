@@ -1,0 +1,42 @@
+<div class="modal-backdrop" *ngIf="show" (click)="closeModal()">
+  <div class="modal-card glass-panel" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-handshake text-primary"></i> Publicar Colaboración</h3>
+      <button class="close-btn" (click)="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Rol que Buscas</label>
+        <select [(ngModel)]="newCollab.roleNeeded">
+          <option [value]="RoleNeededEnum.EDITOR">Editor de Video</option>
+          <option [value]="RoleNeededEnum.DISENADOR">Diseñador</option>
+          <option [value]="RoleNeededEnum.STREAMER_PARTNER">Streamer Partner</option>
+          <option [value]="RoleNeededEnum.PROGRAMADOR">Programador</option>
+          <option [value]="RoleNeededEnum.NARRADOR">Narrador</option>
+          <option [value]="RoleNeededEnum.MODERADOR">Moderador</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Título de la Colaboración</label>
+        <input type="text" [(ngModel)]="newCollab.title" placeholder="Ej: Busco Editor de Video para Reels de IA" />
+      </div>
+
+      <div class="form-group">
+        <label>Categoría / Nicho</label>
+        <input type="text" [(ngModel)]="newCollab.category" placeholder="Ej: IA, Minecraft, Arte, Podcast..." />
+      </div>
+
+      <div class="form-group">
+        <label>Descripción de la Colaboración</label>
+        <textarea rows="4" [(ngModel)]="newCollab.description" placeholder="Explica qué necesitas, la dedicación requerida y qué ofreces a cambio..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeModal()">Cancelar</button>
+      <button class="btn-primary" (click)="submitCollab()"><i class="fa-solid fa-paper-plane"></i> Publicar</button>
+    </div>
+  </div>
+</div>

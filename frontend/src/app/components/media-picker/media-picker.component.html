@@ -1,0 +1,234 @@
+<div class="media-picker">
+  <div class="media-picker-tabs">
+    <button type="button" class="media-tab" [class.active]="tab === 'MINE'" (click)="setTab('MINE')" title="Mis stickers">
+      <i class="fa-solid fa-icons"></i><span class="tab-label">Stickers</span>
+    </button>
+    <button type="button" class="media-tab" [class.active]="tab === 'EMOJIS'" (click)="setTab('EMOJIS')" title="Emojis">
+      <i class="fa-solid fa-face-smile"></i><span class="tab-label">Emojis</span>
+    </button>
+    <button type="button" class="media-tab" [class.active]="tab === 'GIFS'" (click)="setTab('GIFS')" title="GIFs animados">
+      <i class="fa-solid fa-photo-film"></i><span class="tab-label">GIFs</span>
+    </button>
+  </div>
+
+  <ng-container *ngIf="tab === 'MINE'">
+    <div class="media-grid sticker-grid">
+    <label class="create-sticker-tile" title="Crea un sticker propio (512px) y compártelo con la comunidad">
+      <i class="fa-solid fa-plus"></i>
+      <span>Crear</span>
+      <input id="create-sticker-input" type="file" accept="image/*" (change)="onCreateSticker($event)" hidden />
+    </label>
+    <div class="custom-sticker" *ngFor="let s of showcaseStickers">
+        <img
+          [src]="s.url"
+          alt="Sticker propio"
+          title="Doble click o mantener: gestionar"
+          (click)="onStickerClick(s)"
+          (dblclick)="manageOwnSticker(s)"
+          (pointerdown)="onOwnPointerDown(s)"
+          (pointerup)="onOwnPointerUp()"
+          (pointerleave)="onOwnPointerLeave()" />
+        <span class="save-flash" *ngIf="flashUrl === s.url">
+          <i class="fa-solid fa-xmark"></i>
+          Quitado de Mis stickers
+        </span>
+      </div>
+    </div>
+
+    <p class="media-empty-hint" *ngIf="!showcaseStickers.length && (communityStickers.length || communityLoading)">
+      Toca <i class="fa-solid fa-plus"></i> para crear tu primer sticker o roba algunos de la comunidad (mantén presionado).
+    </p>
+
+    <div class="media-empty-box" *ngIf="!showcaseStickers.length && !communityStickers.length && !communityLoading">
+      <p class="media-empty-hint">Aún no tienes stickers y la comunidad no ha compartido ninguno todavía.</p>
+      <div class="media-empty-actions">
+        <label class="media-empty-cta empty-primary" for="create-sticker-input">
+          <i class="fa-solid fa-plus"></i> Crear mi primer sticker
+        </label>
+        <button type="button" class="media-empty-cta" (click)="setTab('GIFS')">
+          <i class="fa-solid fa-photo-film"></i> Explorar GIFs
+        </button>
+      </div>
+    </div>
+
+    <div class="media-divider" *ngIf="communityStickers.length || communityLoading">
+      <span>De la comunidad</span>
+      <span class="divider-hint">Click usa · Mantén presionado para robar</span>
+    </div>
+
+    <div class="media-grid community-grid" *ngIf="communityStickers.length">
+      <div class="community-sticker" *ngFor="let s of communityStickers">
+        <img
+          [src]="s.url"
+          [alt]="'Sticker de @' + s.ownerUsername"
+          (click)="onCommunityClick(s)"
+          (pointerdown)="onCommunityPointerDown(s)"
+          (pointerup)="onCommunityPointerUp()"
+          (pointerleave)="onCommunityPointerLeave()" />
+        <span class="save-flash" *ngIf="flashUrl === s.url">
+          <i class="fa-solid fa-star"></i>
+          Robado a tu colección
+        </span>
+        <span class="sticker-owner">
+          <img [src]="s.ownerAvatarUrl" alt="" />
+          @{{ s.ownerUsername }}
+        </span>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="tab === 'EMOJIS'">
+    <div class="media-grid emoji-grid">
+      <button type="button" class="emoji-pick" *ngFor="let em of emojis" (click)="pickEmoji(em)">
+        {{ em }}
+      </button>
+    </div>
+    <p class="empty-hint">Toca un emoji para añadirlo a tu publicación.</p>
+  </ng-container>
+
+  <ng-container *ngIf="tab === 'GIFS'">
+    <div class="gif-search-row">
+      <div class="gif-kind-toggle">
+        <button type="button" [class.active]="gifTab === 'gifs'" (click)="setGifTab('gifs')">GIFs</button>
+        <button type="button" [class.active]="gifTab === 'stickers'" (click)="setGifTab('stickers')">Stickers</button>
+      </div>
+      <div class="gif-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="text"
+          [(ngModel)]="query"
+          (input)="onSearch()"
+          placeholder="Buscar en Giphy..."
+          maxlength="60" />
+      </div>
+    </div>
+
+    <div class="gif-grid" *ngIf="results.length">
+      <div class="gif-grid-item" *ngFor="let item of results">
+        <img
+          [src]="item.url"
+          [alt]="'GIF de Giphy'"
+          (click)="onGifClick(item)"
+          (pointerdown)="onGifPointerDown(item)"
+          (pointerup)="onGifPointerUp()"
+          (pointerleave)="onGifPointerLeave()"
+          fetchpriority="high" />
+        <span class="save-flash" *ngIf="flashUrl === item.url">
+          <i class="fa-solid fa-star"></i>
+          Guardado en Mis stickers
+        </span>
+        <button
+          type="button"
+          class="gif-save-btn"
+          [class.saved]="isSaved(item)"
+          (click)="toggleSave(item)"
+          [attr.aria-label]="isSaved(item) ? 'Quitar de favoritos' : 'Guardar como sticker'"
+          title="Guardar como sticker propio">
+          <i class="fa-solid fa-star"></i>
+        </button>
+      </div>
+    </div>
+    <p class="empty-hint" *ngIf="!results.length && !loading">{{ query ? 'Sin resultados para "' + query + '"' : 'Tip: los GIFs en tendencia cargan automáticamente, escribe para buscar.' }}</p>
+    <p class="gif-hint" *ngIf="results.length"><i class="fa-solid fa-circle-info"></i> Click para usar · Mantén presionado para guardar</p>
+    <p class="gif-loading" *ngIf="loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando...</p>
+    <p class="gif-error" *ngIf="error"><i class="fa-solid fa-triangle-exclamation"></i> {{ error }}</p>
+  </ng-container>
+
+  <!-- Gestor de sticker: modal completo (desktop) / bottom sheet hasta casi arriba (móvil) -->
+  <div class="sticker-manager-backdrop" *ngIf="managerOpen" (click)="closeManager()"></div>
+  <section class="sticker-manager" *ngIf="managerOpen" role="dialog" aria-modal="true" [attr.aria-label]="managerMode === 'pack' ? 'Paquete de stickers' : 'Gestionar sticker'">
+    <button class="manager-close" type="button" (click)="closeManager()" aria-label="Cerrar">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="manager-scroll">
+      <ng-container *ngIf="managerMode === 'actions'; else packView">
+        <img class="manager-preview" [src]="managerSticker!.url" alt="Sticker en vista completa" />
+        <p class="manager-sticker-name">{{ managerStickerName() }}</p>
+
+      <div class="manager-actions">
+        <button type="button" class="manager-action" (click)="toggleManagerFavorite()">
+          <i [class]="managerIsFavorite() ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+          <span>{{ managerIsFavorite() ? 'Quitar de favoritos' : 'Añadir a favoritos' }}</span>
+        </button>
+
+        <button type="button" class="manager-action" (click)="creatingPack = !creatingPack">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Crear paquete de stickers</span>
+        </button>
+        <div class="manager-inline" *ngIf="creatingPack">
+          <input
+            [(ngModel)]="newPackName"
+            placeholder="Nombre del paquete..."
+            maxlength="24"
+            (keydown.enter)="confirmCreatePack()"
+            (keydown.esc)="creatingPack = false" />
+          <button type="button" class="manager-inline-confirm" (click)="confirmCreatePack()" [disabled]="!newPackName.trim()">
+            Crear
+          </button>
+        </div>
+
+        <button type="button" class="manager-action" (click)="addingToPack = !addingToPack">
+          <i class="fa-solid fa-plus"></i>
+          <span>Añadir al paquete de stickers</span>
+        </button>
+        <div class="manager-inline manager-packs-row" *ngIf="addingToPack">
+          <button
+            type="button"
+            class="manager-pack-chip"
+            *ngFor="let p of packs"
+            [class.in-pack]="isInPack(p.id, managerSticker!.url)"
+            (click)="toggleStickerInPack(p.id)">
+            <i [class]="isInPack(p.id, managerSticker!.url) ? 'fa-solid fa-check' : 'fa-solid fa-plus'"></i>
+            {{ p.name }}
+          </button>
+          <p class="manager-inline-hint" *ngIf="!packs.length">Aún no tienes paquetes: crea uno primero.</p>
+        </div>
+
+        <ng-container *ngIf="packsOf(managerSticker!.url).length">
+          <p class="manager-section-label">En estos paquetes</p>
+          <div class="manager-packs-row">
+            <button type="button" class="manager-pack-chip" *ngFor="let p of packsOf(managerSticker!.url)" (click)="openPackView(p)">
+              <i class="fa-solid fa-eye"></i>
+              {{ p.name }}
+            </button>
+          </div>
+        </ng-container>
+
+        <div class="manager-divider" role="separator"></div>
+
+        <button type="button" class="manager-action manager-danger" (click)="removeFromManagerCollection()">
+          <i class="fa-regular fa-trash-can"></i>
+          <span>Eliminar / quitar de mi colección</span>
+        </button>
+      </div>
+      </ng-container>
+      </div>
+
+      <ng-template #packView>
+      <div class="manager-scroll">
+        <div class="pack-bar">
+          <button type="button" class="pack-back" (click)="managerMode = 'actions'" aria-label="Volver">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="pack-heading">
+            <h3 class="pack-title">{{ managerPack()?.name }}</h3>
+            <p class="pack-count">{{ managerPack()?.stickerUrls?.length ?? 0 }} stickers</p>
+          </div>
+          <button type="button" class="pack-delete" (click)="deletePack(managerPackId!)" title="Eliminar paquete" aria-label="Eliminar paquete">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        </div>
+        <div class="manager-pack-grid">
+        <div class="manager-pack-sticker" *ngFor="let url of managerPack()?.stickerUrls">
+          <img [src]="url" alt="Sticker del paquete" title="Usar sticker" (click)="pickFromPack(url)" />
+          <button type="button" class="manager-pack-remove" (click)="removeFromPack(managerPackId!, url)" aria-label="Quitar del paquete">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <p class="manager-inline-hint" *ngIf="!managerPack()?.stickerUrls?.length">El paquete está vacío.</p>
+      </div>
+    </ng-template>
+  </section>
+</div>

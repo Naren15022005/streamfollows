@@ -1,0 +1,37 @@
+<header class="navbar-reddit">
+  <!-- Left: Brand Logo (Go to Home) -->
+  <div class="header-left">
+    <div class="brand" (click)="changePage('HOME')">
+      <i class="fa-solid fa-layer-group logo-icon"></i>
+      <span class="brand-name">Stream<span class="highlight">follows</span></span>
+    </div>
+  </div>
+
+  <!-- Right: Navigation & Actions (Comunidad on Right Side) -->
+  <div class="header-right">
+    <!-- Community Page Nav Button (solo para invitados) -->
+    <button
+      *ngIf="!isLoggedIn"
+      class="nav-link-btn"
+      [class.active]="currentPage === 'COMMUNITY'"
+      (click)="changePage('COMMUNITY')">
+      <i class="fa-solid fa-users"></i> <span class="nav-label">Comunidad</span>
+    </button>
+
+    <ng-container *ngIf="!isLoggedIn">
+      <button class="btn-reddit-secondary" (click)="requestAuth('REGISTER')">
+        Registrarse
+      </button>
+
+      <button class="btn-reddit-primary" (click)="requestAuth('LOGIN')">
+        Iniciar sesión
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="isLoggedIn">
+      <button class="btn-reddit-primary" (click)="requestModal()">
+        <i class="fa-solid fa-plus"></i> Nueva Campaña
+      </button>
+    </ng-container>
+  </div>
+</header>
