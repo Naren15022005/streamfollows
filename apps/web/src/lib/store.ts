@@ -85,6 +85,18 @@ export const actions = {
     return null;
   },
 
+  rename(name: string): string | null {
+    const db = read();
+    const clean = name.trim();
+    if (clean.length < 3) return "Escribe un nombre de al menos 3 caracteres.";
+    write({ ...db, users: db.users.map((u) => (u.id === db.meId ? { ...u, name: clean } : u)) });
+    return null;
+  },
+
+  reset() {
+    write(seed);
+  },
+
   signOut() {
     write({ ...read(), meId: null });
   },

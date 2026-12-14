@@ -22,3 +22,9 @@
 - Archivos: supabase/, docs/
 - Verificación: supabase/tests/rules.sql y demo.sql → TESTS_OK; advisors de seguridad: solo avisos esperados de RPC security definer.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] rediseño minimalista y nuevas rutas
+- Qué: tema claro neutro con un acento; rutas /inicio, /como-funciona, /privacidad, /comunidades/nueva, /c/[slug]/{ronda,miembros,reglas,publicar}, /p/[id], /u/[handle], /ajustes y 404.
+- Archivos: apps/web/
+- Verificación: build y lint limpios; 13 flujos en Edge (playwright) sin errores de consola ni desborde a 390 px.
+- Commit: el que introduce esta entrada
