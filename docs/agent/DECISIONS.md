@@ -1,0 +1,16 @@
+# Decisiones
+
+## ADR-000 — Stack (2026-12-14)
+- Contexto: red social muy relacional, con app móvil prevista.
+- Decisión: Next.js + Tailwind (sin Bootstrap CSS); NestJS como monolito modular; PostgreSQL gestionado en Supabase, con su Auth, Storage y Realtime. Se descarta NoSQL como base principal.
+- Consecuencia: dos despliegues (web y API). El chat podría migrar a otro almacén si el volumen lo exige.
+
+## ADR-001 — Modelo de apoyo mutuo (2026-12-14)
+- Contexto: se quiere apoyo por apoyo entre personas reales.
+- Decisión: rondas de apoyo declaradas por los usuarios; sin bots, puntos canjeables ni verificación de follows por API.
+- Consecuencia: queda riesgo de incumplir políticas externas (ver ../PRODUCTO.md).
+
+## ADR-002 — Conocimiento en Markdown (2026-12-14)
+- Contexto: se quiere un "cerebro" mantenible a medida que crezca el proyecto.
+- Decisión: el conocimiento del proyecto vive en `docs/` (legible con Obsidian). Los datos de usuarios de la app viven en PostgreSQL, no en archivos.
+- Consecuencia: la doc se actualiza en el mismo commit que el código.
