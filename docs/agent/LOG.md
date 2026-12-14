@@ -65,3 +65,9 @@
 - Archivos: supabase/, apps/api/, docs/
 - Verificación: prueba SQL de permisos → TESTS_OK; `npm test`. Cuenta administradora creada después, con autorización del usuario.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] panel de administración
+- Qué: /admin (resumen, usuarios, comunidades, reportes, actividad), 404 para no administradores; botón de reportar y cambio de contraseña.
+- Archivos: apps/web/
+- Verificación: build y lint limpios; panel probado con respuestas simuladas (escritorio y 390 px). Falta probarlo con la cuenta administradora real.
+- Commit: el que introduce esta entrada

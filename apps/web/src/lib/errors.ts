@@ -1,4 +1,5 @@
 const MESSAGES: Record<string, string> = {
+  suspended: "Tu cuenta está suspendida.",
   auth_required: "Entra para continuar.",
   not_member: "Únete a la comunidad primero.",
   not_found: "No encontramos ese contenido.",
@@ -16,6 +17,7 @@ const MESSAGES: Record<string, string> = {
   invalid_credentials: "Correo o contraseña incorrectos.",
   email_not_confirmed: "Confirma tu correo antes de entrar.",
   user_already_exists: "Ya existe una cuenta con ese correo.",
+  same_password: "La contraseña nueva debe ser distinta de la actual.",
   weak_password: "La contraseña es demasiado débil.",
   over_email_send_rate_limit: "No pudimos enviar el correo por límite de envíos. Inténtalo más tarde.",
   "23514": "Revisa la longitud de los campos.",

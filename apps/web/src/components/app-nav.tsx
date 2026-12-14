@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Settings, User, Users } from "lucide-react";
+import { useIsAdmin } from "@/lib/admin";
 import { useDb } from "@/lib/store";
 
 const LINKS = [
@@ -60,9 +61,13 @@ export function MyCommunities() {
 export function Account() {
   const db = useDb();
   const me = db.users.find((u) => u.id === db.meId);
+  const admin = useIsAdmin();
   if (!db.ready) return <span className="block h-9 w-24" />;
   return me ? (
-    <Link href="/perfil" className="btn">@{me.handle}</Link>
+    <div className="flex gap-2">
+      {admin && <Link href="/admin" className="btn border-transparent">Admin</Link>}
+      <Link href="/perfil" className="btn">@{me.handle}</Link>
+    </div>
   ) : (
     <div className="flex gap-2">
       <Link href="/entrar" className="btn border-transparent">Entrar</Link>

@@ -7,6 +7,33 @@ import { FormError, PageTitle } from "@/components/ui";
 import { actions } from "@/lib/store";
 import type { User } from "@/lib/types";
 
+function PasswordForm() {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <form
+      className="panel mt-4 space-y-4 p-5"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        const err = await actions.changePassword(password);
+        setError(err);
+        setSaved(!err);
+        if (!err) setPassword("");
+      }}
+    >
+      <div>
+        <label className="label" htmlFor="password">Contraseña nueva</label>
+        <input id="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" className="field" value={password} onChange={(e) => { setPassword(e.target.value); setSaved(false); }} />
+      </div>
+      <FormError error={error} />
+      {saved && <p role="status" className="text-sm text-ok">Contraseña actualizada.</p>}
+      <button className="btn">Cambiar contraseña</button>
+    </form>
+  );
+}
+
 function Settings({ me }: { me: User }) {
   const router = useRouter();
   const [name, setName] = useState(me.name);
@@ -33,6 +60,7 @@ function Settings({ me }: { me: User }) {
         {saved && <p role="status" className="text-sm text-ok">Guardado.</p>}
         <button className="btn btn-primary">Guardar</button>
       </form>
+      <PasswordForm />
       <div className="panel mt-4 flex items-center justify-between gap-4 p-5">
         <p className="text-sm">Cerrar la sesión en este navegador.</p>
         <button type="button" className="btn" onClick={async () => { const err = await actions.signOut(); setError(err); if (!err) router.push("/"); }}>Cerrar sesión</button>

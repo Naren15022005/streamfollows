@@ -143,6 +143,8 @@ export const actions = {
 
   signOut: () => run(() => supabase().auth.signOut()),
 
+  changePassword: (password: string) => run(() => supabase().auth.updateUser({ password })),
+
   rename: (name: string) =>
     run(() => supabase().from("profiles").update({ display_name: name.trim() }).eq("id", snapshot.meId!)),
 
@@ -164,6 +166,9 @@ export const actions = {
     run(() => supabase().rpc("publish_showcase", { p_community: communityId, p_title: title.trim(), p_url: url.trim() })),
 
   toggleSupport: (postId: string) => run(() => supabase().rpc("toggle_support", { p_post: postId })),
+
+  report: (postId: string, reason: string) =>
+    run(() => supabase().rpc("report_content", { p_reason: reason.trim(), p_post: postId })),
 
   comment: (postId: string, text: string) =>
     run(() => supabase().rpc("add_comment", { p_post: postId, p_body: text.trim() })),
