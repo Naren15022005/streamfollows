@@ -3,13 +3,13 @@ import {
   Param, Post, Put, UnauthorizedException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
 import { AuthError, Session } from '@supabase/supabase-js';
 import { IsEmail, IsIn, IsNotEmpty, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
-import { AuthUser, CurrentUser, Public } from '../common/auth';
-import { unwrap } from '../common/errors';
-import { AppConfig, CONFIG } from '../config';
-import { SupabaseService } from '../supabase';
+import { AuthUser, CurrentUser, Public } from '../common/auth.js';
+import { unwrap } from '../common/errors.js';
+import { RateLimit } from '../common/rate-limit.js';
+import { AppConfig, CONFIG } from '../config.js';
+import { SupabaseService } from '../supabase.js';
 
 const OAUTH_PROVIDERS = ['google', 'twitch', 'discord', 'facebook', 'spotify'] as const;
 type OAuthProvider = (typeof OAUTH_PROVIDERS)[number];
@@ -145,7 +145,7 @@ export class AuthService {
 
 // Límite estricto para frenar fuerza bruta y abuso de correos
 @ApiTags('auth')
-@Throttle({ default: { limit: 10, ttl: 60_000 } })
+@RateLimit(10)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}

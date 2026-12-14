@@ -11,7 +11,7 @@ Next.js + Tailwind · NestJS · PostgreSQL en Supabase. Ver DECISIONS.md.
 ## Módulos
 - `apps/web`: demo publicado en https://streamfollows.vercel.app (sesión frontend).
 - `supabase/`: esquema, RLS y RPC. Proyecto `rzqdjcfoxuhxdqcpfmpf` (us-east-1, plan gratuito).
-- `apps/api`: NestJS con auth, perfiles, comunidades, publicaciones, rondas y moderación. Sin desplegar.
+- `apps/api`: NestJS con auth, perfiles, comunidades, publicaciones, rondas y moderación. Producción: https://streamfollows-api.vercel.app (`vercel deploy --prod` desde `apps/api`).
 
 ## Reparto entre sesiones
 Mismo árbol y rama. Frontend: `apps/web/`. Backend: `apps/api/`, `supabase/`, `docs/`. Commit solo de rutas propias.
@@ -23,4 +23,4 @@ Mismo árbol y rama. Frontend: `apps/web/`. Backend: `apps/api/`, `supabase/`, `
 - Pendiente: edad mínima, términos y privacidad.
 
 ## Siguiente paso
-Desplegar la API.
+RPC de edición y moderación, datos de demo.

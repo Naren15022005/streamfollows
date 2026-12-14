@@ -2,7 +2,7 @@ import {
   CanActivate, createParamDecorator, ExecutionContext, Injectable, SetMetadata, UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { SupabaseService } from '../supabase';
+import { SupabaseService } from '../supabase.js';
 
 export interface AuthUser {
   id: string;

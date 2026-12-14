@@ -47,3 +47,9 @@
 - Archivos: apps/web/src/app/(site)/, apps/web/src/app/globals.css
 - Verificación: build y lint limpios; capturas a 1366 y 390 px sin desborde.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] despliegue
+- Qué: API en Vercel (proyecto streamfollows-api). Pasa a ESM y límite de peticiones propio, porque Vercel no carga ESM desde CommonJS.
+- Archivos: apps/api/, .gitignore
+- Verificación: `npm test` → 7/7; producción: health 200, communities 200, auth/me 401, docs 200.
+- Commit: el que introduce esta entrada

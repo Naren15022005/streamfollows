@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsIn, IsOptional, IsString, IsUrl, MaxLength, MinLength } from 'class-validator';
-import { AuthUser, CurrentUser, Public } from '../common/auth';
-import { unwrap } from '../common/errors';
-import { PageDto } from '../common/pagination';
-import { SupabaseService } from '../supabase';
+import { AuthUser, CurrentUser, Public } from '../common/auth.js';
+import { unwrap } from '../common/errors.js';
+import { PageDto } from '../common/pagination.js';
+import { SupabaseService } from '../supabase.js';
 
 const KINDS = ['discussion', 'showcase', 'live'] as const;
 const AUTHOR = 'author:profiles!posts_author_id_fkey(id, username, display_name, avatar_url)';

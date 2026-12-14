@@ -1,17 +1,17 @@
 import { Controller, Get, INestApplication, Module, ValidationPipe } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import helmet from 'helmet';
-import { AuthGuard, Public } from './common/auth';
-import { AppConfig, CONFIG } from './config';
-import { AuthModule } from './modules/auth';
-import { CommunitiesModule } from './modules/communities';
-import { ModerationModule } from './modules/moderation';
-import { PostsModule } from './modules/posts';
-import { ProfilesModule } from './modules/profiles';
-import { RoundsModule } from './modules/rounds';
-import { CoreModule } from './supabase';
+import { AuthGuard, Public } from './common/auth.js';
+import { RateLimitGuard } from './common/rate-limit.js';
+import { AppConfig, CONFIG } from './config.js';
+import { AuthModule } from './modules/auth.js';
+import { CommunitiesModule } from './modules/communities.js';
+import { ModerationModule } from './modules/moderation.js';
+import { PostsModule } from './modules/posts.js';
+import { ProfilesModule } from './modules/profiles.js';
+import { RoundsModule } from './modules/rounds.js';
+import { CoreModule } from './supabase.js';
 
 @Controller('health')
 class HealthController {
@@ -24,7 +24,6 @@ class HealthController {
 @Module({
   imports: [
     CoreModule,
-    ThrottlerModule.forRoot([{ limit: 120, ttl: 60_000 }]),
     AuthModule,
     ProfilesModule,
     CommunitiesModule,
@@ -34,7 +33,7 @@ class HealthController {
   ],
   controllers: [HealthController],
   providers: [
-    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: RateLimitGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
   ],
 })
@@ -42,7 +41,8 @@ export class AppModule {}
 
 export function configureApp(app: INestApplication): void {
   const config = app.get<AppConfig>(CONFIG);
-  app.use(helmet());
+  // Los tipos de helmet se resuelven distinto según el compilador (local vs. Vercel)
+  app.use((helmet as unknown as () => Parameters<INestApplication["use"]>[0])());
   app.enableCors({ origin: config.corsOrigins });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
   app.enableShutdownHooks();

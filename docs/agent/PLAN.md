@@ -5,4 +5,4 @@
 - [x] [web] Web conectada a Supabase (2724fb1)
 - [ ] Configurar Site URL y método de acceso — el enlace de correo vuelve a la web
 - [x] [api] API NestJS con autenticación y módulos de dominio — `npm test` 6/6 y recorrido real con login
-- [ ] [api] Desplegar la API — `GET /health` responde 200 en producción
+- [x] [api] API desplegada — `GET /health` 200 en producción

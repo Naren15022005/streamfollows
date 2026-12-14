@@ -17,4 +17,4 @@ npm test
 OAuth requiere habilitar cada proveedor en el panel de Supabase.
 
 ## Pendiente
-Despliegue, edición de comunidad, resolver reportes, notificaciones y chat.
+Edición de comunidad, resolver reportes, notificaciones y chat.

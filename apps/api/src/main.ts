@@ -2,8 +2,8 @@ import 'reflect-metadata';
 import { existsSync } from 'node:fs';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
-import { AppModule, configureApp } from './app';
-import { AppConfig, CONFIG } from './config';
+import { AppModule, configureApp } from './app.js';
+import { AppConfig, CONFIG } from './config.js';
 
 async function bootstrap() {
   if (existsSync('.env')) process.loadEnvFile('.env');

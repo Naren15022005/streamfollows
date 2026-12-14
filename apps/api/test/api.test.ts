@@ -4,8 +4,8 @@ import { after, before, test } from 'node:test';
 import { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import request from 'supertest';
-import { AppModule, configureApp } from '../src/app';
-import { toHttpError } from '../src/common/errors';
+import { AppModule, configureApp } from '../src/app.js';
+import { toHttpError } from '../src/common/errors.js';
 
 let app: INestApplication;
 const http = () => request(app.getHttpServer());
@@ -46,4 +46,10 @@ test('los errores de la base se traducen', () => {
   assert.equal(toHttpError({ message: 'comment_first' }).getStatus(), 409);
   assert.equal(toHttpError({ message: 'x', code: '23505' }).getStatus(), 409);
   assert.equal(toHttpError({ message: 'detalle interno', code: 'XX000' }).message, 'internal_error');
+});
+
+test('el acceso limita los intentos por IP', async () => {
+  let status = 0;
+  for (let i = 0; i < 12; i++) status = (await http().post('/auth/refresh').send({})).status;
+  assert.equal(status, 429);
 });

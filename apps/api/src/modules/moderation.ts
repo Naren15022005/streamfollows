@@ -1,10 +1,10 @@
 import { Body, Controller, Get, HttpCode, Module, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsOptional, IsString, IsUUID, MaxLength, MinLength } from 'class-validator';
-import { AuthUser, CurrentUser } from '../common/auth';
-import { unwrap } from '../common/errors';
-import { PageDto } from '../common/pagination';
-import { SupabaseService } from '../supabase';
+import { AuthUser, CurrentUser } from '../common/auth.js';
+import { unwrap } from '../common/errors.js';
+import { PageDto } from '../common/pagination.js';
+import { SupabaseService } from '../supabase.js';
 
 class ReportDto {
   @ApiProperty() @IsString() @MinLength(3) @MaxLength(500)

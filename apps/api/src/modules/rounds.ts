@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsInt, IsOptional, IsString, IsUrl, Max, MaxLength, Min, MinLength } from 'class-validator';
-import { AuthUser, CurrentUser, Public } from '../common/auth';
-import { unwrap } from '../common/errors';
-import { PageDto } from '../common/pagination';
-import { SupabaseService } from '../supabase';
+import { AuthUser, CurrentUser, Public } from '../common/auth.js';
+import { unwrap } from '../common/errors.js';
+import { PageDto } from '../common/pagination.js';
+import { SupabaseService } from '../supabase.js';
 
 class CreateRoundDto {
   @ApiProperty() @IsString() @MinLength(3) @MaxLength(100)

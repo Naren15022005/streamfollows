@@ -1,6 +1,6 @@
 import { Global, Inject, Injectable, Module } from '@nestjs/common';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { AppConfig, CONFIG, loadConfig } from './config';
+import { AppConfig, CONFIG, loadConfig } from './config.js';
 
 // La API nunca usa service_role: actúa con el token del usuario y RLS sigue aplicando
 @Injectable()

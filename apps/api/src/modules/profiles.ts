@@ -1,9 +1,9 @@
 import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsIn, IsOptional, IsString, IsUrl, Matches, MaxLength, MinLength } from 'class-validator';
-import { AuthUser, CurrentUser, Public } from '../common/auth';
-import { unwrap } from '../common/errors';
-import { SupabaseService } from '../supabase';
+import { AuthUser, CurrentUser, Public } from '../common/auth.js';
+import { unwrap } from '../common/errors.js';
+import { SupabaseService } from '../supabase.js';
 
 export const PLATFORMS = ['facebook', 'instagram', 'tiktok', 'youtube', 'spotify', 'kick', 'twitch'] as const;
 
