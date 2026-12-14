@@ -17,10 +17,10 @@ Next.js + Tailwind · NestJS · PostgreSQL en Supabase. Ver DECISIONS.md.
 Mismo árbol y rama. Frontend: `apps/web/`. Backend: `apps/api/`, `supabase/`, `docs/`. Commit solo de rutas propias.
 
 ## Estado conocido
-- La web aún usa mocks; falta conectar `store.ts`.
-- Falta configurar Site URL de Auth en el panel de Supabase.
-- El correo por defecto de Supabase limita mucho los envíos: definir SMTP o login con Google antes de lanzar.
+- La web usa Supabase con correo y contraseña (2724fb1, en producción).
+- Pendiente en el panel: desactivar "Confirm email" o configurar SMTP, y fijar Site URL.
+- Pendiente: recuperar contraseña en la web (la API ya expone `/auth/password/forgot`).
 - Pendiente: edad mínima, términos y privacidad.
 
 ## Siguiente paso
-Conectar la web a Supabase y desplegar la API.
+Desplegar la API.

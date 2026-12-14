@@ -2,7 +2,7 @@
 
 - URL: `https://rzqdjcfoxuhxdqcpfmpf.supabase.co`
 - Clave pública: `sb_publishable_Pf7HzEknSFH88IQwH5YFCA_hVvLWFaT` (nunca usar `service_role` en clientes)
-- Auth: correo con enlace mágico (`signInWithOtp`). El perfil se crea solo.
+- Auth: correo y contraseña (`signUp` con `options.data.username` y `display_name`; `signInWithPassword`). El perfil se crea solo.
 - Lectura: `select` sobre tablas, filtrado por RLS. Escritura: solo RPC.
 
 ## Lectura
