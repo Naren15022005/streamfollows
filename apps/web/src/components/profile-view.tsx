@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { useQuery } from "@/lib/social";
 import { useDb } from "@/lib/store";
+import { supabase } from "@/lib/supabase";
 import type { User } from "@/lib/types";
+import { FollowButton } from "./follow-button";
+import { GamerCard } from "./gamer-card";
 import { PostList } from "./post-list";
 import { Avatar, Cover, Empty } from "./ui";
 
 export function ProfileView({ user }: { user: User }) {
   const db = useDb();
+  const counts = useQuery<{ followers_count: number; following_count: number }>(`counts:${user.id}`, () =>
+    supabase().from("profiles").select("followers_count,following_count").eq("id", user.id).single(),
+  );
   const posts = db.showcases.filter((s) => s.authorId === user.id);
   const communities = db.communities.filter((c) => c.memberIds.includes(user.id));
   const stats = [
@@ -24,10 +31,23 @@ export function ProfileView({ user }: { user: User }) {
           <span className="-mt-12 rounded-full border-4 border-bg">
             <Avatar name={user.name} className="size-24 text-3xl" />
           </span>
-          {user.id === db.meId && <Link href="/ajustes" className="btn mt-3 rounded-full">Editar perfil</Link>}
+          {user.id === db.meId ? (
+            <div className="mt-3 flex gap-2">
+              <Link href="/perfil/gamer" className="btn rounded-full">Perfil gamer</Link>
+              <Link href="/ajustes" className="btn rounded-full">Editar</Link>
+            </div>
+          ) : (
+            <div className="mt-3"><FollowButton userId={user.id} onChange={counts.reload} /></div>
+          )}
         </div>
         <h1 className="mt-3 text-xl font-bold tracking-tight">{user.name}</h1>
         <p className="text-sm text-muted">@{user.handle}</p>
+        {counts.data && (
+          <p className="mt-2 flex gap-4 text-sm">
+            <span><b>{counts.data.followers_count}</b> <span className="text-muted">seguidores</span></span>
+            <span><b>{counts.data.following_count}</b> <span className="text-muted">siguiendo</span></span>
+          </p>
+        )}
         <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {stats.map(([label, value]) => (
             <div key={label} className="flex flex-row-reverse gap-1">
@@ -36,6 +56,7 @@ export function ProfileView({ user }: { user: User }) {
             </div>
           ))}
         </dl>
+        <GamerCard userId={user.id} />
       </header>
 
       {communities.length > 0 && (

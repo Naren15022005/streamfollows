@@ -95,3 +95,9 @@
 - Archivos: supabase/, apps/api/, docs/
 - Verificación: prueba SQL de reglas → TESTS_OK; `npm test`.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] red social gamer
+- Qué: muro con pestañas, seguir, notificaciones, perfil gamer, /jugadores, /grupos, chat de comunidad y textos (U6).
+- Archivos: apps/web/
+- Verificación: build, lint y 11 pruebas; lecturas en producción. Escrituras sin probar con cuentas reales.
+- Commit: el que introduce esta entrada

@@ -22,12 +22,12 @@ export default function Home() {
     <>
       <section className="grid items-center gap-16 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-28">
         <div>
-          <p className="text-sm font-medium text-accent">Comunidades de apoyo entre creadores</p>
+          <p className="text-sm font-medium text-accent">Red social para gamers y creadores</p>
           <h1 className="mt-4 text-balance text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
             Que nadie transmita a una sala vacía.
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-            Encuentra creadores de tu tamaño. Se ven, se comentan y se apoyan, por turnos y sin bots.
+            Encuentra con quién jugar y quién te vea. Grupos, chat y rondas de apoyo entre creadores, sin bots.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link href="/registro" className="btn btn-primary h-12 px-6 text-base">Crear cuenta</Link>
@@ -77,6 +77,19 @@ export default function Home() {
       <p className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-6">
         {(Object.keys(PLATFORMS) as Platform[]).map((p) => <PlatformTag key={p} platform={p} />)}
       </p>
+
+      <section className="grid gap-10 pt-16 sm:grid-cols-3">
+        {[
+          ["Buscar grupo", "Publica a qué juegas y cuántos lugares faltan. Aceptas a quien quieras."],
+          ["Jugadores afines", "Coincidencias por juegos, región y horario."],
+          ["Comunidades con chat", "Muro, chat en vivo y notificaciones en un solo lugar."],
+        ].map(([title, text]) => (
+          <div key={title}>
+            <h2 className="text-lg font-semibold">{title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+          </div>
+        ))}
+      </section>
 
       <section className="py-20 lg:py-28">
         <h2 className="max-w-lg text-balance text-3xl font-semibold tracking-tight">El apoyo se da antes de pedirse.</h2>

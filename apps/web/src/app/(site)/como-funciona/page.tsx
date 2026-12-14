@@ -25,6 +25,10 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
+      <h2 className="mt-14 text-xl font-semibold tracking-tight">Para jugar</h2>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        Completa tu perfil gamer con tus juegos y horarios, mira jugadores compatibles, crea o pide entrar a un grupo y conversa en el chat de tus comunidades.
+      </p>
       <Link href="/registro" className="btn btn-primary mt-10">Empezar</Link>
     </div>
   );

@@ -7,7 +7,7 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Stream Follows", template: "%s · Stream Follows" },
-  description: "Comunidades donde creadores reales se apoyan entre sí. Sin bots.",
+  description: "Red social para gamers y creadores: grupos para jugar, chat y rondas de apoyo sin bots.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

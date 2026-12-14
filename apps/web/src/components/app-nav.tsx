@@ -2,25 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Home, PenSquare, Settings, Shield, User } from "lucide-react";
+import { Bell, Compass, Gamepad2, Home, PenSquare, Settings, Shield, User, Users } from "lucide-react";
 import { useIsAdmin } from "@/lib/admin";
 import { useDb } from "@/lib/store";
 import { Logo } from "./logo";
+import { UnreadDot } from "./unread-dot";
 import { Avatar } from "./ui";
 
+// `mobile` marca las que caben en la barra inferior.
 const LINKS = [
-  { href: "/inicio", label: "Inicio", icon: Home, match: ["/inicio", "/p/"] },
-  { href: "/comunidades", label: "Explorar", icon: Compass, match: ["/comunidades", "/c/"] },
-  { href: "/publicar", label: "Publicar", icon: PenSquare, match: ["/publicar"] },
-  { href: "/perfil", label: "Perfil", icon: User, match: ["/perfil", "/u/"] },
-  { href: "/ajustes", label: "Ajustes", icon: Settings, match: ["/ajustes"] },
+  { href: "/inicio", label: "Inicio", icon: Home, match: ["/inicio", "/p/"], mobile: true },
+  { href: "/comunidades", label: "Explorar", icon: Compass, match: ["/comunidades", "/c/"], mobile: true },
+  { href: "/grupos", label: "Buscar grupo", icon: Gamepad2, match: ["/grupos"], mobile: true },
+  { href: "/jugadores", label: "Jugadores", icon: Users, match: ["/jugadores"], mobile: false },
+  { href: "/notificaciones", label: "Notificaciones", icon: Bell, match: ["/notificaciones"], mobile: true },
+  { href: "/publicar", label: "Publicar", icon: PenSquare, match: ["/publicar"], mobile: false },
+  { href: "/perfil", label: "Perfil", icon: User, match: ["/perfil", "/u/"], mobile: true },
+  { href: "/ajustes", label: "Ajustes", icon: Settings, match: ["/ajustes"], mobile: false },
 ];
 
 /** `rail` es la columna de escritorio; sin él, la barra inferior del móvil. */
 export function NavLinks({ pathname = "", rail = false }: { pathname?: string; rail?: boolean }) {
   return (
     <ul className={rail ? "space-y-1" : "flex"}>
-      {LINKS.map(({ href, label, icon: Icon, match }) => {
+      {LINKS.filter((l) => rail || l.mobile).map(({ href, label, icon: Icon, match }) => {
         const active = match.some((m) => pathname.startsWith(m));
         return (
           <li key={href} className={rail ? "" : "flex-1"}>
@@ -34,7 +39,10 @@ export function NavLinks({ pathname = "", rail = false }: { pathname?: string; r
                   : `flex justify-center rounded-lg py-3 ${active ? "text-ink" : "text-muted"}`
               }
             >
-              <Icon className="size-6 shrink-0" strokeWidth={active ? 2.5 : 1.75} />
+              <span className="relative">
+                <Icon className="size-6 shrink-0" strokeWidth={active ? 2.5 : 1.75} />
+                {href === "/notificaciones" && <UnreadDot pathname={pathname} />}
+              </span>
               {rail && <span className="hidden xl:inline">{label}</span>}
             </Link>
           </li>

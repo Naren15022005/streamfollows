@@ -7,6 +7,8 @@ const MESSAGES: Record<string, string> = {
   validation_failed: "Revisa los datos ingresados.",
   signup_disabled: "El registro está cerrado por ahora.",
   over_request_rate_limit: "Demasiados intentos. Espera un momento.",
+  group_closed: "Este grupo ya se cerró.",
+  invalid_duration: "La duración debe estar entre 1 y 168 horas.",
   auth_required: "Entra para continuar.",
   not_member: "Únete a la comunidad primero.",
   not_found: "No encontramos ese contenido.",

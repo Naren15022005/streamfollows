@@ -26,6 +26,7 @@ export function CommunityShell({ children }: { children: React.ReactNode }) {
   const base = `/c/${community.slug}`;
   const tabs = [
     [base, "Vitrina"],
+    [`${base}/chat`, "Chat"],
     [`${base}/ronda`, "Ronda"],
     [`${base}/miembros`, "Miembros"],
     [`${base}/reglas`, "Reglas"],
@@ -59,7 +60,7 @@ export function CommunityShell({ children }: { children: React.ReactNode }) {
         </p>
       </header>
       <FormError error={error} />
-      <nav aria-label="Secciones" className="-mx-4 mt-3 grid grid-cols-4 border-b border-line">
+      <nav aria-label="Secciones" className="-mx-4 mt-3 grid grid-cols-5 border-b border-line">
         {tabs.map(([href, label]) => (
           <Link
             key={href}

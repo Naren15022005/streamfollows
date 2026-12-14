@@ -70,6 +70,13 @@ export function Sidebar() {
         </section>
       )}
 
+      <section className="px-4">
+        <h2 className="text-sm font-semibold">Para jugar</h2>
+        <Link href="/jugadores" className="mt-2 block py-1 text-sm text-muted hover:text-ink">Encontrar jugadores</Link>
+        <Link href="/grupos" className="block py-1 text-sm text-muted hover:text-ink">Buscar grupo</Link>
+        <Link href="/perfil/gamer" className="block py-1 text-sm text-muted hover:text-ink">Tu perfil gamer</Link>
+      </section>
+
       <p className="flex gap-4 px-4 text-xs text-muted">
         <Link href="/como-funciona" className="hover:underline">Cómo funciona</Link>
         <Link href="/privacidad" className="hover:underline">Privacidad</Link>
