@@ -63,5 +63,5 @@
 ## 2026-12-14 — [api] backend del panel de administración
 - Qué: rol de administrador, funciones del panel, suspensión de cuentas y `/admin/*`.
 - Archivos: supabase/, apps/api/, docs/
-- Verificación: prueba SQL de permisos → TESTS_OK; `npm test`. Falta asignar la primera cuenta administradora.
+- Verificación: prueba SQL de permisos → TESTS_OK; `npm test`. Cuenta administradora creada después, con autorización del usuario.
 - Commit: el que introduce esta entrada
