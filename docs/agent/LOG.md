@@ -59,3 +59,9 @@
 - Archivos: supabase/, apps/api/, docs/API.md
 - Verificación: prueba SQL → TESTS_OK; contadores coherentes; login demo 200.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] backend del panel de administración
+- Qué: rol de administrador, funciones del panel, suspensión de cuentas y `/admin/*`.
+- Archivos: supabase/, apps/api/, docs/
+- Verificación: prueba SQL de permisos → TESTS_OK; `npm test`. Falta asignar la primera cuenta administradora.
+- Commit: el que introduce esta entrada

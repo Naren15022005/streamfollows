@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { AuthGuard, Public } from './common/auth.js';
 import { RateLimitGuard } from './common/rate-limit.js';
 import { AppConfig, CONFIG } from './config.js';
+import { AdminModule } from './modules/admin.js';
 import { AuthModule } from './modules/auth.js';
 import { CommunitiesModule } from './modules/communities.js';
 import { ModerationModule } from './modules/moderation.js';
@@ -25,6 +26,7 @@ class HealthController {
   imports: [
     CoreModule,
     AuthModule,
+    AdminModule,
     ProfilesModule,
     CommunitiesModule,
     PostsModule,

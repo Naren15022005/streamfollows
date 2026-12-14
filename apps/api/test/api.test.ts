@@ -25,6 +25,7 @@ test('health responde sin sesión', async () => {
 test('las rutas privadas exigen sesión', async () => {
   await http().get('/auth/me').expect(401);
   await http().post('/communities').send({ name: 'Prueba' }).expect(401);
+  await http().get('/admin/overview').expect(401);
 });
 
 test('un token inválido se rechaza, incluso en rutas públicas', async () => {

@@ -38,7 +38,7 @@ El perfil propio se edita con `update` (username, display_name, bio, avatar_url)
 | set_member_role(p_community, p_user, p_role) · ban_member(p_community, p_user, p_reason?) | — |
 
 ## Errores (`error.message`)
-`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
+`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `suspended` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
 
 Longitudes fuera de rango: código `23514`.
 
@@ -46,3 +46,17 @@ Longitudes fuera de rango: código `23514`.
 - 2 showcases por comunidad cada 24 h; 3 comunidades creadas cada 24 h.
 - Antes del primer showcase hay que comentar a otros, si ya hay publicaciones ajenas (dueño y mods exentos).
 - Showcase: título de 5+ caracteres; comentario de 10+; no se comenta ni apoya lo propio.
+
+## Administración
+Solo cuentas en `private.admins` (se asignan por SQL). `is_admin()` indica si mostrar el panel.
+
+| Función | Devuelve |
+|---|---|
+| admin_overview() | totales, últimos 7 días, serie de 14 días y plataformas |
+| admin_users(p_search?, p_limit?, p_offset?) | usuarios con `total_count` |
+| admin_communities(p_search?, p_limit?, p_offset?) | comunidades con `total_count` |
+| admin_reports(p_open_only?, p_limit?, p_offset?) | reportes con contenido y autor |
+| admin_activity(p_limit?) | acciones de administración y moderación |
+| admin_suspend_user(p_user, p_suspended, p_reason?) | — |
+
+Un administrador puede usar `remove_post`, `remove_comment` y `resolve_report` en cualquier comunidad. En la API: `/admin/*`.

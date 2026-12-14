@@ -10,6 +10,7 @@ const RULES: Record<string, HttpStatus> = {
   auth_required: 401,
   not_member: 403,
   banned: 403,
+  suspended: 403,
   forbidden: 403,
   owner_cannot_leave: 409,
   not_found: 404,

@@ -24,3 +24,8 @@
 - Contexto: hacen falta registro, login y sesiones sin custodiar contraseñas.
 - Decisión: Supabase Auth guarda credenciales y emite JWT; la API expone `/auth/*`, valida el token en un guard global y lo reenvía a la base.
 - Consecuencia: rutas privadas por defecto; sin `service_role`. Las reglas siguen en Postgres para que web directa y API se comporten igual.
+
+## ADR-005 — Administración de la plataforma (2026-12-14)
+- Contexto: hace falta un panel para el responsable del sitio.
+- Decisión: rol guardado en el esquema `private`, asignable solo por SQL; el panel usa funciones que comprueban el rol; la suspensión bloquea toda escritura.
+- Consecuencia: ningún cliente puede concederse el rol.
