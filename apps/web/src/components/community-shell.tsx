@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
+import { useState } from "react";
 import { actions, useDb } from "@/lib/store";
-import { Avatar, Empty, Loading } from "./ui";
+import { Avatar, Empty, FormError, Loading } from "./ui";
 
 export function useCommunity() {
   const { slug } = useParams<{ slug: string }>();
@@ -16,6 +17,7 @@ export function useCommunity() {
 export function CommunityShell({ children }: { children: React.ReactNode }) {
   const { db, community, member } = useCommunity();
   const pathname = usePathname();
+  const [error, setError] = useState<string | null>(null);
 
   if (!community) {
     return db.ready ? <Empty text="No encontramos esa comunidad." href="/comunidades" action="Ver todas" /> : <Loading />;
@@ -45,7 +47,7 @@ export function CommunityShell({ children }: { children: React.ReactNode }) {
             <>
               {member && <Link href={`${base}/publicar`} className="btn btn-primary">Publicar</Link>}
               {!owner && (
-                <button type="button" className={`btn ${member ? "" : "btn-primary"}`} onClick={() => actions.toggleMembership(community.id)}>
+                <button type="button" className={`btn ${member ? "" : "btn-primary"}`} onClick={async () => setError(await actions.toggleMembership(community.id))}>
                   {member ? "Salir" : "Unirme"}
                 </button>
               )}
@@ -53,6 +55,7 @@ export function CommunityShell({ children }: { children: React.ReactNode }) {
           )}
         </div>
       </header>
+      <FormError error={error} />
       <nav aria-label="Secciones" className="my-6 flex gap-5 overflow-x-auto border-b border-line">
         {tabs.map(([href, label]) => (
           <Link

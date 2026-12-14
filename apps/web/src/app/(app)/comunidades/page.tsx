@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Avatar, Empty, PageTitle } from "@/components/ui";
+import { Avatar, Empty, Loading, PageTitle } from "@/components/ui";
 import { useDb } from "@/lib/store";
 
 export default function Communities() {
@@ -18,7 +18,9 @@ export default function Communities() {
         <Link href="/comunidades/nueva" className="btn btn-primary"><Plus className="size-4" /> Nueva</Link>
       </PageTitle>
       <input type="search" className="field mb-4" placeholder="Buscar" aria-label="Buscar comunidades" value={query} onChange={(e) => setQuery(e.target.value)} />
-      {list.length ? (
+      {!db.ready ? (
+        <Loading />
+      ) : list.length ? (
         <ul className="panel divide-y divide-line">
           {list.map((c) => (
             <li key={c.id}>
@@ -37,7 +39,7 @@ export default function Communities() {
           ))}
         </ul>
       ) : (
-        <Empty text="Sin resultados." />
+        <Empty text={q ? "Sin resultados." : "Todavía no hay comunidades. Crea la primera."} />
       )}
     </>
   );

@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { ArrowUpRight, Check, MessageSquare } from "lucide-react";
 import { actions, useDb } from "@/lib/store";
 import type { Showcase } from "@/lib/types";
-import { Avatar, PlatformTag } from "./ui";
+import { Avatar, FormError, PlatformTag } from "./ui";
 
 export function PostRow({ item, showCommunity = false }: { item: Showcase; showCommunity?: boolean }) {
   const db = useDb();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const author = db.users.find((u) => u.id === item.authorId);
   const community = db.communities.find((c) => c.id === item.communityId);
   const member = db.meId !== null && !!community?.memberIds.includes(db.meId);
@@ -33,10 +36,14 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
           {!mine && (
             <button
               type="button"
-              disabled={!member}
+              disabled={!member || busy}
               title={member ? undefined : "Únete a la comunidad para apoyar"}
               aria-pressed={supported}
-              onClick={() => actions.toggleSupport(item.id)}
+              onClick={async () => {
+                setBusy(true);
+                setError(await actions.toggleSupport(item.id));
+                setBusy(false);
+              }}
               className={`btn ${supported ? "border-transparent bg-ok-soft text-ok" : ""}`}
             >
               {supported && <Check className="size-4" />}
@@ -51,6 +58,7 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
           </Link>
           <span className="ml-auto text-xs text-muted">{supports} {supports === 1 ? "apoyo" : "apoyos"}</span>
         </div>
+        <FormError error={error} />
       </div>
     </article>
   );

@@ -1,211 +1,170 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { seed } from "./seed";
-import { PLATFORMS, type Db, type Platform } from "./types";
+import { errorMessage } from "./errors";
+import { supabase } from "./supabase";
+import type { Db } from "./types";
 
-// Capa de datos del demo: vive en el navegador. Es el único módulo a
-// sustituir por Supabase (Auth + lecturas con RLS + funciones RPC).
-const KEY = "streamfollows-demo-v1";
+// Capa de datos: lecturas con RLS y escrituras por RPC (ver docs/API.md).
 export const DAILY_LIMIT = 2;
-const DAY = 86_400_000;
 
-type Snapshot = Db & { ready: boolean };
-const serverSnapshot: Snapshot = { ...seed, ready: false };
-let cache: Snapshot | null = null;
+type Snapshot = Db & { ready: boolean; loadError: boolean };
+const empty: Snapshot = { users: [], communities: [], showcases: [], meId: null, ready: false, loadError: false };
+let snapshot = empty;
+let started = false;
+let sequence = 0;
 const listeners = new Set<() => void>();
 
-function read(): Snapshot {
-  if (cache) return cache;
-  let db = seed;
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) db = JSON.parse(raw) as Db;
-  } catch {
-    // Almacenamiento bloqueado o dañado: se usa la semilla.
-  }
-  cache = { ...db, ready: true };
-  return cache;
+function emit(next: Snapshot) {
+  snapshot = next;
+  listeners.forEach((l) => l());
 }
 
-function write(db: Db) {
-  cache = { ...db, ready: true };
+/** Filas tal como las devuelve la base de datos. */
+type Rows = {
+  profiles: { id: string; username: string; display_name: string };
+  communities: { id: string; slug: string; name: string; description: string; rules: string; created_by: string | null };
+  memberships: { community_id: string; user_id: string };
+  posts: { id: string; community_id: string; author_id: string; platform: Db["showcases"][number]["platform"]; title: string; url: string; created_at: string };
+  post_supports: { post_id: string; user_id: string };
+  comments: { id: string; post_id: string; author_id: string; body: string; created_at: string };
+};
+
+// El demo carga todo de una vez; con más datos habrá que paginar por pantalla.
+async function load() {
+  const turn = ++sequence;
   try {
-    localStorage.setItem(KEY, JSON.stringify(db));
+    const sb = supabase();
+    const { data: auth } = await sb.auth.getSession();
+    const results = await Promise.all([
+      sb.from("profiles").select("id,username,display_name").limit(1000),
+      sb.from("communities").select("id,slug,name,description,rules,created_by").order("created_at").limit(500),
+      sb.from("memberships").select("community_id,user_id").limit(1000),
+      sb.from("posts").select("id,community_id,author_id,platform,title,url,created_at").eq("kind", "showcase").order("created_at", { ascending: false }).limit(300),
+      sb.from("post_supports").select("post_id,user_id").limit(1000),
+      sb.from("comments").select("id,post_id,author_id,body,created_at").order("created_at").limit(1000),
+    ]);
+    if (results.some((r) => r.error)) throw new Error("load");
+    const [profiles, communities, memberships, posts, supports, comments] = results.map((r) => r.data) as [
+      Rows["profiles"][], Rows["communities"][], Rows["memberships"][], Rows["posts"][], Rows["post_supports"][], Rows["comments"][],
+    ];
+    if (turn !== sequence) return;
+    emit({
+      ready: true,
+      loadError: false,
+      meId: auth.session?.user.id ?? null,
+      users: profiles.map((p) => ({ id: p.id, handle: p.username, name: p.display_name || p.username })),
+      communities: communities.map((c) => ({
+        id: c.id,
+        slug: c.slug,
+        name: c.name,
+        description: c.description,
+        rules: c.rules.split("\n").filter(Boolean),
+        ownerId: c.created_by ?? "",
+        memberIds: memberships.filter((m) => m.community_id === c.id).map((m) => m.user_id),
+      })),
+      showcases: posts.map((p) => ({
+        id: p.id,
+        communityId: p.community_id,
+        authorId: p.author_id,
+        platform: p.platform,
+        title: p.title,
+        url: p.url,
+        at: Date.parse(p.created_at),
+        supporterIds: supports.filter((s) => s.post_id === p.id).map((s) => s.user_id),
+        comments: comments
+          .filter((c) => c.post_id === p.id)
+          .map((c) => ({ id: c.id, authorId: c.author_id, text: c.body, at: Date.parse(c.created_at) })),
+      })),
+    });
   } catch {
-    // Sin persistencia: el demo sigue funcionando en memoria.
+    if (turn === sequence) emit({ ...snapshot, ready: true, loadError: true });
   }
-  listeners.forEach((l) => l());
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
+  if (!started) {
+    started = true;
+    try {
+      // Fuera del callback de auth para no bloquear el cliente.
+      supabase().auth.onAuthStateChange((event) => {
+        if (event === "SIGNED_IN" || event === "SIGNED_OUT") setTimeout(load, 0);
+      });
+    } catch {
+      // Sin configuración: load() marca el error.
+    }
+    load();
+  }
   return () => {
     listeners.delete(listener);
   };
 }
 
 export function useDb() {
-  return useSyncExternalStore(subscribe, read, () => serverSnapshot);
+  return useSyncExternalStore(subscribe, () => snapshot, () => empty);
 }
 
-const uid = () => Math.random().toString(36).slice(2, 10);
+const NETWORK = "Sin conexión con el servidor. Inténtalo de nuevo.";
 
-const slugify = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-// Solo https y dominios de la plataforma elegida.
-function validUrl(value: string, platform: Platform) {
+/** Ejecuta una escritura, recarga y devuelve el mensaje de error o null. */
+async function run(call: () => PromiseLike<{ error: { message: string; code?: string } | null }>) {
   try {
-    const u = new URL(value);
-    return (
-      u.protocol === "https:" &&
-      PLATFORMS[platform].hosts.some((h) => u.hostname === h || u.hostname.endsWith(`.${h}`))
-    );
+    const { error } = await call();
+    if (error) return errorMessage(error);
+    await load();
+    return null;
   } catch {
-    return false;
+    return NETWORK;
   }
 }
 
-/** Las acciones con validación devuelven un mensaje de error, o null si salió bien. */
 export const actions = {
-  signIn(name: string): string | null {
-    const db = read();
-    const clean = name.trim();
-    const handle = slugify(clean).replace(/-/g, ".");
-    if (clean.length < 3 || !handle) return "Escribe un nombre de al menos 3 caracteres.";
-    const found = db.users.find((u) => u.handle === handle);
-    const user = found ?? { id: uid(), handle, name: clean };
-    write({ ...db, users: found ? db.users : [...db.users, user], meId: user.id });
-    return null;
-  },
+  signIn: (email: string, password: string) =>
+    run(() => supabase().auth.signInWithPassword({ email, password })),
 
-  rename(name: string): string | null {
-    const db = read();
-    const clean = name.trim();
-    if (clean.length < 3) return "Escribe un nombre de al menos 3 caracteres.";
-    write({ ...db, users: db.users.map((u) => (u.id === db.meId ? { ...u, name: clean } : u)) });
-    return null;
-  },
-
-  reset() {
-    write(seed);
-  },
-
-  signOut() {
-    write({ ...read(), meId: null });
-  },
-
-  createCommunity(name: string, description: string): string | null {
-    const db = read();
-    if (!db.meId) return "Entra para crear una comunidad.";
-    const slug = slugify(name);
-    if (name.trim().length < 3 || !slug) return "El nombre necesita al menos 3 caracteres.";
-    if (db.communities.some((c) => c.slug === slug)) return "Ya existe una comunidad con ese nombre.";
-    write({
-      ...db,
-      communities: [
-        ...db.communities,
-        {
-          id: uid(),
-          slug,
-          name: name.trim(),
-          description: description.trim(),
-          rules: ["Gente real, sin bots", "Comenta antes de publicar"],
-          ownerId: db.meId,
-          memberIds: [db.meId],
+  /** `confirm` indica que falta confirmar el correo antes de entrar. */
+  async signUp(input: { name: string; username: string; email: string; password: string }) {
+    let confirm = false;
+    const error = await run(async () => {
+      const result = await supabase().auth.signUp({
+        email: input.email,
+        password: input.password,
+        options: {
+          data: { username: input.username, display_name: input.name },
+          emailRedirectTo: `${location.origin}/inicio`,
         },
-      ],
+      });
+      confirm = !result.error && !result.data.session;
+      return result;
     });
-    return null;
+    return { error, confirm };
   },
 
-  toggleMembership(communityId: string) {
-    const db = read();
-    const me = db.meId;
-    if (!me) return;
-    write({
-      ...db,
-      communities: db.communities.map((c) =>
-        c.id !== communityId || c.ownerId === me
-          ? c
-          : {
-              ...c,
-              memberIds: c.memberIds.includes(me)
-                ? c.memberIds.filter((id) => id !== me)
-                : [...c.memberIds, me],
-            },
-      ),
+  signOut: () => run(() => supabase().auth.signOut()),
+
+  rename: (name: string) =>
+    run(() => supabase().from("profiles").update({ display_name: name.trim() }).eq("id", snapshot.meId!)),
+
+  async createCommunity(name: string, description: string) {
+    let slug = "";
+    const error = await run(async () => {
+      const result = await supabase()
+        .rpc("create_community", { p_name: name.trim(), p_description: description.trim() });
+      slug = (result.data as { slug?: string } | null)?.slug ?? "";
+      return result;
     });
+    return { error, slug };
   },
 
-  publish(communityId: string, title: string, url: string, platform: Platform): string | null {
-    const db = read();
-    const me = db.meId;
-    const community = db.communities.find((c) => c.id === communityId);
-    if (!me || !community?.memberIds.includes(me)) return "Únete a la comunidad para publicar.";
-    const here = db.showcases.filter((s) => s.communityId === communityId);
-    const othersWork = here.some((s) => s.authorId !== me);
-    if (othersWork && !here.some((s) => s.comments.some((c) => c.authorId === me)))
-      return "Antes de publicar, comenta el trabajo de otra persona en esta comunidad.";
-    if (here.filter((s) => s.authorId === me && Date.now() - s.at < DAY).length >= DAILY_LIMIT)
-      return `Límite de ${DAILY_LIMIT} publicaciones al día alcanzado.`;
-    if (title.trim().length < 5) return "El título necesita al menos 5 caracteres.";
-    if (!validUrl(url, platform)) return `Pega un enlace https de ${PLATFORMS[platform].label}.`;
-    const item = {
-      id: uid(),
-      communityId,
-      authorId: me,
-      platform,
-      title: title.trim(),
-      url,
-      at: Date.now(),
-      supporterIds: [],
-      comments: [],
-    };
-    write({ ...db, showcases: [item, ...db.showcases] });
-    return null;
-  },
+  toggleMembership: (communityId: string) =>
+    run(() => supabase().rpc("toggle_membership", { p_community: communityId })),
 
-  toggleSupport(showcaseId: string) {
-    const db = read();
-    const me = db.meId;
-    if (!me) return;
-    write({
-      ...db,
-      showcases: db.showcases.map((s) =>
-        s.id !== showcaseId || s.authorId === me
-          ? s
-          : {
-              ...s,
-              supporterIds: s.supporterIds.includes(me)
-                ? s.supporterIds.filter((id) => id !== me)
-                : [...s.supporterIds, me],
-            },
-      ),
-    });
-  },
+  publish: (communityId: string, title: string, url: string) =>
+    run(() => supabase().rpc("publish_showcase", { p_community: communityId, p_title: title.trim(), p_url: url.trim() })),
 
-  comment(showcaseId: string, text: string): string | null {
-    const db = read();
-    const me = db.meId;
-    const target = db.showcases.find((s) => s.id === showcaseId);
-    const community = db.communities.find((c) => c.id === target?.communityId);
-    if (!me || !community?.memberIds.includes(me)) return "Únete a la comunidad para comentar.";
-    if (target?.authorId === me) return "No puedes comentar tu propia publicación.";
-    if (text.trim().length < 10) return "Deja un comentario útil (mínimo 10 caracteres).";
-    const entry = { id: uid(), authorId: me, text: text.trim(), at: Date.now() };
-    write({
-      ...db,
-      showcases: db.showcases.map((s) =>
-        s.id === showcaseId ? { ...s, comments: [...s.comments, entry] } : s,
-      ),
-    });
-    return null;
-  },
+  toggleSupport: (postId: string) => run(() => supabase().rpc("toggle_support", { p_post: postId })),
+
+  comment: (postId: string, text: string) =>
+    run(() => supabase().rpc("add_comment", { p_post: postId, p_body: text.trim() })),
 };

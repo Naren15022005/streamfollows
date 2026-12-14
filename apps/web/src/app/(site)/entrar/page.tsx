@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormError } from "@/components/ui";
@@ -7,25 +8,37 @@ import { actions } from "@/lib/store";
 
 export default function SignIn() {
   const router = useRouter();
-  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   return (
     <form
-      className="mx-auto max-w-sm py-20"
-      onSubmit={(e) => {
+      className="mx-auto max-w-sm space-y-4 py-20"
+      onSubmit={async (e) => {
         e.preventDefault();
-        const err = actions.signIn(name);
+        setBusy(true);
+        const err = await actions.signIn(email, password);
+        setBusy(false);
         setError(err);
         if (!err) router.push("/inicio");
       }}
     >
-      <h1 className="text-2xl font-semibold tracking-tight">Entrar al demo</h1>
-      <p className="mt-2 text-sm text-muted">Solo un nombre. Sin correo ni contraseña.</p>
-      <label className="label mt-8" htmlFor="name">Nombre</label>
-      <input id="name" className="field" maxLength={40} autoComplete="nickname" value={name} onChange={(e) => setName(e.target.value)} />
-      <div className="mt-2"><FormError error={error} /></div>
-      <button className="btn btn-primary mt-4 w-full">Continuar</button>
+      <h1 className="mb-8 text-2xl font-semibold tracking-tight">Inicia sesión</h1>
+      <div>
+        <label className="label" htmlFor="email">Correo</label>
+        <input id="email" type="email" required autoComplete="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+      <div>
+        <label className="label" htmlFor="password">Contraseña</label>
+        <input id="password" type="password" required autoComplete="current-password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} />
+      </div>
+      <FormError error={error} />
+      <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Entrando…" : "Entrar"}</button>
+      <p className="text-center text-sm text-muted">
+        ¿No tienes cuenta? <Link href="/registro" className="text-accent hover:underline">Regístrate</Link>
+      </p>
     </form>
   );
 }

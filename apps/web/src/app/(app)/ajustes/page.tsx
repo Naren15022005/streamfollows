@@ -18,30 +18,24 @@ function Settings({ me }: { me: User }) {
       <PageTitle title="Ajustes" />
       <form
         className="panel space-y-4 p-5"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          const err = actions.rename(name);
+          const err = await actions.rename(name);
           setError(err);
           setSaved(!err);
         }}
       >
         <div>
           <label className="label" htmlFor="name">Nombre visible</label>
-          <input id="name" className="field" maxLength={40} value={name} onChange={(e) => { setName(e.target.value); setSaved(false); }} />
+          <input id="name" className="field" required minLength={3} maxLength={60} value={name} onChange={(e) => { setName(e.target.value); setSaved(false); }} />
         </div>
         <FormError error={error} />
         {saved && <p role="status" className="text-sm text-ok">Guardado.</p>}
         <button className="btn btn-primary">Guardar</button>
       </form>
-      <div className="panel mt-4 divide-y divide-line">
-        <div className="flex items-center justify-between gap-4 p-5">
-          <p className="text-sm">Cerrar la sesión en este navegador.</p>
-          <button type="button" className="btn" onClick={() => { actions.signOut(); router.push("/"); }}>Cerrar sesión</button>
-        </div>
-        <div className="flex items-center justify-between gap-4 p-5">
-          <p className="text-sm">Borrar tus datos y volver a los de ejemplo.</p>
-          <button type="button" className="btn text-danger" onClick={() => { if (confirm("¿Borrar todos los datos del demo en este navegador?")) { actions.reset(); router.push("/"); } }}>Restablecer demo</button>
-        </div>
+      <div className="panel mt-4 flex items-center justify-between gap-4 p-5">
+        <p className="text-sm">Cerrar la sesión en este navegador.</p>
+        <button type="button" className="btn" onClick={async () => { const err = await actions.signOut(); setError(err); if (!err) router.push("/"); }}>Cerrar sesión</button>
       </div>
     </>
   );

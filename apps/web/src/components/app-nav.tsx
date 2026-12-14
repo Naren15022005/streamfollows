@@ -60,9 +60,13 @@ export function MyCommunities() {
 export function Account() {
   const db = useDb();
   const me = db.users.find((u) => u.id === db.meId);
+  if (!db.ready) return <span className="block h-9 w-24" />;
   return me ? (
     <Link href="/perfil" className="btn">@{me.handle}</Link>
   ) : (
-    <Link href="/entrar" className="btn btn-primary">Entrar</Link>
+    <div className="flex gap-2">
+      <Link href="/entrar" className="btn border-transparent">Entrar</Link>
+      <Link href="/registro" className="btn btn-primary">Crear cuenta</Link>
+    </div>
   );
 }

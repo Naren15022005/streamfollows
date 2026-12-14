@@ -9,6 +9,6 @@ export function Guard({ children }: { children: (me: User) => React.ReactNode })
   const db = useDb();
   const me = db.users.find((u) => u.id === db.meId);
   if (!db.ready) return <Loading />;
-  if (!me) return <Empty text="Necesitas entrar para ver esta página." href="/entrar" action="Entrar" />;
+  if (!me) return <Empty text="Necesitas entrar para ver esta página." href="/entrar" action="Iniciar sesión" />;
   return <>{children(me)}</>;
 }

@@ -16,7 +16,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4">{children}</main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted">
-          <span>Demo con datos de ejemplo</span>
+          <span>Versión demo</span>
           <Link href="/como-funciona" className="hover:text-ink sm:ml-auto">Cómo funciona</Link>
           <Link href="/privacidad" className="hover:text-ink">Privacidad</Link>
         </div>

@@ -28,9 +28,9 @@ export function PostDetail() {
       {member && item.authorId !== db.meId && (
         <form
           className="mt-3 flex gap-2"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            const err = actions.comment(item.id, text);
+            const err = await actions.comment(item.id, text);
             setError(err);
             if (!err) setText("");
           }}

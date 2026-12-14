@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Account, ActiveNav, MyCommunities, NavLinks } from "@/components/app-nav";
+import { LoadError } from "@/components/load-error";
 import { Logo } from "@/components/logo";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +21,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <MyCommunities />
         </aside>
         <main className="min-w-0 flex-1 px-4 py-6 pb-24 lg:px-10 lg:py-8">
-          <div className="mx-auto max-w-2xl">{children}</div>
+          <div className="mx-auto max-w-2xl">
+            <LoadError />
+            {children}
+          </div>
         </main>
       </div>
       <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 border-t border-line bg-bg p-1 lg:hidden">{nav}</nav>

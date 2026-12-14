@@ -19,7 +19,7 @@ export default function Home() {
           Comparte tu contenido en comunidades donde primero se mira, se comenta y después se pide.
         </p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link href="/entrar" className="btn btn-primary">Probar el demo</Link>
+          <Link href="/registro" className="btn btn-primary">Crear cuenta</Link>
           <Link href="/como-funciona" className="btn">Cómo funciona</Link>
         </div>
         <div className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2">

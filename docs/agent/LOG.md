@@ -34,3 +34,10 @@
 - Archivos: apps/api/
 - Verificación: `npm test` → 6/6; recorrido real login → crear → comentar → refresh → logout, con datos borrados después.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] registro, login y datos en Supabase
+- Qué: /registro y /entrar con correo y contraseña; store.ts lee con RLS y escribe por RPC; variables públicas en Vercel.
+- Archivos: apps/web/
+- Verificación: build y lint limpios; 13 flujos con dos cuentas temporales contra Supabase (borradas después).
+- Pendiente: ajustes de Auth en el panel (confirmación de correo, Site URL); recuperar contraseña.
+- Commit: el que introduce esta entrada

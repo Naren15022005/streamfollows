@@ -19,11 +19,11 @@ export default function NewCommunity() {
           <PageTitle title="Nueva comunidad" />
           <form
             className="panel space-y-4 p-5"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              const err = actions.createCommunity(name, description);
+              const { error: err, slug } = await actions.createCommunity(name, description);
               setError(err);
-              if (!err) router.push("/comunidades");
+              if (!err) router.push(`/c/${slug}`);
             }}
           >
             <div>

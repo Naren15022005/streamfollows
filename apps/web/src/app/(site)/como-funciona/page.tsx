@@ -25,7 +25,7 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
-      <Link href="/entrar" className="btn btn-primary mt-10">Empezar</Link>
+      <Link href="/registro" className="btn btn-primary mt-10">Empezar</Link>
     </div>
   );
 }
