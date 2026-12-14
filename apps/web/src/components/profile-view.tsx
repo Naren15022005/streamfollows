@@ -8,7 +8,7 @@ import type { User } from "@/lib/types";
 import { FollowButton } from "./follow-button";
 import { GamerCard } from "./gamer-card";
 import { PostList } from "./post-list";
-import { Avatar, Cover, Empty } from "./ui";
+import { Avatar, Empty } from "./ui";
 
 export function ProfileView({ user }: { user: User }) {
   const db = useDb();
@@ -25,19 +25,16 @@ export function ProfileView({ user }: { user: User }) {
 
   return (
     <>
-      <Cover seed={user.handle} />
-      <header>
-        <div className="flex items-end justify-between gap-3">
-          <span className="-mt-12 rounded-full border-4 border-bg">
-            <Avatar name={user.name} className="size-24 text-3xl" />
-          </span>
+      <header className="pt-8">
+        <div className="flex items-center justify-between gap-3">
+          <Avatar name={user.name} className="size-20 text-2xl" />
           {user.id === db.meId ? (
-            <div className="mt-3 flex gap-2">
+            <div className="flex gap-2">
               <Link href="/perfil/gamer" className="btn rounded-full">Perfil gamer</Link>
               <Link href="/ajustes" className="btn rounded-full">Editar</Link>
             </div>
           ) : (
-            <div className="mt-3"><FollowButton userId={user.id} onChange={counts.reload} /></div>
+            <div><FollowButton userId={user.id} onChange={counts.reload} /></div>
           )}
         </div>
         <h1 className="mt-3 text-xl font-bold tracking-tight">{user.name}</h1>

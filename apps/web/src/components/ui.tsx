@@ -18,11 +18,6 @@ export function Avatar({ name, className = "size-10 text-sm" }: { name: string; 
   );
 }
 
-export function Cover({ seed }: { seed: string }) {
-  const h = hue(seed);
-  return <div aria-hidden className="-mx-4 h-32 sm:h-40" style={{ background: `linear-gradient(120deg, hsl(${h} 65% 82%), hsl(${(h + 60) % 360} 70% 91%))` }} />;
-}
-
 export function timeAgo(at: number) {
   const minutes = Math.max(1, Math.round((Date.now() - at) / 60000));
   if (minutes < 60) return `${minutes} min`;

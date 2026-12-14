@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Compass, Gamepad2, Home, PenSquare, Settings, Shield, User, Users } from "lucide-react";
+import { Bell, CircleHelp, Compass, LogIn, Gamepad2, Home, PenSquare, Settings, Shield, User, Users } from "lucide-react";
 import { useIsAdmin } from "@/lib/admin";
 import { useDb } from "@/lib/store";
 import { Logo } from "./logo";
@@ -22,10 +22,18 @@ const LINKS = [
 ];
 
 /** `rail` es la columna de escritorio; sin él, la barra inferior del móvil. */
+const GUEST_LINKS = [
+  { href: "/comunidades", label: "Explorar", icon: Compass, match: ["/comunidades", "/c/"], mobile: true },
+  { href: "/como-funciona", label: "Cómo funciona", icon: CircleHelp, match: ["/como-funciona"], mobile: true },
+  { href: "/entrar", label: "Entrar", icon: LogIn, match: ["/entrar"], mobile: true },
+];
+
 export function NavLinks({ pathname = "", rail = false }: { pathname?: string; rail?: boolean }) {
+  const { ready, meId } = useDb();
+  const links = ready && !meId ? GUEST_LINKS : LINKS;
   return (
     <ul className={rail ? "space-y-1" : "flex"}>
-      {LINKS.filter((l) => rail || l.mobile).map(({ href, label, icon: Icon, match }) => {
+      {links.filter((l) => rail || l.mobile).map(({ href, label, icon: Icon, match }) => {
         const active = match.some((m) => pathname.startsWith(m));
         return (
           <li key={href} className={rail ? "" : "flex-1"}>
@@ -79,10 +87,7 @@ export function RailAccount() {
           </span>
         </Link>
       ) : (
-        <div className="hidden space-y-2 xl:block">
-          <Link href="/registro" className="btn btn-primary w-full">Crear cuenta</Link>
-          <Link href="/entrar" className="btn w-full">Entrar</Link>
-        </div>
+        <Link href="/registro" className="btn btn-primary hidden w-full rounded-full xl:flex">Crear cuenta</Link>
       )}
     </div>
   );

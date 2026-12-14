@@ -17,7 +17,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <RailAccount />
       </header>
 
-      <div className="min-w-0 max-w-[40rem] flex-1 border-line md:border-x">
+      <div className="min-w-0 max-w-[40rem] flex-1 md:mx-4">
         <div className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-bg px-4 md:hidden">
           <Logo />
           <Account />

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("la portada ofrece crear cuenta", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("sala vacía");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("en solitario");
   await expect(page.getByRole("link", { name: "Crear cuenta" }).first()).toBeVisible();
 });
 

@@ -22,10 +22,10 @@ export function Sidebar() {
     .slice(0, 4);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 pt-4">
       {me && others.length > 0 && (
-        <section className="rounded-2xl bg-subtle p-4">
-          <h2 className="font-semibold">Tu ronda</h2>
+        <section className="px-4">
+          <h2 className="text-sm font-semibold">Tu ronda</h2>
           <p className="mt-1 text-sm text-muted">
             {done === others.length ? "Al día. Ya apoyaste todo." : `Te faltan ${others.length - done} por apoyar.`}
           </p>
@@ -34,8 +34,8 @@ export function Sidebar() {
       )}
 
       {suggested.length > 0 && (
-        <section className="rounded-2xl bg-subtle p-4">
-          <h2 className="font-semibold">Comunidades para ti</h2>
+        <section className="px-4">
+          <h2 className="text-sm font-semibold">Comunidades para ti</h2>
           <ul className="mt-3 space-y-3">
             {suggested.map((c) => (
               <li key={c.id} className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export function Sidebar() {
                   <span className="block text-xs text-muted">{c.memberIds.length} {c.memberIds.length === 1 ? "persona" : "personas"}</span>
                 </Link>
                 {me && (
-                  <button type="button" className="btn btn-primary h-8 rounded-full px-3 text-xs" onClick={async () => setError(await actions.toggleMembership(c.id))}>
+                  <button type="button" className="btn h-8 rounded-full px-3 text-xs" onClick={async () => setError(await actions.toggleMembership(c.id))}>
                     Unirme
                   </button>
                 )}

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowUpRight, HeartHandshake, MessageCircle, Play } from "lucide-react";
 import { actions, useDb } from "@/lib/store";
 import { PLATFORMS, type Showcase } from "@/lib/types";
-import { Avatar, DemoBadge, FormError, timeAgo } from "./ui";
+import { Avatar, FormError, timeAgo } from "./ui";
 
 /** Vista previa del enlace con el color de la plataforma. */
 function LinkPreview({ item }: { item: Showcase }) {
@@ -15,18 +15,15 @@ function LinkPreview({ item }: { item: Showcase }) {
     host = new URL(item.url).hostname.replace(/^www\./, "");
   } catch {}
   return (
-    <a href={item.url} target="_blank" rel="noopener noreferrer" className="group mt-3 block overflow-hidden rounded-2xl border border-line">
-      <span className="grid aspect-[16/6] place-items-center" style={{ background: `color-mix(in srgb, ${platform.color} 12%, white)` }}>
-        <span className="grid size-14 place-items-center rounded-full text-white transition-transform group-hover:scale-110" style={{ background: platform.color }}>
-          <Play aria-hidden className="size-6 fill-current" />
-        </span>
+    <a href={item.url} target="_blank" rel="noopener noreferrer" className="group mt-3 flex items-center gap-3 rounded-xl bg-subtle p-2 pr-4 transition-colors hover:bg-line">
+      <span className="grid size-12 shrink-0 place-items-center rounded-lg text-white" style={{ background: platform.color }}>
+        <Play aria-hidden className="size-5 fill-current" />
       </span>
-      <span className="flex items-center justify-between gap-2 px-3 py-2.5 text-sm">
-        <span className="min-w-0 truncate">
-          <span className="font-medium">{platform.label}</span> <span className="text-muted">· {host}</span>
-        </span>
-        <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted" />
+      <span className="min-w-0 flex-1 text-sm">
+        <span className="block font-medium">{platform.label}</span>
+        <span className="block truncate text-xs text-muted">{host}</span>
       </span>
+      <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   );
 }
@@ -51,7 +48,6 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
         <p className="flex flex-wrap items-center gap-x-1.5 text-sm">
           <Link href={`/u/${author?.handle}`} className="font-semibold hover:underline">{author?.name}</Link>
           <span className="text-muted">@{author?.handle} · {timeAgo(item.at)}</span>
-          {community?.demo && <DemoBadge />}
         </p>
         {showCommunity && community && (
           <Link href={`/c/${community.slug}`} className="text-xs font-medium text-accent hover:underline">{community.name}</Link>
