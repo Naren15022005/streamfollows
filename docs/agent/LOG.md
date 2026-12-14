@@ -11,3 +11,8 @@
 - Archivos: apps/web/
 - Verificación: `npm run build` y `npm run lint` limpios; 5 rutas responden 200; capturas revisadas.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] despliegue en Vercel
+- Qué: proyecto `streamfollows`, directorio raíz apps/web, repo de GitHub conectado.
+- Verificación: https://streamfollows.vercel.app responde 200 con la landing.
+- Commit: el que introduce esta entrada
