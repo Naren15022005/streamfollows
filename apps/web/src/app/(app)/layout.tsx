@@ -1,33 +1,42 @@
 import { Suspense } from "react";
-import { Account, ActiveNav, MyCommunities, NavLinks } from "@/components/app-nav";
+import { Account, ActiveNav, NavLinks, RailAccount, RailLogo } from "@/components/app-nav";
 import { LoadError } from "@/components/load-error";
 import { Logo } from "@/components/logo";
+import { Sidebar } from "@/components/sidebar";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const nav = (
-    <Suspense fallback={<NavLinks />}>
-      <ActiveNav />
-    </Suspense>
-  );
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-line bg-bg px-4 lg:px-6">
-        <Logo />
-        <Account />
+    <div className="mx-auto flex min-h-screen max-w-[78rem] justify-center">
+      <header className="sticky top-0 hidden h-screen w-20 shrink-0 flex-col p-2 md:flex xl:w-64">
+        <RailLogo />
+        <nav aria-label="Principal" className="mt-4">
+          <Suspense fallback={<NavLinks rail />}>
+            <ActiveNav rail />
+          </Suspense>
+        </nav>
+        <RailAccount />
       </header>
-      <div className="mx-auto flex max-w-6xl">
-        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line p-3 lg:block">
-          <nav aria-label="Principal">{nav}</nav>
-          <MyCommunities />
-        </aside>
-        <main className="min-w-0 flex-1 px-4 py-6 pb-24 lg:px-10 lg:py-8">
-          <div className="mx-auto max-w-2xl">
-            <LoadError />
-            {children}
-          </div>
+
+      <div className="min-w-0 max-w-[40rem] flex-1 border-line md:border-x">
+        <div className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-bg px-4 md:hidden">
+          <Logo />
+          <Account />
+        </div>
+        <main className="px-4 pb-24 md:pb-10">
+          <LoadError />
+          {children}
         </main>
       </div>
-      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 border-t border-line bg-bg p-1 lg:hidden">{nav}</nav>
+
+      <aside aria-label="Sugerencias" className="sticky top-0 hidden h-screen w-80 shrink-0 overflow-y-auto p-4 lg:block">
+        <Sidebar />
+      </aside>
+
+      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg px-2 md:hidden">
+        <Suspense fallback={<NavLinks />}>
+          <ActiveNav />
+        </Suspense>
+      </nav>
     </div>
   );
 }

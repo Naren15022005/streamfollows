@@ -14,7 +14,7 @@ function PasswordForm() {
 
   return (
     <form
-      className="panel mt-4 space-y-4 p-5"
+      className="mt-6 space-y-4 border-t border-line pt-6"
       onSubmit={async (e) => {
         e.preventDefault();
         const err = await actions.changePassword(password);
@@ -44,7 +44,7 @@ function Settings({ me }: { me: User }) {
     <>
       <PageTitle title="Ajustes" />
       <form
-        className="panel space-y-4 p-5"
+        className="space-y-4 py-2"
         onSubmit={async (e) => {
           e.preventDefault();
           const err = await actions.rename(name);
@@ -61,7 +61,7 @@ function Settings({ me }: { me: User }) {
         <button className="btn btn-primary">Guardar</button>
       </form>
       <PasswordForm />
-      <div className="panel mt-4 flex items-center justify-between gap-4 p-5">
+      <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-6">
         <p className="text-sm">Cerrar la sesión en este navegador.</p>
         <button type="button" className="btn" onClick={async () => { const err = await actions.signOut(); setError(err); if (!err) router.push("/"); }}>Cerrar sesión</button>
       </div>

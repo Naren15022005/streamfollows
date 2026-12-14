@@ -41,7 +41,7 @@ export default function SignUp() {
         setError(err);
         if (err) return;
         if (confirm) setSent(true);
-        else router.push("/comunidades");
+        else router.push("/inicio");
       }}
     >
       <h1 className="mb-8 text-2xl font-semibold tracking-tight">Crea tu cuenta</h1>

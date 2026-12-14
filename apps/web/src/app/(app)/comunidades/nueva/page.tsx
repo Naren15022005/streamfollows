@@ -18,7 +18,7 @@ export default function NewCommunity() {
         <>
           <PageTitle title="Nueva comunidad" />
           <form
-            className="panel space-y-4 p-5"
+            className="space-y-4 py-2"
             onSubmit={async (e) => {
               e.preventDefault();
               const { error: err, slug } = await actions.createCommunity(name, description);

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
 import { actions, useDb } from "@/lib/store";
-import { Avatar, Empty, FormError, Loading } from "./ui";
+import { Avatar, Cover, Empty, FormError, Loading } from "./ui";
 
 export function useCommunity() {
   const { slug } = useParams<{ slug: string }>();
@@ -27,44 +27,47 @@ export function CommunityShell({ children }: { children: React.ReactNode }) {
   const tabs = [
     [base, "Vitrina"],
     [`${base}/ronda`, "Ronda"],
-    [`${base}/miembros`, `Miembros · ${community.memberIds.length}`],
+    [`${base}/miembros`, "Miembros"],
     [`${base}/reglas`, "Reglas"],
   ];
   const owner = community.ownerId === db.meId;
 
   return (
     <>
-      <header className="flex flex-wrap items-start gap-4">
-        <Avatar name={community.name} className="size-12 text-base" />
-        <div className="min-w-0 flex-1 basis-48">
-          <h1 className="text-xl font-semibold tracking-tight">{community.name}</h1>
-          <p className="mt-1 text-sm text-muted">{community.description}</p>
-        </div>
-        <div className="flex gap-2">
-          {!db.meId ? (
-            <Link href="/entrar" className="btn btn-primary">Entrar para unirte</Link>
-          ) : (
-            <>
-              {member && <Link href={`${base}/publicar`} className="btn btn-primary">Publicar</Link>}
-              {!owner && (
-                <button type="button" className={`btn ${member ? "" : "btn-primary"}`} onClick={async () => setError(await actions.toggleMembership(community.id))}>
+      <Cover seed={community.slug} />
+      <header>
+        <div className="flex items-end justify-between gap-3">
+          <span className="-mt-10 rounded-full border-4 border-bg">
+            <Avatar name={community.name} className="size-20 text-2xl" />
+          </span>
+          <div className="flex gap-2 pt-3">
+            {!db.meId ? (
+              <Link href="/entrar" className="btn btn-primary rounded-full">Entrar para unirte</Link>
+            ) : (
+              !owner && (
+                <button type="button" className={`btn rounded-full px-5 ${member ? "" : "btn-primary"}`} onClick={async () => setError(await actions.toggleMembership(community.id))}>
                   {member ? "Salir" : "Unirme"}
                 </button>
-              )}
-            </>
-          )}
+              )
+            )}
+          </div>
         </div>
+        <h1 className="mt-3 text-xl font-bold tracking-tight">{community.name}</h1>
+        <p className="mt-1 text-sm text-muted">{community.description}</p>
+        <p className="mt-2 text-sm">
+          <span className="font-semibold">{community.memberIds.length}</span> <span className="text-muted">{community.memberIds.length === 1 ? "miembro" : "miembros"}</span>
+        </p>
       </header>
       <FormError error={error} />
-      <nav aria-label="Secciones" className="my-6 flex gap-5 overflow-x-auto border-b border-line">
+      <nav aria-label="Secciones" className="-mx-4 mt-3 grid grid-cols-4 border-b border-line">
         {tabs.map(([href, label]) => (
           <Link
             key={href}
             href={href}
             aria-current={pathname === href ? "page" : undefined}
-            className={`-mb-px whitespace-nowrap border-b-2 pb-2.5 text-sm ${pathname === href ? "border-ink font-medium" : "border-transparent text-muted hover:text-ink"}`}
+            className="flex justify-center hover:bg-subtle"
           >
-            {label}
+            <span className={`border-b-[3px] py-3 text-sm ${pathname === href ? "border-accent font-semibold" : "border-transparent text-muted"}`}>{label}</span>
           </Link>
         ))}
       </nav>

@@ -77,3 +77,9 @@
 - Archivos: supabase/, apps/api/, docs/
 - Verificación: security.sql y prueba de humo → TESTS_OK; `npm test`.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] vista de red social
+- Qué: tres columnas (navegación, muro, sugerencias), compositor, publicaciones con vista previa, portadas en comunidad y perfil, /publicar.
+- Archivos: apps/web/
+- Verificación: build y lint limpios; capturas con sesión simulada a 1366 y 390 px sin desborde.
+- Commit: el que introduce esta entrada

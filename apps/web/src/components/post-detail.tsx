@@ -22,8 +22,8 @@ export function PostDetail() {
 
   return (
     <>
-      {community && <Link href={`/c/${community.slug}`} className="text-sm text-muted hover:text-ink">← {community.name}</Link>}
-      <div className="panel mt-3"><PostRow item={item} /></div>
+      {community && <Link href={`/c/${community.slug}`} className="block py-3 text-sm text-muted hover:text-ink">← {community.name}</Link>}
+      <div className="-mx-4 border-b border-line"><PostRow item={item} showCommunity /></div>
 
       {member && item.authorId !== db.meId && (
         <button

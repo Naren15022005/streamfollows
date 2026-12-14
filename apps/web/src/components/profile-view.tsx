@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useDb } from "@/lib/store";
 import type { User } from "@/lib/types";
 import { PostList } from "./post-list";
-import { Avatar, Empty } from "./ui";
+import { Avatar, Cover, Empty } from "./ui";
 
 export function ProfileView({ user }: { user: User }) {
   const db = useDb();
@@ -18,31 +18,33 @@ export function ProfileView({ user }: { user: User }) {
 
   return (
     <>
-      <header className="flex items-center gap-4">
-        <Avatar name={user.name} className="size-14 text-lg" />
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-semibold tracking-tight">{user.name}</h1>
-          <p className="text-sm text-muted">@{user.handle}</p>
+      <Cover seed={user.handle} />
+      <header>
+        <div className="flex items-end justify-between gap-3">
+          <span className="-mt-12 rounded-full border-4 border-bg">
+            <Avatar name={user.name} className="size-24 text-3xl" />
+          </span>
+          {user.id === db.meId && <Link href="/ajustes" className="btn mt-3 rounded-full">Editar perfil</Link>}
         </div>
-        {user.id === db.meId && <Link href="/ajustes" className="btn">Editar</Link>}
+        <h1 className="mt-3 text-xl font-bold tracking-tight">{user.name}</h1>
+        <p className="text-sm text-muted">@{user.handle}</p>
+        <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          {stats.map(([label, value]) => (
+            <div key={label} className="flex flex-row-reverse gap-1">
+              <dt className="text-muted">{label.toLowerCase()}</dt>
+              <dd className="font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
-
-      <dl className="panel mt-6 grid grid-cols-3 divide-x divide-line">
-        {stats.map(([label, value]) => (
-          <div key={label} className="p-4">
-            <dt className="text-xs text-muted">{label}</dt>
-            <dd className="mt-1 text-2xl font-semibold">{value}</dd>
-          </div>
-        ))}
-      </dl>
 
       {communities.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-2">
-          {communities.map((c) => <li key={c.id}><Link href={`/c/${c.slug}`} className="btn">{c.name}</Link></li>)}
+          {communities.map((c) => <li key={c.id}><Link href={`/c/${c.slug}`} className="btn h-8 rounded-full text-xs">{c.name}</Link></li>)}
         </ul>
       )}
 
-      <h2 className="mb-3 mt-8 text-sm font-semibold">Publicaciones</h2>
+      <h2 className="-mx-4 mt-6 border-b border-line px-4 pb-3 text-sm font-semibold">Publicaciones</h2>
       {posts.length ? <PostList items={posts} showCommunity /> : <Empty text="Sin publicaciones todavía." />}
     </>
   );

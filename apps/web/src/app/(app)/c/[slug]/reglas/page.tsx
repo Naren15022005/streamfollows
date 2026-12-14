@@ -7,7 +7,7 @@ export default function Rules() {
   const { community } = useCommunity();
   if (!community) return null;
   return (
-    <div className="panel p-5">
+    <div className="py-4">
       <ol className="list-decimal space-y-3 pl-5 text-sm">
         {community.rules.map((r) => <li key={r}>{r}</li>)}
         <li>Máximo {DAILY_LIMIT} publicaciones al día.</li>

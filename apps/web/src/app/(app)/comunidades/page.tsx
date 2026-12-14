@@ -21,7 +21,7 @@ export default function Communities() {
       {!db.ready ? (
         <Loading />
       ) : list.length ? (
-        <ul className="panel divide-y divide-line">
+        <ul className="-mx-4 divide-y divide-line">
           {list.map((c) => (
             <li key={c.id}>
               <Link href={`/c/${c.slug}`} className="flex items-center gap-3 p-4 hover:bg-subtle">
