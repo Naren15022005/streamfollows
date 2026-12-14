@@ -19,3 +19,8 @@
 - Contexto: se quiere publicar un demo pronto.
 - Decisión: la web usa Supabase Auth, lee con RLS y escribe solo por funciones RPC. Las reglas viven en Postgres.
 - Consecuencia: ajusta temporalmente "las reglas viven en la API". Al crear NestJS hay que decidir qué reglas se quedan en la base.
+
+## ADR-004 — Autenticación (2026-12-14)
+- Contexto: hacen falta registro, login y sesiones sin custodiar contraseñas.
+- Decisión: Supabase Auth guarda credenciales y emite JWT; la API expone `/auth/*`, valida el token en un guard global y lo reenvía a la base.
+- Consecuencia: rutas privadas por defecto; sin `service_role`. Las reglas siguen en Postgres para que web directa y API se comporten igual.

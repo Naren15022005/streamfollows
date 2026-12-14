@@ -28,3 +28,9 @@
 - Archivos: apps/web/
 - Verificación: build y lint limpios; 13 flujos en Edge (playwright) sin errores de consola ni desborde a 390 px.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] API NestJS con autenticación
+- Qué: auth, perfiles, comunidades, publicaciones, rondas y moderación; guard global, validación, límites y Swagger.
+- Archivos: apps/api/
+- Verificación: `npm test` → 6/6; recorrido real login → crear → comentar → refresh → logout, con datos borrados después.
+- Commit: el que introduce esta entrada
