@@ -41,3 +41,9 @@
 - Verificación: build y lint limpios; 13 flujos con dos cuentas temporales contra Supabase (borradas después).
 - Pendiente: ajustes de Auth en el panel (confirmación de correo, Site URL); recuperar contraseña.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] portada nueva
+- Qué: hero asimétrico con una ronda de ejemplo animada, sin tarjetas ni bordes; pasos en texto.
+- Archivos: apps/web/src/app/(site)/, apps/web/src/app/globals.css
+- Verificación: build y lint limpios; capturas a 1366 y 390 px sin desborde.
+- Commit: el que introduce esta entrada

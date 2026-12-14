@@ -89,3 +89,23 @@ body {
     font-weight: 500;
   }
 }
+
+/* Animación de la ronda de ejemplo en la portada. */
+@media (prefers-reduced-motion: no-preference) {
+  .round-check {
+    animation: appear 0.4s ease-out both;
+  }
+
+  .round-bar {
+    animation: fill 1.5s ease-out both;
+    transform-origin: left;
+  }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+
+  @keyframes fill {
+    from { transform: scaleX(0); }
+  }
+}
