@@ -1,5 +1,5 @@
 import {
-  BadRequestException, Body, Controller, Get, HttpCode, HttpException, Inject, Injectable, Module,
+  BadRequestException, Body, Controller, Delete, Get, HttpCode, HttpException, Inject, Injectable, Module,
   Param, Post, Put, UnauthorizedException,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
@@ -27,6 +27,14 @@ class LoginDto extends EmailDto {
 class NewPasswordDto {
   @ApiProperty() @IsString() @MinLength(8) @MaxLength(72)
   password: string;
+}
+
+class DeleteAccountDto {
+  @ApiProperty() @IsString() @IsNotEmpty() @MaxLength(72)
+  password: string;
+
+  @ApiProperty({ description: 'Nombre de usuario, como confirmación' }) @IsString() @IsNotEmpty() @MaxLength(24)
+  confirm: string;
 }
 
 class RegisterDto extends EmailDto {
@@ -133,6 +141,12 @@ export class AuthService {
     return { url: data.url };
   }
 
+  async deleteAccount(user: AuthUser, { password, confirm }: DeleteAccountDto) {
+    if (!user.email) throw new UnauthorizedException('invalid_credentials');
+    await this.login({ email: user.email, password });
+    await unwrap(this.supabase.client(user.token).rpc('delete_my_account', { p_confirm: confirm }));
+  }
+
   async me(user: AuthUser) {
     const db = this.supabase.client(user.token);
     const profile = await unwrap(db.from('profiles').select('*').eq('id', user.id).single());
@@ -188,6 +202,11 @@ export class AuthController {
   @ApiBearerAuth() @Post('logout') @HttpCode(204)
   logout(@CurrentUser() user: AuthUser) {
     return this.auth.logout(user);
+  }
+
+  @ApiBearerAuth() @Delete('me') @HttpCode(204)
+  remove(@CurrentUser() user: AuthUser, @Body() dto: DeleteAccountDto) {
+    return this.auth.deleteAccount(user, dto);
   }
 
   @ApiBearerAuth() @Get('me')

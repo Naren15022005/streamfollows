@@ -9,3 +9,4 @@ Cerebro del proyecto. Abrir `docs/` como bóveda en Obsidian.
 - [Bitácora](agent/LOG.md)
 - [Decisiones](agent/DECISIONS.md)
 - [API](API.md): contrato para clientes
+- [Seguridad](SEGURIDAD.md): estado y pendientes

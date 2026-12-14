@@ -71,3 +71,9 @@
 - Archivos: apps/web/
 - Verificación: build y lint limpios; panel probado con respuestas simuladas (escritorio y 390 px). Falta probarlo con la cuenta administradora real.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] endurecimiento tras auditoría
+- Qué: permisos de is_admin, límites sin carreras, borrado de cuenta, marca is_demo, pruebas de seguridad.
+- Archivos: supabase/, apps/api/, docs/
+- Verificación: security.sql y prueba de humo → TESTS_OK; `npm test`.
+- Commit: el que introduce esta entrada

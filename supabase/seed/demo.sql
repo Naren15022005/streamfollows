@@ -46,9 +46,9 @@ begin
   end loop;
 
   for i in 1..array_length(comms, 1) loop
-    insert into public.communities (slug, name, description, rules, created_by, created_at)
-    values (comms[i][1], comms[i][2], comms[i][3] || ' (Datos de ejemplo)', comms[i][4], uids[i],
-            now() - interval '10 days')
+    insert into public.communities (slug, name, description, rules, created_by, created_at, is_demo)
+    values (comms[i][1], comms[i][2], comms[i][3], comms[i][4], uids[i],
+            now() - interval '10 days', true)
     returning id into cid;
     cids := cids || cid;
     insert into public.memberships (community_id, user_id, role) values (cid, uids[i], 'owner');

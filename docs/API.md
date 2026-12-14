@@ -9,7 +9,7 @@
 | Tabla | Campos principales |
 |---|---|
 | profiles | id, username, display_name, bio, avatar_url |
-| communities | id, slug, name, description, rules (texto), visibility, created_by, member_count |
+| communities | id, slug, name, description, rules (texto), visibility, created_by, member_count, is_demo |
 | memberships | community_id, user_id, role (`owner`/`mod`/`member`) |
 | posts | id, community_id, author_id, kind, title, body, url, platform, support_count, comment_count |
 | post_supports | post_id, user_id |
@@ -32,13 +32,14 @@ El perfil propio se edita con `update` (username, display_name, bio, avatar_url)
 | add_comment(p_post, p_body) | comentario |
 | create_round(p_community, p_title, p_hours?) · submit_entry(p_round, p_url, p_note?) · set_support(p_entry, p_supported?) | ronda · entrada · — |
 | report_content(p_reason, p_post?, p_comment?) | — |
+| delete_my_account(p_confirm = nombre de usuario) | — |
 | update_community(p_community, p_description?, p_rules?) (owner/mod) | comunidad |
 | resolve_report(p_report) (owner/mod) | — |
 | remove_post(p_post, p_reason?) · remove_comment(p_comment, p_reason?) | — |
 | set_member_role(p_community, p_user, p_role) · ban_member(p_community, p_user, p_reason?) | — |
 
 ## Errores (`error.message`)
-`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `suspended` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
+`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `suspended` `already_reported` `confirmation_required` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
 
 Longitudes fuera de rango: código `23514`.
 
@@ -60,3 +61,8 @@ Solo cuentas en `private.admins` (se asignan por SQL). `is_admin()` indica si mo
 | admin_suspend_user(p_user, p_suspended, p_reason?) | — |
 
 Un administrador puede usar `remove_post`, `remove_comment` y `resolve_report` en cualquier comunidad. En la API: `/admin/*`.
+
+## Seguridad
+- `is_admin()` solo con sesión.
+- Antes de `delete_my_account`, pedir de nuevo la contraseña (la API lo exige en `DELETE /auth/me`). El administrador no puede borrarse.
+- Límites cada 24 h: 20 invitaciones y 20 reportes por usuario.
