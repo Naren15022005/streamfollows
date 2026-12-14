@@ -1,0 +1,46 @@
+# API (demo: Supabase directo)
+
+- URL: `https://rzqdjcfoxuhxdqcpfmpf.supabase.co`
+- Clave pública: `sb_publishable_Pf7HzEknSFH88IQwH5YFCA_hVvLWFaT` (nunca usar `service_role` en clientes)
+- Auth: correo con enlace mágico (`signInWithOtp`). El perfil se crea solo.
+- Lectura: `select` sobre tablas, filtrado por RLS. Escritura: solo RPC.
+
+## Lectura
+| Tabla | Campos principales |
+|---|---|
+| profiles | id, username, display_name, bio, avatar_url |
+| communities | id, slug, name, description, rules (texto), visibility, created_by, member_count |
+| memberships | community_id, user_id, role (`owner`/`mod`/`member`) |
+| posts | id, community_id, author_id, kind, title, body, url, platform, support_count, comment_count |
+| post_supports | post_id, user_id |
+| comments | id, post_id, author_id, body |
+| support_rounds · round_entries · support_marks | rondas (fuera del demo) |
+| linked_accounts | insert/delete directo del propio usuario |
+
+El perfil propio se edita con `update` (username, display_name, bio, avatar_url).
+
+## RPC
+| Función | Devuelve |
+|---|---|
+| create_community(p_name, p_description, p_slug?, p_visibility?) | comunidad |
+| toggle_membership(p_community) | boolean |
+| join_community(p_community) · leave_community(p_community) | — |
+| create_invite(p_community) · join_with_invite(p_code) | código · id |
+| create_post(p_community, p_kind, p_title, p_body?, p_url?) | publicación |
+| publish_showcase(p_community, p_title, p_url) | publicación |
+| toggle_support(p_post) | boolean |
+| add_comment(p_post, p_body) | comentario |
+| create_round(p_community, p_title, p_hours?) · submit_entry(p_round, p_url, p_note?) · set_support(p_entry, p_supported?) | ronda · entrada · — |
+| report_content(p_reason, p_post?, p_comment?) | — |
+| remove_post(p_post, p_reason?) · remove_comment(p_comment, p_reason?) | — |
+| set_member_role(p_community, p_user, p_role) · ban_member(p_community, p_user, p_reason?) | — |
+
+## Errores (`error.message`)
+`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
+
+Longitudes fuera de rango: código `23514`.
+
+## Límites
+- 2 showcases por comunidad cada 24 h; 3 comunidades creadas cada 24 h.
+- Antes del primer showcase hay que comentar a otros, si ya hay publicaciones ajenas (dueño y mods exentos).
+- Showcase: título de 5+ caracteres; comentario de 10+; no se comenta ni apoya lo propio.

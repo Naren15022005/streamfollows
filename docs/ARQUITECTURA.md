@@ -25,3 +25,6 @@ identidad · comunidades · contenido · feed · rondas · chat · moderación �
 5. Crecimiento: búsqueda, app móvil, monetización.
 
 MVP: fases 1 a 3. Sin voz.
+
+## Demo (temporal)
+La web habla directo con Supabase; NestJS entra después (ADR-003). Contrato: [API](API.md).

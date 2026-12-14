@@ -14,3 +14,8 @@
 - Contexto: se quiere un "cerebro" mantenible a medida que crezca el proyecto.
 - Decisión: el conocimiento del proyecto vive en `docs/` (legible con Obsidian). Los datos de usuarios de la app viven en PostgreSQL, no en archivos.
 - Consecuencia: la doc se actualiza en el mismo commit que el código.
+
+## ADR-003 — Demo sin NestJS (2026-12-14)
+- Contexto: se quiere publicar un demo pronto.
+- Decisión: la web usa Supabase Auth, lee con RLS y escribe solo por funciones RPC. Las reglas viven en Postgres.
+- Consecuencia: ajusta temporalmente "las reglas viven en la API". Al crear NestJS hay que decidir qué reglas se quedan en la base.

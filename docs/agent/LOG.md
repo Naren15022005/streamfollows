@@ -16,3 +16,9 @@
 - Qué: proyecto `streamfollows`, directorio raíz apps/web, repo de GitHub conectado.
 - Verificación: https://streamfollows.vercel.app responde 200 con la landing.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] base de datos del demo
+- Qué: proyecto Supabase, esquema con RLS y RPC, contrato del demo.
+- Archivos: supabase/, docs/
+- Verificación: supabase/tests/rules.sql y demo.sql → TESTS_OK; advisors de seguridad: solo avisos esperados de RPC security definer.
+- Commit: el que introduce esta entrada
