@@ -18,6 +18,13 @@ before(async () => {
 });
 after(() => app.close());
 
+test('catálogo y muro públicos', async () => {
+  const games = await http().get('/games').expect(200);
+  assert.ok(games.body.length >= 12);
+  await http().get('/feed').expect(200);
+  await http().get('/matches').expect(401);
+});
+
 test('health responde sin sesión', async () => {
   await http().get('/health').expect(200, { status: 'ok' });
 });

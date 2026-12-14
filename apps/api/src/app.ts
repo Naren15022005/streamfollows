@@ -12,6 +12,7 @@ import { ModerationModule } from './modules/moderation.js';
 import { PostsModule } from './modules/posts.js';
 import { ProfilesModule } from './modules/profiles.js';
 import { RoundsModule } from './modules/rounds.js';
+import { SocialModule } from './modules/social.js';
 import { CoreModule } from './supabase.js';
 
 @Controller('health')
@@ -31,6 +32,7 @@ class HealthController {
     CommunitiesModule,
     PostsModule,
     RoundsModule,
+    SocialModule,
     ModerationModule,
   ],
   controllers: [HealthController],

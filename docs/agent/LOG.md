@@ -89,3 +89,9 @@
 - Archivos: apps/web/
 - Verificación: 11 pruebas unitarias, build y lint limpios; Playwright contra producción. U6 queda a decisión del usuario.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] red social gamer
+- Qué: seguidores, muro, perfil gamer, emparejamiento, búsqueda de grupo, chat y notificaciones.
+- Archivos: supabase/, apps/api/, docs/
+- Verificación: prueba SQL de reglas → TESTS_OK; `npm test`.
+- Commit: el que introduce esta entrada

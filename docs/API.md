@@ -39,7 +39,7 @@ El perfil propio se edita con `update` (username, display_name, bio, avatar_url)
 | set_member_role(p_community, p_user, p_role) · ban_member(p_community, p_user, p_reason?) | — |
 
 ## Errores (`error.message`)
-`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `suspended` `already_reported` `confirmation_required` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
+`auth_required` `not_member` `not_found` `banned` `forbidden` `owner_cannot_leave` `own_entry` `comment_first` `daily_limit` `rate_limited` `invalid_url` `url_required` `invalid_invite` `invalid_target` `suspended` `already_reported` `confirmation_required` `group_closed` `invalid_duration` `round_closed` `title_too_short` `comment_too_short`
 
 Longitudes fuera de rango: código `23514`.
 
@@ -66,3 +66,18 @@ Un administrador puede usar `remove_post`, `remove_comment` y `resolve_report` e
 - `is_admin()` solo con sesión.
 - Antes de `delete_my_account`, pedir de nuevo la contraseña (la API lo exige en `DELETE /auth/me`). El administrador no puede borrarse.
 - Límites cada 24 h: 20 invitaciones y 20 reportes por usuario.
+
+## Red social y gamer
+| Función | Devuelve |
+|---|---|
+| get_feed(p_tab, p_before?, p_limit?) — `for_you`, `following`, `communities` | publicaciones |
+| toggle_follow(p_user) | boolean |
+| mark_notifications_read() | — |
+| save_gamer_profile(p_region, p_languages, p_play_times, p_looking) | perfil gamer |
+| add_user_game(p_game, p_platform, p_rank?) · remove_user_game(p_game, p_platform) | — |
+| match_players(p_game?, p_limit?) | jugadores con puntuación |
+| create_lfg(p_game, p_platform, p_title, p_details?, p_slots?, p_hours?) | grupo |
+| request_lfg(p_lfg, p_message?) · respond_lfg(p_lfg, p_user, p_accept) · close_lfg(p_lfg) | — |
+| send_message(p_community, p_body) · remove_message(p_message) | mensaje · — |
+
+Tablas: follows, games, gamer_profiles, user_games, lfg_posts, lfg_requests, messages, notifications. `messages` y `notifications` emiten por Realtime.

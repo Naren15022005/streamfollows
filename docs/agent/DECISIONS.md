@@ -29,3 +29,8 @@
 - Contexto: hace falta un panel para el responsable del sitio.
 - Decisión: rol guardado en el esquema `private`, asignable solo por SQL; el panel usa funciones que comprueban el rol; la suspensión bloquea toda escritura.
 - Consecuencia: ningún cliente puede concederse el rol.
+
+## ADR-006 — Apoyo mutuo y red gamer en un solo sistema (2026-12-14)
+- Contexto: el usuario quiere ambas líneas.
+- Decisión: mismas cuentas y comunidades; rondas de apoyo y funciones gamer conviven. Chat y avisos con Supabase Realtime.
+- Consecuencia: más superficie de moderación; el chat podrá migrar si el volumen lo exige.

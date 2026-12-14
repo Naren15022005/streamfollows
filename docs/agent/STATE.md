@@ -23,4 +23,4 @@ Mismo árbol y rama. Frontend: `apps/web/`. Backend: `apps/api/`, `supabase/`, `
 - Pendiente: edad mínima, términos y privacidad.
 
 ## Siguiente paso
-Terminar las pantallas /admin. Luego, notificaciones. Borrar datos de ejemplo (`supabase/seed/demo_cleanup.sql`) antes de abrir al público.
+Pantallas sociales y gamer en la web; luego probar con cuentas reales. Borrar datos de ejemplo (`supabase/seed/demo_cleanup.sql`) antes de abrir al público.

@@ -1,8 +1,7 @@
-# Fase actual: 1 — Base y demo
+# Fase actual: 2 — Sistema completo (social + gamer)
 
-- [x] [api] Proyecto Supabase, esquema, RLS y RPC — `supabase/tests/*.sql` → TESTS_OK
-- [x] [api] Contrato en docs/API.md
-- [x] [web] Web conectada a Supabase (2724fb1)
-- [ ] Configurar Site URL y método de acceso — el enlace de correo vuelve a la web
-- [x] [api] API NestJS con autenticación y módulos de dominio — `npm test` 6/6 y recorrido real con login
-- [x] [api] API desplegada — `GET /health` 200 en producción
+- [x] [api] Seguidores, muro, perfil gamer, emparejamiento, grupos, chat y avisos — pruebas SQL → TESTS_OK
+- [x] [api] Endpoints en la API — `npm test`
+- [ ] [web] Muro, seguir, avisos, /jugadores, /grupos, chat — build y pruebas en producción
+- [ ] Prueba con dos cuentas reales del flujo completo
+- [ ] Antes de abrir: borrar datos de demo, texto legal, confirmación de correo (SMTP)
