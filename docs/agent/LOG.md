@@ -53,3 +53,9 @@
 - Archivos: apps/api/, .gitignore
 - Verificación: `npm test` → 7/7; producción: health 200, communities 200, auth/me 401, docs 200.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [api] edición, reportes y datos de demo
+- Qué: RPC update_community y resolve_report (y sus endpoints); 4 comunidades, 12 showcases y cuenta demo de ejemplo.
+- Archivos: supabase/, apps/api/, docs/API.md
+- Verificación: prueba SQL → TESTS_OK; contadores coherentes; login demo 200.
+- Commit: el que introduce esta entrada

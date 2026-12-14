@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Module, Param, ParseUUIDPipe, Patch, Post, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 import { AuthUser, CurrentUser, Public } from '../common/auth.js';
@@ -18,6 +18,14 @@ class CreateCommunityDto {
 
   @ApiProperty({ required: false, enum: ['public', 'private'] }) @IsOptional() @IsIn(['public', 'private'])
   visibility?: 'public' | 'private';
+}
+
+class UpdateCommunityDto {
+  @ApiProperty({ required: false }) @IsOptional() @IsString() @MaxLength(500)
+  description?: string;
+
+  @ApiProperty({ required: false }) @IsOptional() @IsString() @MaxLength(4000)
+  rules?: string;
 }
 
 class RoleDto {
@@ -66,6 +74,14 @@ export class CommunitiesController {
         p_slug: dto.slug,
         p_visibility: dto.visibility,
       }),
+    );
+  }
+
+  @ApiBearerAuth() @Patch('communities/:id')
+  update(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateCommunityDto) {
+    return unwrap(
+      this.supabase.client(user.token)
+        .rpc('update_community', { p_community: id, p_description: dto.description, p_rules: dto.rules }),
     );
   }
 

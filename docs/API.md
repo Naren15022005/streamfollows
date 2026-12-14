@@ -32,6 +32,8 @@ El perfil propio se edita con `update` (username, display_name, bio, avatar_url)
 | add_comment(p_post, p_body) | comentario |
 | create_round(p_community, p_title, p_hours?) · submit_entry(p_round, p_url, p_note?) · set_support(p_entry, p_supported?) | ronda · entrada · — |
 | report_content(p_reason, p_post?, p_comment?) | — |
+| update_community(p_community, p_description?, p_rules?) (owner/mod) | comunidad |
+| resolve_report(p_report) (owner/mod) | — |
 | remove_post(p_post, p_reason?) · remove_comment(p_comment, p_reason?) | — |
 | set_member_role(p_community, p_user, p_role) · ban_member(p_community, p_user, p_reason?) | — |
 

@@ -23,4 +23,4 @@ Mismo árbol y rama. Frontend: `apps/web/`. Backend: `apps/api/`, `supabase/`, `
 - Pendiente: edad mínima, términos y privacidad.
 
 ## Siguiente paso
-RPC de edición y moderación, datos de demo.
+Notificaciones (después del demo). Borrar datos de ejemplo (`supabase/seed/demo_cleanup.sql`) antes de abrir al público.

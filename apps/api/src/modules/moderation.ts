@@ -40,6 +40,11 @@ export class ModerationController {
     );
   }
 
+  @Post('reports/:id/resolve') @HttpCode(204)
+  async resolve(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    await unwrap(this.supabase.client(user.token).rpc('resolve_report', { p_report: id }));
+  }
+
   @Get('communities/:id/mod-actions')
   actions(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Query() page: PageDto) {
     return unwrap(
