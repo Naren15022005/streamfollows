@@ -23,7 +23,7 @@ function emit(next: Snapshot) {
 /** Filas tal como las devuelve la base de datos. */
 type Rows = {
   profiles: { id: string; username: string; display_name: string };
-  communities: { id: string; slug: string; name: string; description: string; rules: string; created_by: string | null };
+  communities: { id: string; slug: string; name: string; description: string; rules: string; created_by: string | null; is_demo: boolean };
   memberships: { community_id: string; user_id: string };
   posts: { id: string; community_id: string; author_id: string; platform: Db["showcases"][number]["platform"]; title: string; url: string; created_at: string };
   post_supports: { post_id: string; user_id: string };
@@ -31,19 +31,33 @@ type Rows = {
 };
 
 // El demo carga todo de una vez; con más datos habrá que paginar por pantalla.
+const TIMEOUT = 12_000;
+
+export function reload() {
+  emit({ ...snapshot, loadError: false, ready: snapshot.users.length > 0 });
+  return load();
+}
+
 async function load() {
   const turn = ++sequence;
   try {
     const sb = supabase();
     const { data: auth } = await sb.auth.getSession();
-    const results = await Promise.all([
+    const queries = Promise.all([
       sb.from("profiles").select("id,username,display_name").limit(1000),
-      sb.from("communities").select("id,slug,name,description,rules,created_by").order("created_at").limit(500),
+      sb.from("communities").select("id,slug,name,description,rules,created_by,is_demo").order("created_at").limit(500),
       sb.from("memberships").select("community_id,user_id").limit(1000),
       sb.from("posts").select("id,community_id,author_id,platform,title,url,created_at").eq("kind", "showcase").order("created_at", { ascending: false }).limit(300),
       sb.from("post_supports").select("post_id,user_id").limit(1000),
       sb.from("comments").select("id,post_id,author_id,body,created_at").order("created_at").limit(1000),
     ]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const results = await Promise.race([
+      queries,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), TIMEOUT);
+      }),
+    ]).finally(() => clearTimeout(timer));
     if (results.some((r) => r.error)) throw new Error("load");
     const [profiles, communities, memberships, posts, supports, comments] = results.map((r) => r.data) as [
       Rows["profiles"][], Rows["communities"][], Rows["memberships"][], Rows["posts"][], Rows["post_supports"][], Rows["comments"][],
@@ -61,6 +75,7 @@ async function load() {
         description: c.description,
         rules: c.rules.split("\n").filter(Boolean),
         ownerId: c.created_by ?? "",
+        demo: c.is_demo,
         memberIds: memberships.filter((m) => m.community_id === c.id).map((m) => m.user_id),
       })),
       showcases: posts.map((p) => ({
@@ -126,6 +141,9 @@ export const actions = {
   /** `confirm` indica que falta confirmar el correo antes de entrar. */
   async signUp(input: { name: string; username: string; email: string; password: string }) {
     let confirm = false;
+    // La base reemplaza en silencio un usuario repetido: se avisa antes.
+    const taken = await supabase().from("profiles").select("id").ilike("username", input.username.replace(/_/g, "\\_")).limit(1);
+    if (taken.data?.length) return { error: errorMessage({ message: "username_taken" }), confirm };
     const error = await run(async () => {
       const result = await supabase().auth.signUp({
         email: input.email,
@@ -142,6 +160,25 @@ export const actions = {
   },
 
   signOut: () => run(() => supabase().auth.signOut()),
+
+  /** Borra la cuenta tras comprobar la contraseña. Irreversible. */
+  async deleteAccount(password: string, username: string) {
+    try {
+      const sb = supabase();
+      const { data } = await sb.auth.getUser();
+      const email = data.user?.email;
+      if (!email) return errorMessage({ message: "auth_required" });
+      const check = await sb.auth.signInWithPassword({ email, password });
+      if (check.error) return "La contraseña no es correcta.";
+      const { error } = await sb.rpc("delete_my_account", { p_confirm: username });
+      if (error) return errorMessage(error);
+      await sb.auth.signOut({ scope: "local" });
+      await load();
+      return null;
+    } catch {
+      return NETWORK;
+    }
+  },
 
   changePassword: (password: string) => run(() => supabase().auth.updateUser({ password })),
 

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormError } from "@/components/ui";
 import { actions } from "@/lib/store";
+import { validateSignIn } from "@/lib/validation";
 
 export default function SignIn() {
   const router = useRouter();
@@ -16,10 +17,13 @@ export default function SignIn() {
   return (
     <form
       className="mx-auto max-w-sm space-y-4 py-20"
+      noValidate
       onSubmit={async (e) => {
         e.preventDefault();
+        const invalid = validateSignIn(email, password);
+        if (invalid) return setError(invalid);
         setBusy(true);
-        const err = await actions.signIn(email, password);
+        const err = await actions.signIn(email.trim(), password);
         setBusy(false);
         setError(err);
         if (!err) router.push("/inicio");

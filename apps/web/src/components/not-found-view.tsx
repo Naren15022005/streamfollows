@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { SiteHeader } from "./site-header";
 
 export function NotFoundView() {
   return (
-    <main className="grid min-h-screen place-items-center px-4 text-center">
-      <div>
+    <>
+      <SiteHeader />
+      <main className="px-4 py-24 text-center">
         <p className="text-sm font-medium text-muted">404</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">Esta página no existe</h1>
-        <Link href="/" className="btn mt-6">Volver al inicio</Link>
-      </div>
-    </main>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/" className="btn btn-primary">Ir al inicio</Link>
+          <Link href="/comunidades" className="btn">Ver comunidades</Link>
+        </div>
+      </main>
+    </>
   );
 }

@@ -67,4 +67,22 @@ export function FormError({ error }: { error: string | null }) {
   return error ? <p role="alert" className="text-sm text-danger">{error}</p> : null;
 }
 
-export const Loading = () => <p className="py-10 text-center text-sm text-muted">Cargando…</p>;
+export function Loading() {
+  return (
+    <div role="status" aria-label="Cargando" className="animate-pulse space-y-6 py-6">
+      {[0, 1, 2].map((i) => (
+        <div key={i} aria-hidden className="flex gap-3">
+          <div className="size-10 shrink-0 rounded-full bg-subtle" />
+          <div className="flex-1 space-y-2 pt-1">
+            <div className="h-3 w-1/3 rounded bg-subtle" />
+            <div className="h-3 w-4/5 rounded bg-subtle" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function DemoBadge() {
+  return <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px] font-semibold text-accent">Demo</span>;
+}

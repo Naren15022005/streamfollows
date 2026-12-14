@@ -21,6 +21,7 @@ export type Community = {
   rules: string[];
   ownerId: string;
   memberIds: string[];
+  demo: boolean;
 };
 
 export type Comment = { id: string; authorId: string; text: string; at: number };

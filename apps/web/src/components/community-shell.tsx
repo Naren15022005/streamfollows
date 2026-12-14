@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
 import { actions, useDb } from "@/lib/store";
-import { Avatar, Cover, Empty, FormError, Loading } from "./ui";
+import { Avatar, Cover, DemoBadge, Empty, FormError, Loading } from "./ui";
 
 export function useCommunity() {
   const { slug } = useParams<{ slug: string }>();
@@ -52,7 +52,7 @@ export function CommunityShell({ children }: { children: React.ReactNode }) {
             )}
           </div>
         </div>
-        <h1 className="mt-3 text-xl font-bold tracking-tight">{community.name}</h1>
+        <h1 className="mt-3 flex items-center gap-2 text-xl font-bold tracking-tight">{community.name} {community.demo && <DemoBadge />}</h1>
         <p className="mt-1 text-sm text-muted">{community.description}</p>
         <p className="mt-2 text-sm">
           <span className="font-semibold">{community.memberIds.length}</span> <span className="text-muted">{community.memberIds.length === 1 ? "miembro" : "miembros"}</span>

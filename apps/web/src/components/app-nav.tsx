@@ -101,7 +101,7 @@ export function Account() {
   ) : (
     <div className="flex gap-2">
       <Link href="/entrar" className="btn border-transparent">Entrar</Link>
-      <Link href="/registro" className="btn btn-primary">Crear cuenta</Link>
+      <Link href="/registro" className="btn">Crear cuenta</Link>
     </div>
   );
 }

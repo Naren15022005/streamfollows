@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormError } from "@/components/ui";
 import { actions } from "@/lib/store";
+import { validateSignUp } from "@/lib/validation";
 
 const FIELDS = [
   { key: "name", label: "Nombre", type: "text", autoComplete: "name", minLength: 3, maxLength: 60 },
@@ -33,10 +34,13 @@ export default function SignUp() {
   return (
     <form
       className="mx-auto max-w-sm space-y-4 py-16"
+      noValidate
       onSubmit={async (e) => {
         e.preventDefault();
+        const invalid = validateSignUp(form);
+        if (invalid) return setError(invalid);
         setBusy(true);
-        const { error: err, confirm } = await actions.signUp(form);
+        const { error: err, confirm } = await actions.signUp({ ...form, name: form.name.trim(), email: form.email.trim() });
         setBusy(false);
         setError(err);
         if (err) return;

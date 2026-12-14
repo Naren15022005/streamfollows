@@ -23,8 +23,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Account />
         </div>
         <main className="px-4 pb-24 md:pb-10">
-          <LoadError />
-          {children}
+          <LoadError>{children}</LoadError>
         </main>
       </div>
 

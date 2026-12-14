@@ -1,5 +1,12 @@
 const MESSAGES: Record<string, string> = {
   suspended: "Tu cuenta está suspendida.",
+  already_reported: "Ya reportaste este contenido.",
+  confirmation_required: "La confirmación no coincide con tu nombre de usuario.",
+  username_taken: "Ese nombre de usuario ya está en uso.",
+  email_address_invalid: "Ese correo no es válido.",
+  validation_failed: "Revisa los datos ingresados.",
+  signup_disabled: "El registro está cerrado por ahora.",
+  over_request_rate_limit: "Demasiados intentos. Espera un momento.",
   auth_required: "Entra para continuar.",
   not_member: "Únete a la comunidad primero.",
   not_found: "No encontramos ese contenido.",

@@ -83,3 +83,9 @@
 - Archivos: apps/web/
 - Verificación: build y lint limpios; capturas con sesión simulada a 1366 y 390 px sin desborde.
 - Commit: el que introduce esta entrada
+
+## 2026-12-14 — [web] correcciones de la auditoría
+- Qué: U1-U5, U7-U10, borrado de cuenta, esqueletos y reintento, validaciones, privacidad; Vitest y Playwright público.
+- Archivos: apps/web/
+- Verificación: 11 pruebas unitarias, build y lint limpios; Playwright contra producción. U6 queda a decisión del usuario.
+- Commit: el que introduce esta entrada

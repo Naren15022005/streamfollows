@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowUpRight, HeartHandshake, MessageCircle, Play } from "lucide-react";
 import { actions, useDb } from "@/lib/store";
 import { PLATFORMS, type Showcase } from "@/lib/types";
-import { Avatar, FormError, timeAgo } from "./ui";
+import { Avatar, DemoBadge, FormError, timeAgo } from "./ui";
 
 /** Vista previa del enlace con el color de la plataforma. */
 function LinkPreview({ item }: { item: Showcase }) {
@@ -51,6 +51,7 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
         <p className="flex flex-wrap items-center gap-x-1.5 text-sm">
           <Link href={`/u/${author?.handle}`} className="font-semibold hover:underline">{author?.name}</Link>
           <span className="text-muted">@{author?.handle} · {timeAgo(item.at)}</span>
+          {community?.demo && <DemoBadge />}
         </p>
         {showCommunity && community && (
           <Link href={`/c/${community.slug}`} className="text-xs font-medium text-accent hover:underline">{community.name}</Link>
@@ -60,22 +61,28 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
         </h3>
         <LinkPreview item={item} />
         <div className="-ml-3 mt-2 flex items-center gap-1">
-          <button
-            type="button"
-            disabled={mine || !member || busy}
-            title={mine ? "Es tu publicación" : member ? undefined : "Únete a la comunidad para apoyar"}
-            aria-pressed={supported}
-            onClick={async () => {
-              setBusy(true);
-              setError(await actions.toggleSupport(item.id));
-              setBusy(false);
-            }}
-            className={`${action} disabled:cursor-default ${supported ? "font-semibold text-ok" : "text-muted enabled:hover:bg-ok-soft enabled:hover:text-ok"}`}
-          >
-            <HeartHandshake className="size-5" />
-            {supported ? "Apoyado" : "Apoyé"}
-            <span className="tabular-nums">{item.supporterIds.length}</span>
-          </button>
+          {db.ready && !db.meId ? (
+            <Link href="/entrar" className={`${action} text-muted hover:bg-ok-soft hover:text-ok`}>
+              <HeartHandshake className="size-5" /> Entra para apoyar <span className="tabular-nums">{item.supporterIds.length}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled={mine || !member || busy}
+              title={mine ? "Es tu publicación" : member ? undefined : "Únete a la comunidad para apoyar"}
+              aria-pressed={supported}
+              onClick={async () => {
+                setBusy(true);
+                setError(await actions.toggleSupport(item.id));
+                setBusy(false);
+              }}
+              className={`${action} disabled:cursor-default ${supported ? "font-semibold text-ok" : "text-muted enabled:hover:bg-ok-soft enabled:hover:text-ok"}`}
+            >
+              <HeartHandshake className="size-5" />
+              {supported ? "Apoyado" : "Apoyé"}
+              <span className="tabular-nums">{item.supporterIds.length}</span>
+            </button>
+          )}
           <Link href={`/p/${item.id}`} aria-label={`Comentarios: ${item.comments.length}`} className={`${action} text-muted hover:bg-accent-soft hover:text-accent`}>
             <MessageCircle className="size-5" /> {item.comments.length}
           </Link>
