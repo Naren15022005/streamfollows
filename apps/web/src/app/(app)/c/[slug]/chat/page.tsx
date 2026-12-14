@@ -32,7 +32,7 @@ function Room({ communityId, me, canModerate }: { communityId: string; me: strin
   if (!data) return <Loading />;
 
   return (
-    <div className="flex h-[55vh] flex-col">
+    <div className="flex h-[38vh] min-h-64 flex-col sm:h-[55vh]">
       <ul className="flex-1 space-y-4 overflow-y-auto py-4" aria-live="polite">
         {data.length === 0 && <li className="py-8 text-center text-sm text-muted">Nadie ha escrito todavía.</li>}
         {[...data].reverse().map((m) => {

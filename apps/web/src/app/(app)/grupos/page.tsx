@@ -171,7 +171,9 @@ export default function GroupsPage() {
     <Guard>
       {(me) => (
         <>
-          <PageTitle title="Buscar grupo" hint="Arma partida con gente disponible." />
+          <PageTitle title="Buscar grupo" hint="Arma partida con gente disponible.">
+            <Link href="/jugadores" className="text-sm font-medium text-accent hover:underline">Jugadores</Link>
+          </PageTitle>
           <Groups me={me.id} />
         </>
       )}

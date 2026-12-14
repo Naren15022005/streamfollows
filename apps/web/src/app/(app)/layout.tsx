@@ -7,7 +7,7 @@ import { Sidebar } from "@/components/sidebar";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto flex min-h-screen max-w-[78rem] justify-center">
-      <header className="sticky top-0 hidden h-screen w-20 shrink-0 flex-col p-2 md:flex xl:w-64">
+      <header className="sticky top-0 hidden h-[calc(100vh-1.75rem)] w-20 shrink-0 flex-col p-2 md:flex xl:w-64">
         <RailLogo />
         <nav aria-label="Principal" className="mt-4">
           <Suspense fallback={<NavLinks rail />}>
