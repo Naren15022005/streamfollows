@@ -182,6 +182,18 @@ export const actions = {
 
   changePassword: (password: string) => run(() => supabase().auth.updateUser({ password })),
 
+  /** Envía el enlace de recuperación. Responde igual exista o no el correo. */
+  async requestPasswordReset(email: string) {
+    try {
+      const { error } = await supabase().auth.resetPasswordForEmail(email, {
+        redirectTo: `${location.origin}/recuperar/nueva`,
+      });
+      return error ? errorMessage(error) : null;
+    } catch {
+      return NETWORK;
+    }
+  },
+
   rename: (name: string) =>
     run(() => supabase().from("profiles").update({ display_name: name.trim() }).eq("id", snapshot.meId!)),
 

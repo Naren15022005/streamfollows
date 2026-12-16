@@ -40,6 +40,9 @@ export default function SignIn() {
       </div>
       <FormError error={error} />
       <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Entrando…" : "Entrar"}</button>
+      <p className="text-center text-sm">
+        <Link href="/recuperar" className="text-accent hover:underline">¿Olvidaste tu contraseña?</Link>
+      </p>
       <p className="text-center text-sm text-muted">
         ¿No tienes cuenta? <Link href="/registro" className="text-accent hover:underline">Regístrate</Link>
       </p>

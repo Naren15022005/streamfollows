@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { errorMessage } from "./errors";
-import { validateSignIn, validateSignUp } from "./validation";
+import { validateNewPassword, validateResetEmail, validateSignIn, validateSignUp } from "./validation";
 
 const ok = { name: "Ana Pérez", username: "ana_p", email: "ana@example.com", password: "secreta123" };
 
@@ -31,4 +31,12 @@ describe("mensajes de error", () => {
     expect(errorMessage({ message: "already_reported", code: "P0001" })).toContain("Ya reportaste");
     expect(errorMessage({ message: "boom" })).toContain("Algo salió mal");
   });
+});
+
+describe("recuperar contraseña", () => {
+  it("acepta una contraseña nueva que coincide", () => expect(validateNewPassword("secreta123", "secreta123")).toBeNull());
+  it("rechaza contraseñas que no coinciden", () => expect(validateNewPassword("secreta123", "otra12345")).toContain("coinciden"));
+  it("rechaza contraseñas cortas", () => expect(validateNewPassword("corta", "corta")).toContain("8"));
+  it("rechaza correos inválidos", () => expect(validateResetEmail("ana@example")).toContain("correo"));
+  it("acepta un correo válido", () => expect(validateResetEmail(" ana@example.com ")).toBeNull());
 });

@@ -16,3 +16,14 @@ export function validateSignIn(email: string, password: string): string | null {
   if (!password) return "Escribe tu contraseña.";
   return null;
 }
+
+export function validateNewPassword(password: string, confirm: string): string | null {
+  if (password.length < 8 || password.length > 72) return "La contraseña necesita entre 8 y 72 caracteres.";
+  if (password !== confirm) return "Las contraseñas no coinciden.";
+  return null;
+}
+
+export function validateResetEmail(email: string): string | null {
+  if (!EMAIL.test(email.trim())) return "Escribe un correo válido.";
+  return null;
+}
