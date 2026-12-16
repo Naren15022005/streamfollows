@@ -101,3 +101,10 @@
 - Archivos: apps/web/
 - Verificación: build, lint y 11 pruebas; lecturas en producción. Escrituras sin probar con cuentas reales.
 - Commit: el que introduce esta entrada
+
+## 2026-12-16 — [web] recuperar contraseña
+- Qué: enlace "¿Olvidaste tu contraseña?" en /entrar; /recuperar (pide correo, respuesta neutra) y /recuperar/nueva (sesión del enlace, nueva contraseña). Llama a Supabase con la clave pública, igual que el resto del web.
+- Archivos: apps/web/ (entrar, recuperar, recuperar/nueva, lib/store.ts, lib/validation.ts y test)
+- Verificación: npm test 16/16, lint y build limpios, tsc --noEmit limpio.
+- Pendiente: prueba extremo a extremo sin SMTP; añadir https://<dominio>/recuperar/nueva a las URLs de redirección permitidas en Supabase (lo hace el usuario en el panel).
+- Commit: 470e61e
