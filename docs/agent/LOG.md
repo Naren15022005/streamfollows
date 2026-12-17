@@ -121,3 +121,10 @@
 - Verificación: revisión de secretos en el diff (solo .env.example con marcadores); push sin fuerza.
 - Pendiente: alta de prueba en producción (frontend, autorizada); calibración de puntos (backend prepara, sin aplicar); ajustes del panel de Supabase (MFA admin, protección de contraseñas filtradas, URL de recuperación).
 - Commit: el que introduce esta entrada
+
+## 2026-12-16 — diagnóstico de pruebas públicas (frontend)
+- Qué: la portada pasa en local con el código de main; el fallo en producción venía de un despliegue anterior. "Un visitante ve comunidades…" depende de datos: sin comunidades en Supabase no aparecen enlaces /c/. El spec no está desactualizado y no se cambió.
+- Archivos: ninguno (solo diagnóstico).
+- Verificación: servidor local en :3100, sin producción.
+- Pendiente (usuario): mantener la comunidad demo en producción o borrarla antes de abrir (STATE.md).
+- Commit: el que introduce esta entrada
