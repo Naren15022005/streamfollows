@@ -6,12 +6,14 @@ declare
   n int; code text;
 begin
   insert into auth.users (id, email, raw_user_meta_data) values
-    (a, 'a@test.invalid', '{"username":"ana_test"}'), (b, 'b@test.invalid', '{}');
+    (a, 'a@test.invalid', '{"username":"ana_test","privacy_version":"2026-12-14"}'), (b, 'b@test.invalid', '{}');
+  -- cuentas nuevas quedan pendientes de aprobación; el test las aprueba como admin_approve_user
+  delete from private.pending_accounts where user_id in (a, b);
   assert (select count(*) from public.profiles where id in (a, b)) = 2, 'perfiles';
 
   perform set_config('role', 'authenticated', true);
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
-  c := public.create_community('prueba-reglas', 'Prueba', '', 'private');
+  c := public.create_community('prueba-reglas', 'Prueba', null, 'private');
   assert c.member_count = 1, 'member_count';
   p := public.create_post(c.id, 'discussion', 'Hola a todos');
   r := public.create_round(c.id, 'Ronda uno', 24);

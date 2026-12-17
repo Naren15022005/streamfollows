@@ -5,6 +5,8 @@ declare
   c public.communities; p public.posts;
 begin
   insert into auth.users (id, email) values (a, 'a@test.invalid'), (b, 'b@test.invalid');
+  -- cuentas nuevas quedan pendientes de aprobación; el test las aprueba como admin_approve_user
+  delete from private.pending_accounts where user_id in (a, b);
   perform set_config('role', 'authenticated', true);
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
   c := public.create_community('Música Indie Latina');
@@ -21,6 +23,11 @@ begin
   exception when raise_exception then assert sqlerrm = 'comment_too_short', sqlerrm; end;
   perform public.add_comment(p.id, 'Muy buen contenido, sigue así');
   perform public.publish_showcase(c.id, 'Mi directo', 'https://kick.com/b');
+  -- el apoyo exige una apertura del enlace al menos 18 s antes (guard_support_open).
+  -- En una transacción now() no avanza, así que el fixture registra una apertura de hace 1 minuto.
+  perform set_config('role', 'postgres', true);
+  insert into public.link_opens (user_id, post_id, opened_at) values (b, p.id, now() - interval '1 minute');
+  perform set_config('role', 'authenticated', true);
   assert public.toggle_support(p.id), 'apoyar';
   assert (select support_count from public.posts where id = p.id) = 1, 'contador';
   assert not public.toggle_support(p.id), 'quitar apoyo';

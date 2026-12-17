@@ -7,8 +7,11 @@ declare
 
 begin
   insert into auth.users (id, email, raw_user_meta_data) values
-    (a, 'a@test.invalid', '{"username":"sec_a"}'), (b, 'b@test.invalid', '{"username":"sec_b"}'),
-    (x, 'x@test.invalid', '{"username":"sec_x"}');
+    (a, 'a@test.invalid', '{"username":"sec_a","privacy_version":"2026-12-14"}'),
+    (b, 'b@test.invalid', '{"username":"sec_b","privacy_version":"2026-12-14"}'),
+    (x, 'x@test.invalid', '{"username":"sec_x","privacy_version":"2026-12-14"}');
+  -- cuentas nuevas quedan pendientes de aprobación; el test las aprueba como admin_approve_user
+  delete from private.pending_accounts where user_id in (a, b, x);
 
   perform set_config('role', 'authenticated', true);
   perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
