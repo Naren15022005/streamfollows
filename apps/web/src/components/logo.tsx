@@ -1,12 +1,9 @@
-import Link from "next/link";
+import Link from "@/components/link";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
-      <span aria-hidden className="grid size-6 place-items-center rounded-md bg-ink">
-        <span className="size-2 rounded-full bg-white" />
-      </span>
-      Stream Follows
+    <Link href="/" aria-label="Stream Follows" className="flex min-h-11 items-center gap-2 whitespace-nowrap text-[15px] font-semibold tracking-tight">
+      <span>Stream Follows</span>
     </Link>
   );
 }

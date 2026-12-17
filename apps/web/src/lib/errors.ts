@@ -1,4 +1,24 @@
 const MESSAGES: Record<string, string> = {
+  invalid_input: "Revisa los datos del mensaje.",
+  suspended: "Tu cuenta está suspendida.",
+  dm_not_allowed: "No puedes enviar mensajes a esta persona.",
+  already_reported: "Ya reportaste este contenido.",
+  confirmation_required: "La confirmación no coincide con tu nombre de usuario.",
+  username_taken: "Ese nombre de usuario ya está en uso.",
+  email_address_invalid: "Ese correo no es válido.",
+  validation_failed: "Revisa los datos ingresados.",
+  signup_disabled: "El registro está cerrado por ahora.",
+  over_request_rate_limit: "Demasiados intentos. Espera un momento.",
+  group_closed: "Este grupo ya se cerró.",
+  invalid_duration: "La duración debe estar entre 1 y 168 horas.",
+  blocked: "No puedes interactuar con esta cuenta.",
+  open_first: "Abre el enlace y espera 20 segundos antes de apoyar.",
+  invalid_target: "No se puede reportar ese contenido.",
+  not_enough_points: "No tienes puntos suficientes.",
+  boost_active: "Ya tienes una publicación impulsada.",
+  pending_approval: "Tu cuenta está pendiente de aprobación del administrador.",
+  password_change_required: "Cambia tu contraseña temporal en Ajustes para continuar.",
+  text_too_long: "El texto supera los 2000 caracteres.",
   auth_required: "Entra para continuar.",
   not_member: "Únete a la comunidad primero.",
   not_found: "No encontramos ese contenido.",
@@ -14,13 +34,20 @@ const MESSAGES: Record<string, string> = {
   title_too_short: "El título necesita al menos 5 caracteres.",
   comment_too_short: "El comentario necesita al menos 10 caracteres.",
   invalid_credentials: "Correo o contraseña incorrectos.",
-  email_not_confirmed: "Confirma tu correo antes de entrar.",
+  email_not_confirmed: "Tu cuenta aún no está activa. Contacta al administrador.",
   user_already_exists: "Ya existe una cuenta con ese correo.",
+  same_password: "La contraseña nueva debe ser distinta de la actual.",
   weak_password: "La contraseña es demasiado débil.",
   over_email_send_rate_limit: "No pudimos enviar el correo por límite de envíos. Inténtalo más tarde.",
+  mfa_required: "Verifica tu código de dos pasos para usar el panel.",
+  mfa_verification_failed: "Ese código no es correcto. Revisa que la hora de tu teléfono sea automática.",
+  mfa_challenge_expired: "El código expiró. Pide otro e inténtalo de nuevo.",
   "23514": "Revisa la longitud de los campos.",
 };
 
 export function errorMessage(e: { message: string; code?: string }) {
+  if (/timeout|abort|failed to fetch|networkerror/i.test(e.message)) return "El servidor no responde. Revisa tu conexión y vuelve a intentarlo.";
+  // El tope de altas de la base llega como un error genérico al crear la cuenta.
+  if (/database error saving new user|signups_paused|signups_busy/i.test(e.message)) return "Ahora mismo hay muchas solicitudes de registro. Inténtalo de nuevo en un rato o escríbenos desde Soporte.";
   return MESSAGES[e.code ?? ""] ?? MESSAGES[e.message] ?? "Algo salió mal. Inténtalo de nuevo.";
 }

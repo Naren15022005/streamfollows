@@ -11,7 +11,26 @@ export const PLATFORMS = {
 
 export type Platform = keyof typeof PLATFORMS;
 
-export type User = { id: string; handle: string; name: string };
+// Las mismas claves que admite la base (máximo MAX_TAGS por perfil o comunidad).
+export const TAGS = {
+  creator: "Creadores",
+  video: "Video",
+  music: "Música",
+  live: "Directos",
+  art: "Arte",
+  podcast: "Pódcast",
+  design: "Diseño",
+  tech: "Tecnología",
+  education: "Educación",
+  gamer: "Gaming",
+} as const;
+export const MAX_TAGS = 3;
+export type Tag = keyof typeof TAGS;
+
+/** Comunidad de sistema donde viven las publicaciones libres. */
+export const SOCIAL = "social";
+
+export type User = { id: string; handle: string; name: string; tags: Tag[]; avatar: string | null };
 
 export type Community = {
   id: string;
@@ -21,19 +40,31 @@ export type Community = {
   rules: string[];
   ownerId: string;
   memberIds: string[];
+  memberCount: number;
+  demo: boolean;
+  tags: Tag[];
 };
 
 export type Comment = { id: string; authorId: string; text: string; at: number };
 
 export type Showcase = {
   id: string;
+  image: string | null;
   communityId: string;
   authorId: string;
   platform: Platform;
   title: string;
   url: string;
   at: number;
-  supporterIds: string[];
+  /** `discussion` es texto libre, sin enlace ni apoyos. */
+  kind: "showcase" | "discussion" | "live";
+  body: string;
+  likeCount: number;
+  likedByMe: boolean;
+  supportCount: number;
+  supportedByMe: boolean;
+  commentCount: number;
+  /** Vacío hasta abrir la publicación. */
   comments: Comment[];
 };
 
@@ -42,4 +73,12 @@ export type Db = {
   communities: Community[];
   showcases: Showcase[];
   meId: string | null;
+  /** Cuándo abriste cada enlace. */
+  opens: Record<string, number>;
+  /** Cuántas personas abrieron cada publicación tuya. */
+  openCounts: Record<string, number>;
+  /** Tu cuenta aún espera la aprobación del administrador. */
+  pending: boolean;
+  /** Entró con una contraseña temporal y debe cambiarla. */
+  mustChangePassword: boolean;
 };

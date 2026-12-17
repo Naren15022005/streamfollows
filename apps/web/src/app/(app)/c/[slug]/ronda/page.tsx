@@ -1,29 +1,51 @@
 "use client";
 
 import { useCommunity } from "@/components/community-shell";
+import { usePagedPosts } from "@/components/paged-posts";
 import { PostList } from "@/components/post-list";
-import { Empty } from "@/components/ui";
+import { Empty, Loading } from "@/components/ui";
 
 export default function Round() {
   const { db, community, member } = useCommunity();
+  const { items, more, loading } = usePagedPosts("community_id", community?.id ?? "");
   if (!community) return null;
-  if (!member) return <Empty text="Únete a la comunidad para participar en la ronda." />;
+  if (!member) {
+    const total = items.length;
+    return (
+      <div className="card p-5 text-sm">
+        <h2 className="font-semibold">Qué hay en la ronda</h2>
+        <p className="mt-2 text-muted">
+          La ronda es tu lista de pendientes: lo que comparten los demás y aún no has apoyado. Abres cada enlace, esperas 20 segundos y marcas «Apoyar».
+        </p>
+        <p className="mt-3">
+          <b>{total}</b> <span className="text-muted">{total === 1 ? "publicación espera" : "publicaciones esperan"} en esta comunidad. Únete para empezar.</span>
+        </p>
+      </div>
+    );
+  }
 
+  if (loading) return <Loading />;
   const me = db.meId!;
-  const others = db.showcases.filter((s) => s.communityId === community.id && s.authorId !== me);
-  const pending = others.filter((s) => !s.supporterIds.includes(me));
+  const others = items.filter((s) => s.authorId !== me);
+  const pending = others.filter((s) => !s.supportedByMe);
   const done = others.length - pending.length;
+  if (!others.length) {
+    return <Empty text="Todavía no hay nada que apoyar. Cuando otras personas publiquen aquí, sus enlaces aparecerán en tu ronda." />;
+  }
 
   return (
     <>
-      <div className="panel mb-4 p-4">
+      <div className="card p-4">
         <p className="flex justify-between text-sm">
           <span className="font-medium">Tu avance</span>
           <span className="text-muted">{done} de {others.length}</span>
         </p>
-        <progress aria-label="Avance de la ronda" className="mt-2 h-1.5 w-full accent-accent" max={others.length || 1} value={done} />
+        <div role="progressbar" aria-label="Avance de la ronda" aria-valuemin={0} aria-valuemax={others.length} aria-valuenow={done} className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+          <div className="h-full rounded-full bg-accent" style={{ width: `${(done / others.length) * 100}%` }} />
+        </div>
       </div>
       {pending.length ? <PostList items={pending} /> : <Empty text="Ronda completada. No te queda nada pendiente." />}
+      {more}
     </>
   );
 }

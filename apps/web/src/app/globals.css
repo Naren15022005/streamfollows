@@ -4,6 +4,7 @@
 @theme {
   --color-bg: #ffffff;
   --color-subtle: #f7f8fa;
+  --color-canvas: #f2f3f6;
   --color-ink: #0f1419;
   --color-muted: #5b6472;
   --color-line: #e6e8ec;
@@ -12,7 +13,63 @@
   --color-ok: #0d6b47;
   --color-ok-soft: #ecf7f1;
   --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+  /* Ningún texto de contenido por debajo de 14 px */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
   --font-sans: var(--font-geist), system-ui, sans-serif;
+  --animate-rise: rise 0.5s ease-out both;
+
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-wave: wave 0.9s ease-in-out infinite alternate;
+  --animate-float: float-up 2.4s ease-out infinite;
+  --animate-typing: typing 1.3s steps(20) both;
+
+  @keyframes bob {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes wave {
+    from {
+      height: 25%;
+    }
+    to {
+      height: 100%;
+    }
+  }
+
+  @keyframes float-up {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.5);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-170px) scale(1.1);
+    }
+  }
+
+  @keyframes typing {
+    from {
+      max-width: 0;
+    }
+    to {
+      max-width: 20ch;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
 }
 
 :root {
@@ -22,6 +79,17 @@
 body {
   background: var(--color-bg);
   color: var(--color-ink);
+}
+
+/* En pantallas táctiles, objetivos de al menos 44 px */
+@media (max-width: 767px) {
+  button,
+  .btn,
+  select,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
 }
 
 :focus-visible {
@@ -66,11 +134,11 @@ body {
   .btn-primary:hover {
     background: var(--color-ink);
     border-color: var(--color-ink);
-    color: #fff;
+    color: var(--color-on-ink);
   }
 
   .btn-primary:hover {
-    background: #2a313a;
+    background: color-mix(in srgb, var(--color-ink) 85%, var(--color-bg));
   }
 
   .field {
@@ -90,22 +158,343 @@ body {
   }
 }
 
-/* Animación de la ronda de ejemplo en la portada. */
-@media (prefers-reduced-motion: no-preference) {
-  .round-check {
-    animation: appear 0.4s ease-out both;
+@layer components {
+  .data-table {
+    width: 100%;
+    font-size: 0.875rem;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
   }
 
-  .round-bar {
-    animation: fill 1.5s ease-out both;
-    transform-origin: left;
+  .data-table th {
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-weight: 500;
+    white-space: nowrap;
   }
 
-  @keyframes appear {
-    from { opacity: 0; transform: translateY(4px); }
+  .data-table td {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--color-line);
+    white-space: nowrap;
+  }
+}
+
+@layer components {
+  /* Controles bloqueados por una cuenta sin aprobar: se ven desactivados. */
+  fieldset:disabled :is(button, input, textarea, select) {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+@layer components {
+  /* Dentro del sistema: tarjetas sueltas sobre fondo gris, sin líneas. */
+  .card {
+    border-radius: 0.625rem;
+    background: var(--color-bg);
+    box-shadow: 0 1px 2px rgb(15 20 25 / 0.05);
   }
 
-  @keyframes fill {
-    from { transform: scaleX(0); }
+  .app-canvas {
+    background: var(--color-canvas);
   }
+
+  .app-canvas .btn:not(.btn-primary) {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-ink) 7%, var(--color-bg));
+  }
+
+  .app-canvas .btn:not(.btn-primary):hover {
+    background: var(--color-line);
+  }
+
+  /* Tablas sin líneas: filas alternas */
+  .app-canvas .data-table :is(th, td) {
+    border-bottom: 0;
+    padding-left: 0.75rem;
+  }
+
+  .app-canvas .data-table tbody tr:nth-child(odd) {
+    background: var(--color-subtle);
+  }
+}
+
+/* Dentro del sistema el hueco de la barra de desplazamiento se reserva siempre: así nada se corre al pasar de
+   una vista larga a una corta. El fondo gris evita una franja blanca en ese hueco. */
+html:has(.app-canvas) {
+  scrollbar-gutter: stable;
+  background: var(--color-canvas);
+}
+
+/* Con los comentarios abiertos, la página de detrás no se desplaza. */
+html:has(dialog[data-comments][open]) {
+  overflow: hidden;
+}
+
+/* Páginas anchas (data-wide): sin columna de sugerencias. Las rutas que Next guarda ocultas no cuentan. */
+.app-canvas:has([data-wide]:not([style*="display: none"])) .app-column {
+  max-width: none; /* llena el hueco libre, con el menú abierto o cerrado */
+}
+.app-canvas:has([data-wide]:not([style*="display: none"])) > div {
+  justify-content: flex-start;
+  column-gap: 2rem;
+}
+.app-canvas:has([data-wide]:not([style*="display: none"])) .app-aside {
+  display: none;
+}
+
+/* Menú lateral plegable. Los iconos no se mueven y los textos se desvanecen. Solo las páginas anchas ganan
+   el hueco: en las demás el menú conserva su sitio para que la columna central no se desplace. */
+@media (min-width: 80rem) {
+  .app-rail {
+    overflow-x: hidden;
+  }
+  .app-rail nav a {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .app-rail .app-label {
+    white-space: nowrap;
+    transition: opacity 0.2s ease 0.08s, visibility 0.2s ease 0.08s;
+  }
+  .app-rail nav {
+    max-width: 15rem;
+  }
+  html[data-rail-animate] .app-rail {
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html[data-rail-animate] .app-rail nav {
+    transition: max-width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html[data-rail-collapsed] .app-rail nav {
+    max-width: 3rem;
+  }
+  html[data-rail-collapsed] .app-canvas:has([data-wide]:not([style*="display: none"])) .app-rail {
+    width: 4rem;
+  }
+  html[data-rail-collapsed] .app-rail .app-label {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-rail,
+  .app-rail nav,
+  .app-rail .app-label {
+    transition: none !important;
+  }
+}
+
+/* Temas: cada uno redefine los colores. Solo rigen dentro de la app (no en la portada). */
+html[data-theme="lavanda"]:has(.app-canvas) {
+  --color-canvas: #f1eefa;
+  --color-bg: #ffffff;
+  --color-subtle: #f8f6fd;
+  --color-line: #e3ddf3;
+  --color-ink: #1e1b2e;
+  --color-muted: #62597a;
+  --color-accent: #6244c9;
+  --color-accent-soft: #eeeafb;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="menta"]:has(.app-canvas) {
+  --color-canvas: #ecf5f0;
+  --color-bg: #ffffff;
+  --color-subtle: #f4faf7;
+  --color-line: #d9eadf;
+  --color-ink: #112019;
+  --color-muted: #4f6a5e;
+  --color-accent: #1f7a57;
+  --color-accent-soft: #e3f3ea;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="durazno"]:has(.app-canvas) {
+  --color-canvas: #faefe8;
+  --color-bg: #ffffff;
+  --color-subtle: #fdf6f2;
+  --color-line: #f0dfd3;
+  --color-ink: #2a1a14;
+  --color-muted: #7a5d50;
+  --color-accent: #bf5128;
+  --color-accent-soft: #fdebe2;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="cielo"]:has(.app-canvas) {
+  --color-canvas: #ebf3fa;
+  --color-bg: #ffffff;
+  --color-subtle: #f4f8fc;
+  --color-line: #d8e6f2;
+  --color-ink: #0f1c2a;
+  --color-muted: #53687c;
+  --color-accent: #1a6cb0;
+  --color-accent-soft: #e5f0fa;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="rosa"]:has(.app-canvas) {
+  --color-canvas: #fbeef3;
+  --color-bg: #ffffff;
+  --color-subtle: #fdf6f8;
+  --color-line: #f1dce4;
+  --color-ink: #2a1520;
+  --color-muted: #7a5666;
+  --color-accent: #b23766;
+  --color-accent-soft: #fbe7ee;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="arena"]:has(.app-canvas) {
+  --color-canvas: #f7f1e2;
+  --color-bg: #ffffff;
+  --color-subtle: #fcf9f1;
+  --color-line: #eae0c8;
+  --color-ink: #261f0f;
+  --color-muted: #6f6445;
+  --color-accent: #876200;
+  --color-accent-soft: #f7edcf;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="niebla"]:has(.app-canvas) {
+  --color-canvas: #eceef0;
+  --color-bg: #ffffff;
+  --color-subtle: #f5f6f7;
+  --color-line: #dcdfe3;
+  --color-ink: #15181c;
+  --color-muted: #5a6168;
+  --color-accent: #3d4a5c;
+  --color-accent-soft: #e8ebef;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="pizarra"]:has(.app-canvas) {
+  --color-canvas: #dfe3e8;
+  --color-bg: #f1f3f5;
+  --color-subtle: #e8ebee;
+  --color-line: #cbd1d8;
+  --color-ink: #14181d;
+  --color-muted: #4f5964;
+  --color-accent: #33475f;
+  --color-accent-soft: #d9e1ea;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="piedra"]:has(.app-canvas) {
+  --color-canvas: #e8e6e2;
+  --color-bg: #f6f5f3;
+  --color-subtle: #eeece9;
+  --color-line: #d7d3cc;
+  --color-ink: #1c1a17;
+  --color-muted: #615c54;
+  --color-accent: #5b5247;
+  --color-accent-soft: #e7e2da;
+  --color-ok: #0d6b47;
+  --color-ok-soft: #ecf7f1;
+  --color-danger: #b42318;
+  --color-on-ink: #ffffff;
+  --color-on-accent: #ffffff;
+}
+html[data-theme="medianoche"]:has(.app-canvas) {
+  --color-canvas: #0e1320;
+  --color-bg: #151b2b;
+  --color-subtle: #1b2336;
+  --color-line: #283148;
+  --color-ink: #e6eaf4;
+  --color-muted: #98a4bc;
+  --color-accent: #8eb0ff;
+  --color-accent-soft: #1c2745;
+  --color-ok: #6fd3a4;
+  --color-ok-soft: #14291f;
+  --color-danger: #ff8f85;
+  --color-on-ink: #0e1320;
+  --color-on-accent: #0b1020;
+  color-scheme: dark;
+}
+html[data-theme="grafito"]:has(.app-canvas) {
+  --color-canvas: #111214;
+  --color-bg: #191a1c;
+  --color-subtle: #1f2023;
+  --color-line: #2c2e32;
+  --color-ink: #ebecee;
+  --color-muted: #9ea2a9;
+  --color-accent: #b9c2d6;
+  --color-accent-soft: #25272c;
+  --color-ok: #6fd3a4;
+  --color-ok-soft: #14291f;
+  --color-danger: #ff8f85;
+  --color-on-ink: #111214;
+  --color-on-accent: #111214;
+  color-scheme: dark;
+}
+html[data-theme="ciruela"]:has(.app-canvas) {
+  --color-canvas: #15111d;
+  --color-bg: #1c1727;
+  --color-subtle: #231d30;
+  --color-line: #322a44;
+  --color-ink: #ebe6f5;
+  --color-muted: #a89fbd;
+  --color-accent: #c3a8ff;
+  --color-accent-soft: #2b2243;
+  --color-ok: #6fd3a4;
+  --color-ok-soft: #14291f;
+  --color-danger: #ff8f85;
+  --color-on-ink: #15111d;
+  --color-on-accent: #150f22;
+  color-scheme: dark;
+}
+html[data-theme="bosque"]:has(.app-canvas) {
+  --color-canvas: #0f1714;
+  --color-bg: #15201b;
+  --color-subtle: #1a2822;
+  --color-line: #263a31;
+  --color-ink: #e4efe9;
+  --color-muted: #93aba0;
+  --color-accent: #8fd9b6;
+  --color-accent-soft: #173026;
+  --color-ok: #6fd3a4;
+  --color-ok-soft: #14291f;
+  --color-danger: #ff8f85;
+  --color-on-ink: #0f1714;
+  --color-on-accent: #0a1a13;
+  color-scheme: dark;
+}
+
+html[data-text="large"] { font-size: 112.5%; }
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
 }

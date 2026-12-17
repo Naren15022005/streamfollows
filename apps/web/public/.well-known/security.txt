@@ -1,0 +1,4 @@
+Contact: https://streamfollows.vercel.app/soporte
+Policy: https://streamfollows.vercel.app/soporte
+Expires: 2027-12-14T00:00:00Z
+Preferred-Languages: es

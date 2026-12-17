@@ -1,26 +1,15 @@
-import Link from "next/link";
-import { Account } from "@/components/app-nav";
-import { Logo } from "@/components/logo";
+import { BackButton } from "@/components/back-button";
+import { SiteFooter } from "@/components/site-footer";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+/** Página de lectura: sin cabecera del sitio, solo la vuelta atrás. */
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <header>
-        <nav className="mx-auto flex h-20 max-w-6xl items-center gap-6 px-4">
-          <Logo />
-          <Link href="/como-funciona" className="hidden text-sm text-muted hover:text-ink sm:block">Cómo funciona</Link>
-          <Link href="/comunidades" className="hidden text-sm text-muted hover:text-ink sm:block">Comunidades</Link>
-          <div className="ml-auto"><Account /></div>
-        </nav>
-      </header>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-4">
+        <BackButton />
+      </div>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4">{children}</main>
-      <footer>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted">
-          <span>Versión demo</span>
-          <Link href="/como-funciona" className="hover:text-ink sm:ml-auto">Cómo funciona</Link>
-          <Link href="/privacidad" className="hover:text-ink">Privacidad</Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
