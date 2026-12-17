@@ -1,0 +1,1 @@
+create index admin_actions_actor_id_idx on private.admin_actions (actor_id);
