@@ -2,6 +2,12 @@
 
 Proyecto Supabase `rzqdjcfoxuhxdqcpfmpf`. Ninguna de estas migraciones está aplicada en remoto. Aplicar cada paso solo con aprobación explícita de la persona responsable; este documento no autoriza nada por sí mismo.
 
+## Prerrequisito de repo
+
+Las tres migraciones reemplazan piezas que no están en `feat/arquitectura-base` sino en la PR #2 (`extraccion-deuda-lote1`): `private.award` original y el check `point_ledger_reason_check` con `support, round, follow, boost` (`20261214160052_points_rules.sql`); `private.on_support_points` y `private.on_mark_points` (`20261214152611_alerts_and_points.sql`, `20261214160052_points_rules.sql`); `public.boost_post` original (`20261214152611_alerts_and_points.sql`); `public.my_stats` original (`20261214193525_my_stats.sql`). Hasta que la PR #2 se fusione en `feat/arquitectura-base`, el repo no reproduce el estado previo a estas tres migraciones. Las tres migraciones de este runbook (20261216120000, 130000 y 140000) sí están ya en `feat/arquitectura-base`.
+
+Nombres que no existen todavía y que las comprobaciones deben ver como ausentes: `public.open_post`, `private.expire_points`, y el trigger `publish_points` (es un trigger, no una función).
+
 ## Orden de aplicación
 
 Las tres van en este orden exacto. No se pueden saltar ni invertir.
