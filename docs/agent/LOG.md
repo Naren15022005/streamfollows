@@ -115,3 +115,9 @@
 - Verificación: funciones y triggers comparados con pg_get_functiondef en remoto; build/lint/test de web. Alta real en producción sin probar.
 - Pendiente: prueba de alta con cuenta temporal (requiere confirmación del usuario); decidir sobre send_support anon; activar protección de contraseñas filtradas en Supabase.
 - Commit: el que introduce esta entrada
+
+## 2026-12-16 — publicación en main
+- Qué: feat/arquitectura-base (32 commits) hecho fast-forward a main (85e35fc). Incluye recuperar contraseña, alta con privacy_version, send_support documentado, migraciones admin_mfa y enforce_open_and_consent versionadas, y deuda de migraciones en docs/DEUDA_MIGRACIONES.md.
+- Verificación: revisión de secretos en el diff (solo .env.example con marcadores); push sin fuerza.
+- Pendiente: alta de prueba en producción (frontend, autorizada); calibración de puntos (backend prepara, sin aplicar); ajustes del panel de Supabase (MFA admin, protección de contraseñas filtradas, URL de recuperación).
+- Commit: el que introduce esta entrada
