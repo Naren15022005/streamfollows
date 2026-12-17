@@ -29,7 +29,7 @@ begin
 
   -- retirar una publicación anula su punto
   perform set_config('role', 'postgres', true);
-  select id into retirada from public.posts where author_id = a order by created_at limit 1;
+  select post_id into retirada from public.point_ledger where user_id = a and reason = 'publish' order by id limit 1;
   update public.posts set removed_at = now() where id = retirada;
   select coalesce(sum(amount), 0) into i from public.point_ledger where user_id = a and reason = 'publish';
   assert i = 6000, 'publicar: retirada anula punto (sum=' || i || ')';
