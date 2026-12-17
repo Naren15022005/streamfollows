@@ -134,3 +134,9 @@
 - Verificación (solo SELECT en remoto, con claims locales): admin sin factor verificado → private.require_admin() devuelve su uid; usuario no admin → 'forbidden'. Siguen existiendo 1 admin en private.admins.
 - Pendiente (usuario): autorizar el arreglo en apps/web/src/components/admin/mfa.tsx (useMfaLevel) o, alternativamente, cerrar sesión y volver a entrar.
 - Commit: el que introduce esta entrada
+
+## 2026-12-17 — extracción de la deuda de migraciones (backend, en curso)
+- Qué: migraciones remotas sin archivo, pasadas al repo en lotes con md5 y tamaño contra schema_migrations. Lotes 1–4 (13 de 22) en la rama local extraccion-deuda-lote1: 970618a, ec77454, f8da865, 4ae51b0. Sin push.
+- Pendiente: 9 migraciones (lote 5); replay completo en base limpia (no posible en local); repaso del lote 1 contra remoto.
+- Decisión: no se usa la CLI de Supabase con credenciales sin autorización explícita del usuario.
+- Commit: el que introduce esta entrada
