@@ -6,6 +6,19 @@ Proyecto Supabase `rzqdjcfoxuhxdqcpfmpf`. Ninguna de estas migraciones está apl
 
 Las tres migraciones reemplazan piezas que no están en `feat/arquitectura-base` sino en la PR #2 (`extraccion-deuda-lote1`): `private.award` original y el check `point_ledger_reason_check` con `support, round, follow, boost` (`20261214160052_points_rules.sql`); `private.on_support_points` y `private.on_mark_points` (`20261214152611_alerts_and_points.sql`, `20261214160052_points_rules.sql`); `public.boost_post` original (`20261214152611_alerts_and_points.sql`); `public.my_stats` original (`20261214193525_my_stats.sql`). Hasta que la PR #2 se fusione en `feat/arquitectura-base`, el repo no reproduce el estado previo a estas tres migraciones. Las tres migraciones de este runbook (20261216120000, 130000 y 140000) sí están ya en `feat/arquitectura-base`.
 
+Comprobación de repo antes de aplicar (solo git, sin remoto). Cada archivo de la PR #2 debe existir en `feat/arquitectura-base` con el mismo contenido (mismo blob). Así vale aunque la fusión sea squash:
+
+```sh
+git fetch origin
+for f in $(git ls-tree --name-only origin/extraccion-deuda-lote1 supabase/migrations/); do
+  a=$(git rev-parse "origin/extraccion-deuda-lote1:$f")
+  b=$(git rev-parse "origin/feat/arquitectura-base:$f" 2>/dev/null)
+  [ "$a" = "$b" ] || echo "NO está en feat (o cambió): $f"
+done
+```
+
+Debe salir sin líneas. Si sale alguna, la PR #2 no está fusionada y no se aplica nada. Hoy salen las 22 líneas de la deuda, porque la PR sigue abierta.
+
 Nombres que no existen todavía y que las comprobaciones deben ver como ausentes: `public.open_post`, `private.expire_points`, y el trigger `publish_points` (es un trigger, no una función).
 
 ## Orden de aplicación
