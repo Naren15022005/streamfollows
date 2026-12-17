@@ -108,3 +108,10 @@
 - Verificación: npm test 16/16, lint y build limpios, tsc --noEmit limpio.
 - Pendiente: prueba extremo a extremo sin SMTP; añadir https://<dominio>/recuperar/nueva a las URLs de redirección permitidas en Supabase (lo hace el usuario en el panel).
 - Commit: 470e61e
+
+## 2026-12-16 — registro: privacy_version y migraciones de consentimiento
+- Qué: la web envía privacy_version "2026-12-14" en el alta (la base exige consent_required); aviso de privacidad en /registro. Backend versionó la migración enforce_open_and_consent (ya aplicada en remoto) y las pruebas SQL de fixtures.
+- Archivos: apps/web/ (515b71a); supabase/migrations/20261214153722_enforce_open_and_consent.sql (75739ca); supabase/tests/ (62dff14).
+- Verificación: funciones y triggers comparados con pg_get_functiondef en remoto; build/lint/test de web. Alta real en producción sin probar.
+- Pendiente: prueba de alta con cuenta temporal (requiere confirmación del usuario); decidir sobre send_support anon; activar protección de contraseñas filtradas en Supabase.
+- Commit: el que introduce esta entrada
