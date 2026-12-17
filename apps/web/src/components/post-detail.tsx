@@ -12,7 +12,6 @@ export function PostDetail() {
   const db = useDb();
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [reported, setReported] = useState(false);
   const item = db.showcases.find((s) => s.id === id);
 
   if (!item) return db.ready ? <Empty text="No encontramos esa publicación." href="/inicio" action="Ir al inicio" /> : <Loading />;
@@ -22,25 +21,8 @@ export function PostDetail() {
 
   return (
     <>
-      {community && <Link href={`/c/${community.slug}`} className="block py-3 text-sm text-muted hover:text-ink">← {community.name}</Link>}
-      <div className="-mx-4 border-b border-line"><PostRow item={item} showCommunity /></div>
-
-      {member && item.authorId !== db.meId && (
-        <button
-          type="button"
-          className="mt-2 text-xs text-muted hover:text-ink disabled:cursor-default"
-          disabled={reported}
-          onClick={async () => {
-            const reason = prompt("¿Por qué reportas esta publicación?");
-            if (!reason) return;
-            const err = await actions.report(item.id, reason);
-            setError(err);
-            setReported(!err);
-          }}
-        >
-          {reported ? "Reporte enviado" : "Reportar publicación"}
-        </button>
-      )}
+      {community && <Link href={`/c/${community.slug}`} className="text-sm text-muted hover:text-ink">← {community.name}</Link>}
+      <div className="panel mt-3"><PostRow item={item} /></div>
 
       <h2 className="mt-8 text-sm font-semibold">Comentarios</h2>
       {member && item.authorId !== db.meId && (

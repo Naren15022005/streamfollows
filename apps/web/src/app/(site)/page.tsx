@@ -1,77 +1,94 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PlatformTag } from "@/components/ui";
 import { PLATFORMS, type Platform } from "@/lib/types";
 
-const Person = ({ initial, tone }: { initial: string; tone: number }) => (
-  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full text-xs font-semibold" style={{ background: `hsl(${tone} 70% 92%)`, color: `hsl(${tone} 55% 30%)` }}>
-    {initial}
-  </span>
-);
+// Ejemplo ilustrativo de una ronda; no son datos reales.
+const ROUND: { name: string; platform: Platform; title: string; done: boolean }[] = [
+  { name: "Mara", platform: "twitch", title: "Primer directo tocando piano", done: true },
+  { name: "Iván", platform: "youtube", title: "Reparé una consola de 1998", done: true },
+  { name: "Sol", platform: "spotify", title: "Mi sencillo «Marea baja»", done: true },
+  { name: "Tú", platform: "kick", title: "Dibujando en vivo", done: false },
+];
 
-// Escenas ilustrativas del producto; no son datos reales.
-function Scene({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
-  return (
-    <div className="py-10 md:px-10 md:first:pl-0 md:last:pr-0">
-      <p className="text-xs font-medium uppercase tracking-widest text-muted">{label}</p>
-      <h2 className="mt-2 text-lg font-semibold tracking-tight">{title}</h2>
-      <div className="mt-6 space-y-4 text-sm">{children}</div>
-    </div>
-  );
-}
+const STEPS = [
+  ["Mira", "Entra a la ronda de tu comunidad y abre lo que comparten los demás."],
+  ["Comenta", "Deja algo útil. Es el requisito para publicar lo tuyo."],
+  ["Comparte", "Publica tu enlace y recibe la visita de gente que hace lo mismo que tú."],
+];
 
 export default function Home() {
   return (
     <>
-      <section className="mx-auto max-w-3xl pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
-        <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-7xl">
-          Que nadie juegue ni transmita <span className="text-accent">en solitario</span>.
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-muted">
-          Arma partida, encuentra tu comunidad y haz crecer tu canal con personas reales.
-        </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href="/registro" className="btn btn-primary h-12 rounded-full px-7 text-base">Crear cuenta</Link>
-          <Link href="/comunidades" className="btn h-12 rounded-full px-7 text-base">Explorar</Link>
+      <section className="grid items-center gap-16 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-28">
+        <div>
+          <p className="text-sm font-medium text-accent">Comunidades de apoyo entre creadores</p>
+          <h1 className="mt-4 text-balance text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl">
+            Que nadie transmita a una sala vacía.
+          </h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            Encuentra creadores de tu tamaño. Se ven, se comentan y se apoyan, por turnos y sin bots.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/registro" className="btn btn-primary h-12 px-6 text-base">Crear cuenta</Link>
+            <Link href="/comunidades" className="group inline-flex items-center gap-1.5 text-sm font-medium">
+              Ver comunidades <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         </div>
-        <p className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {(Object.keys(PLATFORMS) as Platform[]).map((p) => <PlatformTag key={p} platform={p} />)}
-        </p>
+
+        <figure aria-label="Ejemplo de una ronda de apoyo">
+          <figcaption className="flex items-baseline justify-between text-sm">
+            <span className="font-semibold">Ronda de esta noche</span>
+            <span className="text-muted">3 de 4</span>
+          </figcaption>
+          <div aria-hidden className="mt-3 h-0.5 bg-line">
+            <div className="round-bar h-full w-3/4 bg-ink" />
+          </div>
+          <ul className="mt-2">
+            {ROUND.map((r, i) => (
+              <li key={r.name} className="flex items-center gap-4 py-4">
+                <span
+                  aria-hidden
+                  className={`grid size-11 shrink-0 place-items-center rounded-full text-sm font-semibold ${r.done ? "bg-subtle text-ink" : "bg-ink text-white"}`}
+                >
+                  {r.name[0]}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2 text-sm font-medium">
+                    {r.name} <PlatformTag platform={r.platform} />
+                  </span>
+                  <span className="block truncate text-sm text-muted">{r.title}</span>
+                </span>
+                {r.done ? (
+                  <span className="round-check inline-flex items-center gap-1 text-sm text-ok" style={{ animationDelay: `${0.3 + i * 0.35}s` }}>
+                    <Check className="size-4" /> Apoyado
+                  </span>
+                ) : (
+                  <span className="text-sm font-medium text-accent">Tu turno</span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-muted">Ejemplo ilustrativo.</p>
+        </figure>
       </section>
 
-      <section aria-label="Ejemplos" className="grid divide-y divide-line border-t border-line md:grid-cols-3 md:divide-x md:divide-y-0">
-        <Scene label="Buscar grupo" title="Te falta uno para la partida">
-          <div className="flex gap-3">
-            <Person initial="M" tone={210} />
-            <div>
-              <p><b>Mara</b> <span className="text-muted">· Valorant · PC</span></p>
-              <p>Ranked esta noche, con micro</p>
-              <p className="mt-2 flex items-center gap-1.5">
-                {[1, 1, 1, 0].map((taken, i) => <span key={i} aria-hidden className={`h-1.5 w-7 rounded-full ${taken ? "bg-ink" : "bg-line"}`} />)}
-                <span className="ml-1 text-xs text-muted">queda 1 lugar</span>
-              </p>
-            </div>
-          </div>
-        </Scene>
+      <p className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-6">
+        {(Object.keys(PLATFORMS) as Platform[]).map((p) => <PlatformTag key={p} platform={p} />)}
+      </p>
 
-        <Scene label="Ronda de apoyo" title="Hoy por ti, mañana por mí">
-          {[["Iván", "Reparé una consola de 1998", 20], ["Sol", "Mi sencillo «Marea baja»", 140]].map(([name, title, tone]) => (
-            <div key={name} className="flex items-center gap-3">
-              <Person initial={String(name)[0]} tone={Number(tone)} />
-              <p className="min-w-0 flex-1"><b>{name}</b><span className="block truncate text-muted">{title}</span></p>
-              <span className="inline-flex items-center gap-1 text-ok"><Check className="size-4" /> Apoyado</span>
-            </div>
+      <section className="py-20 lg:py-28">
+        <h2 className="max-w-lg text-balance text-3xl font-semibold tracking-tight">El apoyo se da antes de pedirse.</h2>
+        <ol className="mt-12 grid gap-10 sm:grid-cols-3">
+          {STEPS.map(([title, text], i) => (
+            <li key={title}>
+              <span className="text-sm tabular-nums text-muted">0{i + 1}</span>
+              <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+            </li>
           ))}
-        </Scene>
-
-        <Scene label="Chat" title="Tu gente, en vivo">
-          {[["Leo", "¿Quién entra hoy?", 280], ["Ana", "Yo, en 10 minutos", 330]].map(([name, text, tone]) => (
-            <div key={name} className="flex gap-3">
-              <Person initial={String(name)[0]} tone={Number(tone)} />
-              <p><b>{name}</b><span className="block text-muted">{text}</span></p>
-            </div>
-          ))}
-        </Scene>
+        </ol>
       </section>
     </>
   );

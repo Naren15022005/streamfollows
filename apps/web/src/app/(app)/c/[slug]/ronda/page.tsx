@@ -16,7 +16,7 @@ export default function Round() {
 
   return (
     <>
-      <div className="-mx-4 border-b border-line px-4 py-4">
+      <div className="panel mb-4 p-4">
         <p className="flex justify-between text-sm">
           <span className="font-medium">Tu avance</span>
           <span className="text-muted">{done} de {others.length}</span>

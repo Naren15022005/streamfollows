@@ -8,7 +8,7 @@ export default function Members() {
   const { db, community } = useCommunity();
   if (!community) return null;
   return (
-    <ul className="-mx-4 divide-y divide-line">
+    <ul className="panel divide-y divide-line">
       {db.users.filter((u) => community.memberIds.includes(u.id)).map((u) => (
         <li key={u.id}>
           <Link href={`/u/${u.handle}`} className="flex items-center gap-3 p-4 hover:bg-subtle">

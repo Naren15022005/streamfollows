@@ -2,31 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, HeartHandshake, MessageCircle, Play } from "lucide-react";
+import { ArrowUpRight, Check, MessageSquare } from "lucide-react";
 import { actions, useDb } from "@/lib/store";
-import { PLATFORMS, type Showcase } from "@/lib/types";
-import { Avatar, FormError, timeAgo } from "./ui";
-
-/** Vista previa del enlace con el color de la plataforma. */
-function LinkPreview({ item }: { item: Showcase }) {
-  const platform = PLATFORMS[item.platform];
-  let host = item.url;
-  try {
-    host = new URL(item.url).hostname.replace(/^www\./, "");
-  } catch {}
-  return (
-    <a href={item.url} target="_blank" rel="noopener noreferrer" className="group mt-3 flex items-center gap-3 rounded-xl bg-subtle p-2 pr-4 transition-colors hover:bg-line">
-      <span className="grid size-12 shrink-0 place-items-center rounded-lg text-white" style={{ background: platform.color }}>
-        <Play aria-hidden className="size-5 fill-current" />
-      </span>
-      <span className="min-w-0 flex-1 text-sm">
-        <span className="block font-medium">{platform.label}</span>
-        <span className="block truncate text-xs text-muted">{host}</span>
-      </span>
-      <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </a>
-  );
-}
+import type { Showcase } from "@/lib/types";
+import { Avatar, FormError, PlatformTag } from "./ui";
 
 export function PostRow({ item, showCommunity = false }: { item: Showcase; showCommunity?: boolean }) {
   const db = useDb();
@@ -37,51 +16,47 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
   const member = db.meId !== null && !!community?.memberIds.includes(db.meId);
   const mine = item.authorId === db.meId;
   const supported = db.meId !== null && item.supporterIds.includes(db.meId);
-  const action = "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors";
+  const supports = item.supporterIds.length;
 
   return (
-    <article className="flex gap-3 px-4 py-4">
-      <Link href={`/u/${author?.handle}`} tabIndex={-1} aria-hidden>
-        <Avatar name={author?.name ?? "?"} />
-      </Link>
+    <article className="flex gap-3 p-4">
+      <Avatar name={author?.name ?? "?"} />
       <div className="min-w-0 flex-1">
-        <p className="flex flex-wrap items-center gap-x-1.5 text-sm">
-          <Link href={`/u/${author?.handle}`} className="font-semibold hover:underline">{author?.name}</Link>
-          <span className="text-muted">@{author?.handle} · {timeAgo(item.at)}</span>
+        <p className="flex flex-wrap items-center gap-x-2 text-sm">
+          <Link href={`/u/${author?.handle}`} className="font-medium hover:underline">{author?.name}</Link>
+          <PlatformTag platform={item.platform} />
+          {showCommunity && community && (
+            <Link href={`/c/${community.slug}`} className="text-xs text-muted hover:underline">en {community.name}</Link>
+          )}
         </p>
-        {showCommunity && community && (
-          <Link href={`/c/${community.slug}`} className="text-xs font-medium text-accent hover:underline">{community.name}</Link>
-        )}
-        <h3 className="mt-1 text-[15px] leading-relaxed">
-          <Link href={`/p/${item.id}`}>{item.title}</Link>
+        <h3 className="mt-1 text-[15px] leading-snug">
+          <Link href={`/p/${item.id}`} className="hover:underline">{item.title}</Link>
         </h3>
-        <LinkPreview item={item} />
-        <div className="-ml-3 mt-2 flex items-center gap-1">
-          {db.ready && !db.meId ? (
-            <Link href="/entrar" className={`${action} text-muted hover:bg-ok-soft hover:text-ok`}>
-              <HeartHandshake className="size-5" /> Entra para apoyar <span className="tabular-nums">{item.supporterIds.length}</span>
-            </Link>
-          ) : (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {!mine && (
             <button
               type="button"
-              disabled={mine || !member || busy}
-              title={mine ? "Es tu publicación" : member ? undefined : "Únete a la comunidad para apoyar"}
+              disabled={!member || busy}
+              title={member ? undefined : "Únete a la comunidad para apoyar"}
               aria-pressed={supported}
               onClick={async () => {
                 setBusy(true);
                 setError(await actions.toggleSupport(item.id));
                 setBusy(false);
               }}
-              className={`${action} disabled:cursor-default ${supported ? "font-semibold text-ok" : "text-muted enabled:hover:bg-ok-soft enabled:hover:text-ok"}`}
+              className={`btn ${supported ? "border-transparent bg-ok-soft text-ok" : ""}`}
             >
-              <HeartHandshake className="size-5" />
+              {supported && <Check className="size-4" />}
               {supported ? "Apoyado" : "Apoyé"}
-              <span className="tabular-nums">{item.supporterIds.length}</span>
             </button>
           )}
-          <Link href={`/p/${item.id}`} aria-label={`Comentarios: ${item.comments.length}`} className={`${action} text-muted hover:bg-accent-soft hover:text-accent`}>
-            <MessageCircle className="size-5" /> {item.comments.length}
+          <a href={item.url} target="_blank" rel="noopener noreferrer" className="btn">
+            Abrir <ArrowUpRight className="size-4" />
+          </a>
+          <Link href={`/p/${item.id}`} className="btn" aria-label={`Comentarios: ${item.comments.length}`}>
+            <MessageSquare className="size-4" /> {item.comments.length}
           </Link>
+          <span className="ml-auto text-xs text-muted">{supports} {supports === 1 ? "apoyo" : "apoyos"}</span>
         </div>
         <FormError error={error} />
       </div>
@@ -91,7 +66,7 @@ export function PostRow({ item, showCommunity = false }: { item: Showcase; showC
 
 export function PostList({ items, showCommunity }: { items: Showcase[]; showCommunity?: boolean }) {
   return (
-    <div className="-mx-4 divide-y divide-line">
+    <div className="panel divide-y divide-line">
       {items.map((s) => (
         <PostRow key={s.id} item={s} showCommunity={showCommunity} />
       ))}
