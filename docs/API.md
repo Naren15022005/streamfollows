@@ -67,6 +67,11 @@ Un administrador puede usar `remove_post`, `remove_comment` y `resolve_report` e
 - Antes de `delete_my_account`, pedir de nuevo la contraseña (la API lo exige en `DELETE /auth/me`). El administrador no puede borrarse.
 - Límites cada 24 h: 20 invitaciones y 20 reportes por usuario.
 
+## Soporte
+`send_support(p_kind, p_message, p_login?)` · `p_kind`: `access`, `security` u `other`; mensaje de 10 a 1000 caracteres.
+- Ejecutable también sin sesión (`anon`): formulario para quien no puede entrar. Sin sesión, `access` exige `p_login`. Es intencional; no cambiar permisos sin revisar esta nota.
+- Límites: sin sesión, 30 solicitudes por hora en total y 3 al día por `p_login`; con sesión, 5 al día por usuario.
+
 ## Red social y gamer
 | Función | Devuelve |
 |---|---|
