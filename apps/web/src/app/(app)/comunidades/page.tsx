@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Avatar, DemoBadge, Empty, Loading, PageTitle } from "@/components/ui";
+import { Avatar, Empty, Loading, PageTitle } from "@/components/ui";
 import { useDb } from "@/lib/store";
 
 export default function Communities() {
@@ -21,13 +21,13 @@ export default function Communities() {
       {!db.ready ? (
         <Loading />
       ) : list.length ? (
-        <ul className="-mx-4 divide-y divide-line">
+        <ul className="panel divide-y divide-line">
           {list.map((c) => (
             <li key={c.id}>
               <Link href={`/c/${c.slug}`} className="flex items-center gap-3 p-4 hover:bg-subtle">
                 <Avatar name={c.name} className="size-10 text-sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2 text-sm font-medium"><span className="truncate">{c.name}</span>{c.demo && <DemoBadge />}</span>
+                  <span className="block truncate text-sm font-medium">{c.name}</span>
                   <span className="block truncate text-sm text-muted">{c.description}</span>
                 </span>
                 <span className="text-right text-xs text-muted">

@@ -90,25 +90,22 @@ body {
   }
 }
 
-@layer components {
-  .data-table {
-    width: 100%;
-    font-size: 0.875rem;
-    text-align: left;
-    font-variant-numeric: tabular-nums;
+/* Animación de la ronda de ejemplo en la portada. */
+@media (prefers-reduced-motion: no-preference) {
+  .round-check {
+    animation: appear 0.4s ease-out both;
   }
 
-  .data-table th {
-    padding: 0.5rem 1rem 0.5rem 0;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-muted);
-    font-weight: 500;
-    white-space: nowrap;
+  .round-bar {
+    animation: fill 1.5s ease-out both;
+    transform-origin: left;
   }
 
-  .data-table td {
-    padding: 0.75rem 1rem 0.75rem 0;
-    border-bottom: 1px solid var(--color-line);
-    white-space: nowrap;
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+
+  @keyframes fill {
+    from { transform: scaleX(0); }
   }
 }
