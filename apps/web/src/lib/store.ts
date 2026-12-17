@@ -8,6 +8,10 @@ import type { Db } from "./types";
 // Capa de datos: lecturas con RLS y escrituras por RPC (ver docs/API.md).
 export const DAILY_LIMIT = 2;
 
+// Versión del aviso de privacidad que acepta quien se registra (la base la exige: consent_required).
+// Confirmada por backend; pendiente de confirmación de producto antes de publicar.
+export const PRIVACY_VERSION = "2026-12-14";
+
 type Snapshot = Db & { ready: boolean; loadError: boolean };
 const empty: Snapshot = { users: [], communities: [], showcases: [], meId: null, ready: false, loadError: false };
 let snapshot = empty;
@@ -149,7 +153,7 @@ export const actions = {
         email: input.email,
         password: input.password,
         options: {
-          data: { username: input.username, display_name: input.name },
+          data: { username: input.username, display_name: input.name, privacy_version: PRIVACY_VERSION },
           emailRedirectTo: `${location.origin}/inicio`,
         },
       });

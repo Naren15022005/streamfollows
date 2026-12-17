@@ -69,6 +69,9 @@ export default function SignUp() {
         </div>
       ))}
       <FormError error={error} />
+      <p className="text-center text-xs text-muted">
+        Al crear tu cuenta aceptas la <Link href="/privacidad" className="text-accent hover:underline">política de privacidad</Link>.
+      </p>
       <button className="btn btn-primary w-full" disabled={busy}>{busy ? "Creando…" : "Crear cuenta"}</button>
       <p className="text-center text-xs text-muted">
         Al registrarte aceptas el <Link href="/privacidad" className="underline">aviso de privacidad</Link>.
