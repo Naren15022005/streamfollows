@@ -128,3 +128,9 @@
 - Verificación: servidor local en :3100, sin producción.
 - Pendiente (usuario): mantener la comunidad demo en producción o borrarla antes de abrir (STATE.md).
 - Commit: el que introduce esta entrada
+
+## 2026-12-17 — verificación de administrador tras quitar el factor TOTP
+- Qué: el factor TOTP del administrador ya no existe en auth.mfa_factors (borrado el 2026-12-17). La sesión del navegador conserva nivel aal2 con datos viejos, así que /admin muestra "No encontramos tu factor de verificación".
+- Verificación (solo SELECT en remoto, con claims locales): admin sin factor verificado → private.require_admin() devuelve su uid; usuario no admin → 'forbidden'. Siguen existiendo 1 admin en private.admins.
+- Pendiente (usuario): autorizar el arreglo en apps/web/src/components/admin/mfa.tsx (useMfaLevel) o, alternativamente, cerrar sesión y volver a entrar.
+- Commit: el que introduce esta entrada
