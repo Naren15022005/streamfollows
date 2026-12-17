@@ -4,19 +4,19 @@ import { KEYS } from "./theme-keys";
 // Los valores de color viven en globals.css; aquí solo lo necesario para mostrar la vista previa.
 export const THEMES = [
   { id: "claro", name: "Clásico", group: "pastel", swatch: ["#f2f3f6", "#ffffff", "#1f4fd8", "#0f1419"] },
-  { id: "lavanda", name: "Lavanda", group: "pastel", swatch: ["#f1eefa", "#ffffff", "#6244c9", "#1e1b2e"] },
-  { id: "menta", name: "Menta", group: "pastel", swatch: ["#ecf5f0", "#ffffff", "#1f7a57", "#112019"] },
-  { id: "durazno", name: "Durazno", group: "pastel", swatch: ["#faefe8", "#ffffff", "#bf5128", "#2a1a14"] },
-  { id: "cielo", name: "Cielo", group: "pastel", swatch: ["#ebf3fa", "#ffffff", "#1a6cb0", "#0f1c2a"] },
-  { id: "rosa", name: "Rosa", group: "pastel", swatch: ["#fbeef3", "#ffffff", "#b23766", "#2a1520"] },
-  { id: "arena", name: "Arena", group: "pastel", swatch: ["#f7f1e2", "#ffffff", "#876200", "#261f0f"] },
-  { id: "niebla", name: "Niebla", group: "gris", swatch: ["#eceef0", "#ffffff", "#3d4a5c", "#15181c"] },
-  { id: "pizarra", name: "Pizarra", group: "gris", swatch: ["#dfe3e8", "#f1f3f5", "#33475f", "#14181d"] },
-  { id: "piedra", name: "Piedra", group: "gris", swatch: ["#e8e6e2", "#f6f5f3", "#5b5247", "#1c1a17"] },
-  { id: "medianoche", name: "Medianoche", group: "oscuro", swatch: ["#0e1320", "#151b2b", "#8eb0ff", "#e6eaf4"] },
-  { id: "grafito", name: "Grafito", group: "oscuro", swatch: ["#111214", "#191a1c", "#b9c2d6", "#ebecee"] },
-  { id: "ciruela", name: "Ciruela", group: "oscuro", swatch: ["#15111d", "#1c1727", "#c3a8ff", "#ebe6f5"] },
-  { id: "bosque", name: "Bosque", group: "oscuro", swatch: ["#0f1714", "#15201b", "#8fd9b6", "#e4efe9"] },
+  { id: "lavanda", name: "Lavanda", group: "pastel", swatch: ["#f3f1f8", "#ffffff", "#5b3fc4", "#1d1a2b"] },
+  { id: "menta", name: "Menta", group: "pastel", swatch: ["#eff5f2", "#ffffff", "#1d6e51", "#14201b"] },
+  { id: "durazno", name: "Durazno", group: "pastel", swatch: ["#f8f1ec", "#ffffff", "#a94a22", "#2b1d17"] },
+  { id: "cielo", name: "Cielo", group: "pastel", swatch: ["#eef4f9", "#ffffff", "#1d63a6", "#101c28"] },
+  { id: "rosa", name: "Rosa", group: "pastel", swatch: ["#f8f0f4", "#ffffff", "#a72f5d", "#2a1520"] },
+  { id: "arena", name: "Arena", group: "pastel", swatch: ["#f5f0e4", "#ffffff", "#7d5b00", "#241d0e"] },
+  { id: "niebla", name: "Niebla", group: "gris", swatch: ["#edeff2", "#ffffff", "#3a4a60", "#15191e"] },
+  { id: "pizarra", name: "Pizarra", group: "gris", swatch: ["#e2e6eb", "#f1f3f5", "#2d4a6e", "#12171d"] },
+  { id: "piedra", name: "Piedra", group: "gris", swatch: ["#e9e7e3", "#f6f5f3", "#5b4a36", "#1c1a17"] },
+  { id: "medianoche", name: "Medianoche", group: "oscuro", swatch: ["#0b0f1a", "#131a2a", "#8fb0ff", "#e7ebf3"] },
+  { id: "grafito", name: "Grafito", group: "oscuro", swatch: ["#0e0f11", "#17181b", "#c2cbdd", "#e9eaec"] },
+  { id: "ciruela", name: "Ciruela", group: "oscuro", swatch: ["#120e18", "#19141f", "#b89cff", "#ece8f4"] },
+  { id: "bosque", name: "Bosque", group: "oscuro", swatch: ["#0c1210", "#131c18", "#86d2ae", "#e5eee9"] },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"] | "auto";
